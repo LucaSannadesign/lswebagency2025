@@ -10,7 +10,7 @@ const RATE_LIMIT_MS = 10 * 60_000;
 const rateLimit = new Map<string, { attempts: number; until: number }>();
 
 function env(name: string): string | undefined {
-  const value = import.meta.env[name] || process.env[name];
+  const value = process.env[name] || import.meta.env?.[name];
   return typeof value === "string" ? value : undefined;
 }
 
@@ -189,6 +189,13 @@ export const POST: APIRoute = async ({ request }) => {
   if (honeypot) return accepted(request);
   if (!inquiry) {
     return respond(request, 400, "VALIDATION_ERROR", errors.join(" ") || "Verifica i dati inseriti.");
+  }
+
+  // Fail closed: le credenziali CRM possono essere condivise tra ambienti.
+  // Solo l'ambiente Vercel di produzione, dichiarato a runtime, può usare
+  // servizi reali. Non affidarsi a header, NODE_ENV o valori di build.
+  if (process.env.VERCEL_ENV !== "production") {
+    return respond(request, 503, "PREVIEW_DELIVERY_DISABLED", "Ambiente di anteprima: la richiesta non è stata registrata né inviata.");
   }
 
   const saved = await saveToCrm(inquiry);

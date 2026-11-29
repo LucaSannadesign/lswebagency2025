@@ -95,3 +95,47 @@ test('solo notifica interna e mai email in anteprima', () => {
   assert.match(endpoint, /status: "nuovo"/);
   assert.match(endpoint, /return new Response\(null, \{ status: 303/);
 });
+
+test('isolamento runtime: POST valido non raggiunge CRM o Resend fuori produzione', async () => {
+  // Carica il vero handler, con parser reale e soli servizi esterni sostituiti.
+  // Il processo è simulato nel modulo: nessuna variabile o rete reale.
+  const { stripTypeScriptTypes } = await import('node:module');
+  const source = readFileSync(new URL('../src/pages/api/richieste-dirette.ts', import.meta.url), 'utf8');
+  const parserUrl = new URL('../src/lib/tourismInquiry.ts', import.meta.url).href;
+  const resendImport = 'import { Resend } from "resend";';
+  const crmImport = 'await import("../../lib/supabase.server")';
+  assert.equal(source.split(resendImport).length, 2);
+  assert.equal(source.split(crmImport).length, 2);
+  const stubbed = source
+    .replace(resendImport, 'class Resend { constructor() { calls.resend++; throw new Error("Unexpected real notification"); } }')
+    .replace('"../../lib/tourismInquiry"', JSON.stringify(parserUrl))
+    .replace(crmImport, 'loadCrm()');
+  for (const runtime of ['preview', 'development', undefined, 'staging']) {
+    const prelude = 'export const calls = { crm: 0, resend: 0 };\n'
+      + 'const process = { env: ' + JSON.stringify({ VERCEL_ENV: runtime, NODE_ENV: 'production', SUPABASE_URL: 'https://example.invalid', SUPABASE_SERVICE_ROLE: 'fixture', RESEND_API_KEY: 'fixture' }) + ' };\n'
+      + 'function loadCrm() { calls.crm++; throw new Error("Unexpected CRM access"); }\n';
+    const js = stripTypeScriptTypes(prelude + stubbed, { mode: 'strip' });
+    const { POST, calls } = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
+    const request = (form, accept = 'application/json') => new Request('https://preview.example.invalid/api/richieste-dirette', { method: 'POST', body: form, headers: { accept } });
+    const valid = await POST({ request: request(validForm()) });
+    assert.equal(valid.status, 503, String(runtime));
+    assert.equal((await valid.json()).code, 'PREVIEW_DELIVERY_DISABLED', String(runtime));
+    const html = await POST({ request: request(validForm(), 'text/html') });
+    assert.equal(html.status, 503);
+    assert.match(await html.text(), /non è stata registrata né inviata/);
+    const invalid = await POST({ request: request(validForm({ privacy: null })) });
+    assert.equal(invalid.status, 400);
+    assert.equal((await invalid.json()).code, 'VALIDATION_ERROR');
+    const spam = await POST({ request: request(validForm({ website_confirm: 'bot' })) });
+    assert.equal(spam.status, 200);
+    assert.deepEqual(calls, { crm: 0, resend: 0 }, String(runtime));
+  }
+});
+
+test('gate di consegna: precede qualsiasi chiamata CRM e notifica', () => {
+  const source = readFileSync(new URL('../src/pages/api/richieste-dirette.ts', import.meta.url), 'utf8');
+  const post = source.slice(source.indexOf('export const POST:'));
+  assert.match(post, /if \(process\.env\.VERCEL_ENV !== "production"\)\s*\{\s*return respond\(request, 503, "PREVIEW_DELIVERY_DISABLED"/);
+  const gate = post.indexOf('if (process.env.VERCEL_ENV !== "production")');
+  assert.ok(gate >= 0 && gate < post.indexOf('await saveToCrm(inquiry)') && gate < post.indexOf('await notifyInternally(inquiry)'));
+});
