@@ -82,6 +82,12 @@ test('binding landing: endpoint, honeypot e privacy obbligatoria', () => {
   assert.match(page, /href="\/privacy"/);
 });
 
+test('middleware: guardia origine/UA applicata anche al form turismo', () => {
+  const middleware = readFileSync(new URL('../src/middleware.ts', import.meta.url), 'utf8');
+  assert.match(middleware, /GUARDED_POST_PATHS = new Set\(\[[^\]]*'\/api\/richieste-dirette'/);
+  assert.match(middleware, /GUARDED_POST_PATHS\.has\(url\.pathname\)/);
+});
+
 test('solo notifica interna e mai email in anteprima', () => {
   const endpoint = readFileSync(new URL('../src/pages/api/richieste-dirette.ts', import.meta.url), 'utf8');
   assert.match(endpoint, /env\("VERCEL_ENV"\) !== "production"/);

@@ -5,6 +5,7 @@ on:
     paths:
       - 'src/lib/tourismInquiry.ts'
       - 'src/pages/api/richieste-dirette.ts'
+      - 'src/middleware.ts'
       - 'src/pages/transizione-digitale-turismo.astro'
       - 'tests/tourismInquiry.test.mjs'
       - 'package.json'
