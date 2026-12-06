@@ -1,0 +1,123 @@
+---
+import Layout from '@/layouts/PageLayout.astro';
+import C3PageHero from '@/components/c3/page/C3PageHero.astro';
+import C3Section from '@/components/c3/page/C3Section.astro';
+import { getService } from '@/config/services';
+
+const service = getService('social-media-marketing');
+const contact = '/contatti?servizio=social-media-marketing';
+const url = 'https://www.lswebagency.com' + service.slug;
+const metadata = {
+  title: 'Social Media Marketing e Meta Ads | LS Web Agency',
+  description: 'Gestione Facebook e Instagram, contenuti grafici, piano editoriale e campagne Meta Ads per professionisti e PMI. Da Sassari, anche da remoto.',
+  canonical: service.slug,
+  ignoreTitleTemplate: true,
+  openGraph: { url, type: 'website' as const },
+  twitter: { cardType: 'summary' as const },
+};
+
+const areas = [
+  { title: 'Strategia e piano editoriale', text: 'Definiamo pubblico, obiettivi, tono di voce, frequenza e calendario dei contenuti.' },
+  { title: 'Grafica e copywriting', text: 'Progetto contenuti coerenti con il tuo marchio, usando immagini e materiali autorizzati.' },
+  { title: 'Gestione Facebook e Instagram', text: 'Organizzo la revisione e la programmazione dei contenuti approvati sui canali concordati.' },
+  { title: 'Campagne Meta Ads', text: 'Imposto campagne con obiettivi, pubblico e budget concordati; monitoro i dati e adatto le inserzioni.' },
+  { title: 'Misurazione e report', text: 'Leggiamo copertura, interazioni, clic e richieste quando misurabili, per decidere i prossimi interventi.' },
+  { title: 'Sito e landing page', text: 'Quando serve, integriamo il percorso dai social al sito e al modulo di contatto, con un preventivo separato.' },
+];
+const plans = [
+  { title: 'Essential', desc: 'Per rendere costante e riconoscibile la presenza social.', items: ['8 contenuti originali al mese, adattati a Facebook e Instagram', 'Calendario, grafica e testi', 'Programmazione dopo approvazione', 'Report sintetico mensile'] },
+  { title: 'Growth', desc: 'Per affiancare ai contenuti una campagna pubblicitaria mirata.', items: ['Tutte le attività Essential', 'Gestione di una campagna Meta Ads alla volta', 'Monitoraggio e ottimizzazione periodica', 'Report mensile su contenuti e campagne'] },
+  { title: 'Business', desc: 'Per attività che richiedono un piano più articolato.', items: ['12 contenuti originali al mese, adattati ai canali concordati', 'Strategia e gestione Meta Ads su perimetro concordato', 'Analisi delle conversioni, quando disponibili', 'Confronto strategico mensile'] },
+];
+const steps = [
+  { title: 'Valutazione iniziale', text: 'Esaminiamo profili, materiali, obiettivi e pubblico.' },
+  { title: 'Proposta e budget', text: 'Concordiamo attività, canali, compenso, investimento media e indicatori.' },
+  { title: 'Produzione e approvazione', text: 'Preparo il piano e i contenuti; pubblichiamo solo dopo la tua approvazione.' },
+  { title: 'Monitoraggio', text: 'Rivediamo risultati e priorità ogni mese, senza promettere contatti o vendite.' },
+];
+const faqs = [
+  { q: 'Il budget pubblicitario è incluso?', a: 'No. Il compenso professionale e il budget delle inserzioni sono separati. La spesa media è a carico del cliente, tramite il suo account pubblicitario, e viene concordata prima di partire.' },
+  { q: 'Posso partire con un piccolo budget?', a: 'Sì, se obiettivo, pubblico e area geografica lo consentono. Un test limitato serve a raccogliere primi segnali, non garantisce richieste o vendite.' },
+  { q: 'Chi mantiene la proprietà degli account?', a: 'Gli account restano del cliente. Lavoro con accessi delegati e permessi necessari, senza richiedere la condivisione delle password.' },
+  { q: 'Sono inclusi video, shooting e risposte ai messaggi?', a: 'Produzione foto e video, traduzioni, community management e gestione dei messaggi sono extra da concordare. I contenuti standard utilizzano materiali disponibili e autorizzati.' },
+  { q: 'Devo avere un sito web?', a: 'No. Possiamo partire dai profili social; per campagne che richiedono un percorso di conversione valuteremo anche una landing page o il sito esistente.' },
+  { q: 'Lavori anche a distanza?', a: 'Sì. Da Sassari seguo professionisti e imprese anche da remoto, con un processo di approvazione condiviso.' },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': url + '#service',
+  name: service.name,
+  url,
+  description: metadata.description,
+  serviceType: 'Social Media Marketing e Meta Ads',
+  provider: { '@id': 'https://www.lswebagency.com/#organization', '@type': 'ProfessionalService', name: 'LS Web Agency', url: 'https://www.lswebagency.com/' },
+  areaServed: { '@type': 'Country', name: 'Italia' },
+};
+---
+<Layout metadata={metadata} headerTone="dark">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </Fragment>
+  <div class="c3 c3p social-service">
+    <C3PageHero
+      kicker="Social Media Management & Advertising"
+      title="Social media marketing per far crescere la tua presenza digitale."
+      accent="presenza digitale."
+      lead="Strategia, contenuti e campagne Facebook e Instagram per professionisti e imprese. Un percorso continuativo, con obiettivi chiari e risultati da misurare."
+      actions={[{ text: 'Richiedi una valutazione gratuita', href: contact }, { text: 'Esplora i pacchetti', href: '#pacchetti', variant: 'secondary' }]}
+    >
+      <dl class="c3-meta" slot="aside">
+        <div><dt>Canali</dt><dd>Facebook · Instagram</dd></div>
+        <div><dt>Modalità</dt><dd>Gestione mensile su preventivo</dd></div>
+        <div><dt>Budget Ads</dt><dd>Separato dal compenso</dd></div>
+        <div><dt>Dove</dt><dd>Sassari · anche da remoto</dd></div>
+      </dl>
+    </C3PageHero>
+    <C3Section tone="ivory" id="attivita" index="01" kicker="Cosa faccio" title="Dalla strategia ai contenuti." lead="Non solo pubblicazioni: un piano coerente con la tua identità e con il percorso che porta dal social al contatto.">
+      <div class="social-grid">
+        {areas.map((area) => <article class="social-card"><h3>{area.title}</h3><p>{area.text}</p></article>)}
+      </div>
+    </C3Section>
+    <C3Section tone="deep" id="pacchetti" index="02" kicker="Gestione mensile" title="Tre percorsi, un perimetro chiaro." lead="Il compenso viene definito nel preventivo, in base ai materiali, ai canali e agli obiettivi.">
+      <div class="social-grid">
+        {plans.map((plan) => <article class="social-card"><h3>{plan.title}</h3><p>{plan.desc}</p><ul>{plan.items.map((item) => <li>{item}</li>)}</ul><a class="c3-btn c3-btn--s" href={contact}>Richiedi un preventivo</a></article>)}
+      </div>
+      <p class="social-note">Budget pubblicitario escluso. Shooting, video, traduzioni, gestione dei messaggi, landing page e attività aggiuntive sono quotati separatamente. Un contenuto adattato a due canali conta come un unico contenuto originale.</p>
+    </C3Section>
+    <C3Section tone="ivory" id="metodo" index="03" kicker="Metodo" title="Un processo condiviso." >
+      <ol class="social-grid social-steps">
+        {steps.map((step, i) => <li class="social-card"><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}
+      </ol>
+    </C3Section>
+    <C3Section tone="dark" id="faq" index="04" kicker="Domande frequenti" title="Prima di iniziare.">
+      <div class="social-faq">
+        {faqs.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </C3Section>
+    <C3Section tone="deep" id="richiesta" index="05" kicker="Prossimo passo" title="Parliamo della tua attività." lead="Raccontami quali canali utilizzi, i materiali che hai a disposizione e cosa vuoi ottenere.">
+      <div class="social-actions">
+        <a class="c3-btn c3-btn--p" href={contact}>Richiedi una valutazione gratuita</a>
+        <a class="c3-btn c3-btn--s" href="/servizi">Esplora tutti i servizi</a>
+      </div>
+      <p class="social-note">Servizi complementari: <a href="/servizi/landing-page-professionale">landing page professionale</a> · <a href="/servizi/branding-e-grafica-siti-web">branding e grafica</a> · <a href="/servizi/seo-locale">SEO locale</a>.</p>
+    </C3Section>
+  </div>
+</Layout>
+<style>
+  .social-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1rem,3vw,2rem); margin:0; padding:0; }
+  .social-card { min-width:0; border-top:1px solid currentColor; padding:1.5rem 0; overflow-wrap:anywhere; }
+  .social-card h3 { font-size:clamp(1.25rem,2vw,1.7rem); line-height:1.2; margin:.5rem 0 1rem; }
+  .social-card p, .social-card li, .social-note, .social-faq p { line-height:1.65; }
+  .social-card ul { padding-inline-start:1.25rem; margin:1rem 0 1.5rem; list-style:disc; }
+  .social-steps { grid-template-columns:repeat(2,minmax(0,1fr)); list-style:none; }
+  .social-note { max-width:76ch; margin-top:1.5rem; }
+  .social-note a { text-decoration:underline; text-underline-offset:.2em; }
+  .social-faq { max-width:80ch; }
+  .social-faq details { border-bottom:1px solid currentColor; padding:1.2rem 0; }
+  .social-faq summary { cursor:pointer; font-weight:600; }
+  .social-faq p { margin:1rem 0 0; }
+  .social-actions { display:flex; flex-wrap:wrap; gap:1rem; }
+  @media(max-width:850px) { .social-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:560px) { .social-grid { grid-template-columns:minmax(0,1fr); } }
+</style>
