@@ -25,9 +25,9 @@ const areas = [
   { title: 'Sito e landing page', text: 'Quando serve, integriamo il percorso dai social al sito e al modulo di contatto, con un preventivo separato.' },
 ];
 const plans = [
-  { title: 'Essential', desc: 'Per rendere costante e riconoscibile la presenza social.', items: ['8 contenuti originali al mese, adattati a Facebook e Instagram', 'Calendario, grafica e testi', 'Programmazione dopo approvazione', 'Report sintetico mensile'] },
-  { title: 'Growth', desc: 'Per affiancare ai contenuti una campagna pubblicitaria mirata.', items: ['Tutte le attività Essential', 'Gestione di una campagna Meta Ads alla volta', 'Monitoraggio e ottimizzazione periodica', 'Report mensile su contenuti e campagne'] },
-  { title: 'Business', desc: 'Per attività che richiedono un piano più articolato.', items: ['12 contenuti originali al mese, adattati ai canali concordati', 'Strategia e gestione Meta Ads su perimetro concordato', 'Analisi delle conversioni, quando disponibili', 'Confronto strategico mensile'] },
+  { key: 'essential', title: 'Essential', desc: 'Per rendere costante e riconoscibile la presenza social.', items: ['8 contenuti originali al mese, adattati a Facebook e Instagram', 'Calendario, grafica e testi', 'Programmazione dopo approvazione', 'Report sintetico mensile'] },
+  { key: 'growth', title: 'Growth', desc: 'Per affiancare ai contenuti una campagna pubblicitaria mirata.', items: ['Tutte le attività Essential', 'Gestione di una campagna Meta Ads alla volta', 'Monitoraggio e ottimizzazione periodica', 'Report mensile su contenuti e campagne'] },
+  { key: 'business', title: 'Business', desc: 'Per attività che richiedono un piano più articolato.', items: ['12 contenuti originali al mese, adattati ai canali concordati', 'Strategia e gestione Meta Ads su perimetro concordato', 'Analisi delle conversioni, quando disponibili', 'Confronto strategico mensile'] },
 ];
 const steps = [
   { title: 'Valutazione iniziale', text: 'Esaminiamo profili, materiali, obiettivi e pubblico.' },
@@ -81,7 +81,7 @@ const schema = {
     </C3Section>
     <C3Section tone="deep" id="pacchetti" index="02" kicker="Gestione mensile" title="Tre percorsi, un perimetro chiaro." lead="Il compenso viene definito nel preventivo, in base ai materiali, ai canali e agli obiettivi.">
       <div class="social-grid">
-        {plans.map((plan) => <article class="social-card"><h3>{plan.title}</h3><p>{plan.desc}</p><ul>{plan.items.map((item) => <li>{item}</li>)}</ul><a class="c3-btn c3-btn--s" href={contact}>Richiedi un preventivo</a></article>)}
+        {plans.map((plan) => <article class="social-card"><h3>{plan.title}</h3><p>{plan.desc}</p><ul>{plan.items.map((item) => <li>{item}</li>)}</ul><a class="c3-btn c3-btn--s" href={`${contact}&pacchetto=${plan.key}`}>Richiedi preventivo {plan.title}</a></article>)}
       </div>
       <p class="social-note">Budget pubblicitario escluso. Shooting, video, traduzioni, gestione dei messaggi, landing page e attività aggiuntive sono quotati separatamente. Un contenuto adattato a due canali conta come un unico contenuto originale.</p>
     </C3Section>
