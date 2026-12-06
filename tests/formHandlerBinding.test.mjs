@@ -135,3 +135,30 @@ for (const field of REQUIRED_FIELDS) {
     );
   });
 }
+
+// --- 4. Integrazione Social Media Marketing --------------------------------
+test('social: CTA, catalogo, modulo e CRM condividono il servizio', () => {
+  const page = source('src/pages/servizi/social-media-marketing.astro');
+  const catalog = source('src/config/services.ts');
+  assert.ok(page.includes('/contatti?servizio=social-media-marketing'));
+  assert.ok(catalog.includes("ctaSlugs: ['social-media-marketing']"));
+  assert.ok(CONTATTI.includes("'social-media-marketing',"));
+  assert.ok(CONTATTI.includes("slug: 'social-media-marketing', label: serviceName('social-media-marketing')"));
+  assert.ok(HOME.includes('value="Social Media Marketing e Meta Ads"'));
+  assert.ok(CONTATTI.includes("service: selectedServices.join(', ')"));
+  assert.ok(source('src/pages/api/contatti.ts').includes('service_interest: serviceInterest'));
+});
+test('social: link pubblici e sitemap presenti', () => {
+  for (const path of ['src/navigation.ts', 'src/data/c3/services.ts', 'src/components/c3/C3Services.astro', 'src/components/c3/C3Footer.astro', 'src/pages/sitemap.xml.ts', 'src/pages/mappa-del-sito.astro']) {
+    assert.ok(source(path).includes('/servizi/social-media-marketing'), path);
+  }
+});
+test('social: i tre piani hanno etichette CTA riconosciute', () => {
+  const page = source('src/pages/servizi/social-media-marketing.astro');
+  for (const [slug, label] of [['essential','Essential'], ['growth','Growth'], ['business','Business']]) {
+    assert.ok(page.includes("key: '" + slug + "'"));
+    assert.ok(CONTATTI.includes(slug + ": '" + label + "'"));
+  }
+  assert.ok(page.includes('&pacchetto='));
+  assert.ok(CONTATTI.includes('requestedPacchettoLabel'));
+});
