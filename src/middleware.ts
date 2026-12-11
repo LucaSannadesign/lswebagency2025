@@ -12,7 +12,13 @@ const REDIRECTS: Record<string, string> = {
   '/servizi/voucher-digitali-sardegna': '/servizi',
 };
 
-const CONTACT_PATH = '/api/contatti';
+/**
+ * Endpoint pubblici che scrivono nel CRM: tutti passano dalla stessa guardia
+ * (origine, Fetch Metadata, user-agent). `/api/richieste-dirette` riceve un
+ * form HTML nativo (urlencoded, nessun preflight CORS): senza questa guardia
+ * qualunque sito terzo o script potrebbe inserire lead.
+ */
+const GUARDED_POST_PATHS = new Set(['/api/contatti', '/api/richieste-dirette']);
 const MAX_BODY_BYTES = 24 * 1024;
 
 /**
@@ -136,7 +142,7 @@ function productionHandler(context: APIContext, next: MiddlewareNext): Response 
 
   const { request, url } = context;
 
-  if (url.pathname !== CONTACT_PATH || request.method !== 'POST') {
+  if (!GUARDED_POST_PATHS.has(url.pathname) || request.method !== 'POST') {
     return next();
   }
 
