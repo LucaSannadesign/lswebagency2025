@@ -699,6 +699,27 @@ const AGENCY = {
     })}
   />
 
+  <!-- Contatti: porta il visitatore al modulo dopo la navigazione Astro.
+       I link con un'ancora esplicita mantengono il comportamento nativo. -->
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      if (window.location.pathname.replace(/\/+$/, '') !== '/contatti' || window.location.hash) return;
+      const section = document.getElementById('contact');
+      if (!section) return;
+
+      // Attendi il layout della nuova pagina e il ripristino dello scroll del router.
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (!section.isConnected || window.location.hash) return;
+          section.scrollIntoView({
+            block: 'start',
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+          });
+        });
+      });
+    });
+  </script>
+
   <!-- Form handling script -->
   <script is:inline>
     function initContactForm() {
