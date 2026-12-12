@@ -7,7 +7,7 @@ Procedura: [.agents/skills/ls-commercial-growth/SKILL.md](.agents/skills/ls-comm
 | ID | Fase | Stato | Evidenza / prossimo passo |
 |---|---|---|---|
 | C01 | Consolidamento SEO tecnico | DONE | PR #61–62; run 48965903730: 94 URL, zero anomalie al collaudo. Non ripetere audit salvo regressioni. |
-| C02 | Correzioni commerciali e prezzi | DOING | PR #64 aperta; preview Netlify success, Vercel pending al controllo. Verificare build e preview, autorizzazione merge e deploy, poi controllare live. Importi invariati; IVA non applicata. |
+| C02 | Correzioni commerciali e prezzi | DOING | PR #64 aperta; build Vercel e Netlify SUCCESS; preview Vercel dpl_4DQ2iK5g4tAh7FciUXc8Kf7BCPnD READY, SHA 6bb6501. HTTP 200 su cinque servizi fiscali, audit e SEO; dicitura corretta nei cinque servizi e offerta SEO zero rimossa. Importi invariati. Restano gate merge/produzione e verifica live. |
 | C03 | Acquisizione lead | TODO | Controllare endpoint contatti e mini-analisi, test controllato CRM/email, verifica ricezione e deduplicazione; codice con fallback non equivale a test reale. |
 | C04 | Ricerca domanda e concorrenza | DOING | Campione concorrenti e mappa query→URL salvati in [report 12/12](docs/strategy/keyword-competition-2026-12-12.md). Volumi, ranking e indicizzazione effettiva non verificati. Prossimo: confronto nazionale per cluster di servizio e intento di acquisto, concorrenza, domanda verificabile e mappa query→URL; in parallelo C02/C03. Pilota Alghero sospeso. |
 | C05 | Espansione territoriale | BLOCKED | Sospesa per decisione strategica di Luca 12/12: priorità nazionale. Conservare URL locali e SEO della sede Sassari; non espandere né modificare pagine geografiche senza validazione e decisione separata. |
@@ -25,6 +25,8 @@ Procedura: [.agents/skills/ls-commercial-growth/SKILL.md](.agents/skills/ls-comm
 - Decisioni nuove: niente domini o costi extra; non creare doorway pages; prezzi coerenti con regime fiscale.
 
 ## Prossimo passo
+Checkpoint nazionale 12/12: PR #66 (SHA 6ba6161, Vercel dpl_BRoqTfhreSu8d8FNcpDwnsDZuh7g READY, Netlify SUCCESS). GET preview /, /servizi/siti-web, /servizi/creazione-siti-web-sassari, /mini-analisi, /api/contatti: 5/5 HTTP 200. H1 unico sulle quattro pagine HTML, canonical di produzione corretti, homepage nazionale e FAQ nuove, LocalBusiness e link Sassari conservati. Endpoint GET ok, NON prova POST/CRM/email; QA visivo desktop/mobile non eseguito. Nessun merge/deploy. Strategia nazionale approvata; risolvere QA visuale e gate pubblicazione senza intervenire sulle pagine città o su Ombrello.
+
 Campione nazionale e pilota 30 giorni proposto: [analisi 12/12](docs/strategy/national-seo-pilot-2026-12-12.md). Tre candidati iniziali (audit, landing, white label), da validare per domanda e margini; nessuna modifica sito o pubblicazione in questo checkpoint.
 
 C04: analisi nazionale Italia per audit sito, restyling aziendale, landing page, ottimizzazione WordPress, white label, siti per professionisti e automazioni AI per PMI. Confrontare domanda misurabile, intento commerciale, competizione, margine e capacità di consegna; mappare alle pagine esistenti. Non scegliere nuovi contenuti sulla sola presenza di concorrenti. In parallelo C02: verifica stato PR #64, build/preview e gate pubblicazione.
