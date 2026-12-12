@@ -9,7 +9,7 @@ Procedura: [.agents/skills/ls-commercial-growth/SKILL.md](.agents/skills/ls-comm
 | C01 | Consolidamento SEO tecnico | DONE | PR #61–62; run 48965903730: 94 URL, zero anomalie al collaudo. Non ripetere audit salvo regressioni. |
 | C02 | Correzioni commerciali e prezzi | DOING | PR #64 aperta; preview Netlify success, Vercel pending al controllo. Verificare build e preview, autorizzazione merge e deploy, poi controllare live. Importi invariati; IVA non applicata. |
 | C03 | Acquisizione lead | TODO | Controllare endpoint contatti e mini-analisi, test controllato CRM/email, verifica ricezione e deduplicazione; codice con fallback non equivale a test reale. |
-| C04 | Ricerca domanda e concorrenza | DOING | Inventario URL e cluster esistenti, SERP localizzate e fonti domanda gratuite; mappa query→URL; distinguere stime da dati. Può procedere in parallelo a C02/C03. |
+| C04 | Ricerca domanda e concorrenza | DOING | Campione concorrenti e mappa query→URL salvati in [report 12/12](docs/strategy/keyword-competition-2026-12-12.md). Volumi, ranking e indicizzazione effettiva non verificati. Prossimo: validazione domanda e proposta pilota Alghero; in parallelo C02/C03. |
 | C05 | Espansione territoriale | TODO | Valutare Sassari, Alghero, Olbia, altre città solo se opportunità documentata. Migliorare URL esistente prima di crearne una nuova. |
 | C06 | Specializzazione per settore | TODO | Valutare professionisti, ricettività, restyling WordPress e white label; definire proposta originale e prova di competenza, senza inventare clienti o risultati. |
 | C07 | Autorità e presenza locale | TODO | Analizzare scheda Google Business, coerenza contatti, portfolio reale, recensioni autentiche e backlink pertinenti. |
