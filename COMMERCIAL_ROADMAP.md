@@ -25,6 +25,8 @@ Procedura: [.agents/skills/ls-commercial-growth/SKILL.md](.agents/skills/ls-comm
 - Decisioni nuove: niente domini o costi extra; non creare doorway pages; prezzi coerenti con regime fiscale.
 
 ## Prossimo passo
+Campione nazionale e pilota 30 giorni proposto: [analisi 12/12](docs/strategy/national-seo-pilot-2026-12-12.md). Tre candidati iniziali (audit, landing, white label), da validare per domanda e margini; nessuna modifica sito o pubblicazione in questo checkpoint.
+
 C04: analisi nazionale Italia per audit sito, restyling aziendale, landing page, ottimizzazione WordPress, white label, siti per professionisti e automazioni AI per PMI. Confrontare domanda misurabile, intento commerciale, competizione, margine e capacità di consegna; mappare alle pagine esistenti. Non scegliere nuovi contenuti sulla sola presenza di concorrenti. In parallelo C02: verifica stato PR #64, build/preview e gate pubblicazione.
 
 ## Checkpoint C04 — 2026-12-12 (campione locale storico, superato dalla decisione nazionale)
