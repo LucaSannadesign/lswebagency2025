@@ -1,0 +1,216 @@
+name: SEO production monitor
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/seo-monitor.yml'
+  repository_dispatch:
+    types: [vercel.deployment.success]
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-monitor-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.event_name != 'repository_dispatch' || github.event.client_payload.environment == 'production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Audit public website (read only)
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures
+          import os
+          import re
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+          import urllib.robotparser
+          import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+
+          BASE = "https://www.lswebagency.com"
+          SITEMAP = BASE + "/sitemap.xml"
+          UA = "LSWebAgency-SEO-Monitor/1.0"
+          failures = []
+          required = {BASE + path for path in (
+              "/", "/servizi", "/local", "/mini-analisi", "/blog",
+              "/servizi/landing-page-professionale",
+              "/servizi/ottimizzazione-seo-siti-web",
+              "/servizi/realizzazione-siti-ecommerce",
+          )}
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+
+          def same_site(url):
+              parsed = urllib.parse.urlsplit(url)
+              return parsed.scheme == "https" and parsed.netloc == "www.lswebagency.com" and not parsed.fragment
+
+          def get(url):
+              if not same_site(url):
+                  raise ValueError("URL outside allowed website")
+              opener = urllib.request.build_opener(NoRedirect())
+              request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+              for attempt in range(2):
+                  try:
+                      with opener.open(request, timeout=12) as response:
+                          return response.status, response.headers, response.read(4_000_001)
+                  except urllib.error.HTTPError as error:
+                      if attempt == 0 and error.code in (429, 500, 502, 503, 504):
+                          time.sleep(2)
+                          continue
+                      return error.code, error.headers, b""
+                  except (urllib.error.URLError, TimeoutError):
+                      if attempt == 1:
+                          raise
+                      time.sleep(2)
+
+          def decode(body):
+              if len(body) > 4_000_000:
+                  raise ValueError("Response exceeds 4 MB")
+              return body.decode("utf-8", errors="replace")
+
+          class Head(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.canonicals = []
+                  self.robots = []
+                  self.in_head = False
+
+              def handle_starttag(self, tag, attrs):
+                  if tag == "head":
+                      self.in_head = True
+                  if not self.in_head:
+                      return
+                  a = dict(attrs)
+                  if tag == "link" and "canonical" in (a.get("rel") or "").lower().split():
+                      self.canonicals.append(a.get("href") or "")
+                  if tag == "meta" and (a.get("name") or "").lower() in ("robots", "googlebot"):
+                      self.robots.append(a.get("content") or "")
+
+              def handle_endtag(self, tag):
+                  if tag == "head":
+                      self.in_head = False
+
+          def blocks_index(value):
+              return bool(re.search(r"\b(?:noindex|none)\b", value, flags=re.I))
+
+          def issue(message):
+              failures.append(message)
+              print("FAIL:", message, flush=True)
+
+          urls = []
+          robot = urllib.robotparser.RobotFileParser()
+          robots_ok = False
+          try:
+              status, headers, body = get(BASE + "/robots.txt")
+              if status != 200:
+                  raise ValueError(f"HTTP {status}")
+              if "text/plain" not in headers.get("Content-Type", "").lower():
+                  raise ValueError("unexpected content type")
+              txt = decode(body)
+              robot.parse(txt.splitlines())
+              robots_ok = True
+              maps = re.findall(r"^\s*Sitemap:\s*(\S+)", txt, re.I | re.M)
+              if maps != [SITEMAP]:
+                  issue(f"robots.txt sitemap declarations: {maps}")
+          except Exception as error:
+              issue(f"robots.txt: {error}")
+
+          try:
+              status, headers, body = get(SITEMAP)
+              if status != 200:
+                  raise ValueError(f"HTTP {status}")
+              if "xml" not in headers.get("Content-Type", "").lower():
+                  raise ValueError("unexpected content type")
+              root = ET.fromstring(decode(body))
+              ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+              if root.tag != ns + "urlset":
+                  raise ValueError("expected one XML urlset")
+              raw = [(item.findtext(ns + "loc") or "").strip() for item in root.findall(ns + "url")]
+              if not raw or len(raw) > 500:
+                  raise ValueError("expected 1-500 sitemap entries; review monitor limit")
+              if len(raw) != len(set(raw)):
+                  issue("duplicate sitemap entries")
+              for url in sorted(set(raw)):
+                  if not same_site(url):
+                      issue(f"invalid sitemap URL: {url!r}")
+                  else:
+                      urls.append(url)
+              for url in sorted(required - set(urls)):
+                  issue(f"required page absent from sitemap: {url}")
+          except Exception as error:
+              issue(f"sitemap.xml: {error}")
+
+          def audit(url):
+              errors = []
+              try:
+                  status, headers, body = get(url)
+                  if status != 200:
+                      return [f"{url}: HTTP {status} (expected 200, no redirect)"]
+                  if "text/html" not in headers.get("Content-Type", "").lower():
+                      return [f"{url}: unexpected content type"]
+                  page = Head()
+                  page.feed(decode(body))
+                  if page.canonicals != [url]:
+                      errors.append(f"{url}: canonical {page.canonicals!r}")
+                  directives = page.robots + headers.get_all("X-Robots-Tag", [])
+                  if any(blocks_index(value) for value in directives):
+                      errors.append(f"{url}: noindex/none directive")
+                  if robots_ok and not robot.can_fetch("Googlebot", url):
+                      errors.append(f"{url}: blocked by robots.txt")
+              except Exception as error:
+                  errors.append(f"{url}: {error}")
+              return errors
+
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              for errors in pool.map(audit, urls):
+                  for error in errors:
+                      issue(error)
+
+          for old, new in (
+              ("/sitemap", "/mappa-del-sito"),
+              ("/portfolio/logo-canapalandia", "/portfolio/logo-canaplandia"),
+          ):
+              try:
+                  status, headers, _ = get(BASE + old)
+                  target = urllib.parse.urljoin(BASE + old, headers.get("Location", ""))
+                  if status not in (301, 308) or target != BASE + new:
+                      issue(f"{old}: expected permanent redirect to {new}; HTTP {status}, target {target}")
+                  else:
+                      for error in audit(BASE + new):
+                          issue(error)
+              except Exception as error:
+                  issue(f"{old}: {error}")
+
+          try:
+              status, _, _ = get(BASE + "/__seo-monitor-nonexistent-page-8f32c1")
+              if status != 404:
+                  issue(f"nonexistent URL: expected HTTP 404, got {status}")
+          except Exception as error:
+              issue(f"404 probe: {error}")
+
+          summary = [
+              "# SEO production monitor",
+              f"- Sitemap URLs checked: {len(urls)}",
+              f"- Findings: {len(failures)}",
+              "- Scope: technical indexability only; not Google index coverage.",
+          ]
+          if failures:
+              summary.extend(["", "## Findings"] + ["- " + x.replace("\n", " ") for x in failures])
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+              out.write("\n".join(summary) + "\n")
+          print("\n".join(summary))
+          raise SystemExit(1 if failures else 0)
+          PY
