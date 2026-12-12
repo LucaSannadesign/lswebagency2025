@@ -3,6 +3,7 @@ import Layout from '@/layouts/PageLayout.astro';
 import { fetchPosts } from '@/utils/blog';
 import { getPermalink } from '@/utils/permalinks';
 import { getCollection } from 'astro:content';
+import { PRACTICES, SECONDARY } from '@/data/c3/services';
 
 export const prerender = true;
 
@@ -17,19 +18,26 @@ const normalizeEntrySlug = (entry: any) =>
 /* ---------------- Dati dinamici ---------------- */
 const posts = await fetchPosts().catch(() => []);
 const portfolioItems = await getCollection('portfolio').catch(() => []);
-const cities = await getCollection('cities').catch(() => []);
+const cities = (await getCollection('cities').catch(() => [])).filter((entry) => entry.data.published === true);
 
 /* ---------------- Pagine statiche ---------------- */
 const staticPages = [
   { title: 'Home', url: '/' },
   { title: 'Chi Siamo', url: '/chi-siamo' },
   { title: 'Servizi', url: '/servizi' },
-  { title: 'Local SEO Booster', url: '/servizi/local-seo-booster' },
+  { title: 'Valutazione iniziale gratuita', url: '/mini-analisi' },
+  { title: 'Progetto digitale per imprese', url: '/progetto-digitale-per-imprese' },
   { title: 'Portfolio', url: '/portfolio' },
   { title: 'Contatti', url: '/contatti' },
   { title: 'Blog', url: '/blog' },
   { title: 'Local', url: '/local' },
 ];
+
+const serviceLinks = Array.from(new Map(
+  [...PRACTICES, ...SECONDARY].flatMap((group) => group.links)
+    .filter((link) => link.href.startsWith('/') && !link.href.startsWith('//'))
+    .map((link) => [link.href, link] as const)
+).values());
 
 /* ---------------- SEO ---------------- */
 const metadata = {
@@ -57,6 +65,16 @@ const metadata = {
             <li>
               <a href={page.url} class="text-primary hover:underline">{page.title}</a>
             </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Servizi e percorsi specialistici -->
+      <div>
+        <h2 class="text-2xl font-semibold mb-4">Servizi e percorsi specialistici</h2>
+        <ul class="space-y-2">
+          {serviceLinks.map((link) => (
+            <li><a href={link.href} class="text-primary hover:underline">{link.label}</a></li>
           ))}
         </ul>
       </div>
