@@ -87,6 +87,7 @@ export const SECONDARY: SecondaryPath[] = [
       { label: 'Pre-accoglienza digitale per studi dentistici', href: '/servizi/pre-accoglienza-digitale' },
       { label: 'Transizione digitale per il turismo', href: '/transizione-digitale-turismo' },
       { label: 'Siti web a Sassari', href: '/servizi/creazione-siti-web-sassari' },
+      { label: 'Servizi web e SEO nelle città della Sardegna', href: '/local' },
     ],
   },
   {

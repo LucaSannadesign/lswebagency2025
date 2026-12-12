@@ -120,6 +120,14 @@ const services = Array.isArray(d?.services) && d.services.length ? d.services : 
           <p class="mx-auto mt-4 max-w-2xl text-lg text-neutral-600 dark:text-neutral-300">
             {d?.description ?? "Siti veloci, Local SEO e integrazioni AI per aumentare contatti e conversioni."}
           </p>
+          <p class="mx-auto mt-5 max-w-2xl text-sm text-neutral-600 dark:text-neutral-300">
+            LS Web Agency ha sede a Sassari e lavora con attività in tutta la Sardegna, anche da remoto.
+          </p>
+          <nav aria-label="Percorso territoriale" class="mt-5 text-sm">
+            <a href="/local" class="underline underline-offset-4">Servizi nelle città della Sardegna</a>
+            <span aria-hidden="true"> / </span>
+            <span aria-current="page">{name}</span>
+          </nav>
           <div class="mt-8">
             <a href="/contatti" class="inline-block rounded-xl px-5 py-3 ring-1 ring-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20">
               Richiedi una consulenza

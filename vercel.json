@@ -17,6 +17,11 @@
   ],
   "redirects": [
     {
+      "source": "/portfolio/logo-canapalandia",
+      "destination": "/portfolio/logo-canaplandia",
+      "permanent": true
+    },
+    {
       "source": "/blog/blog/scegliere-tipo-sito-web",
       "destination": "/blog/scegliere-tipo-sito-web",
       "permanent": true
