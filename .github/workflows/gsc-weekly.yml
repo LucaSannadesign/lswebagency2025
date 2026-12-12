@@ -1,0 +1,98 @@
+name: Search Console weekly (private report)
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/gsc-weekly.yml'
+      - 'scripts/gsc-weekly.py'
+  schedule:
+    - cron: '17 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gsc-weekly-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Offline tests
+        run: python3 scripts/gsc-weekly.py --self-test
+      - name: Test encrypted report round trip
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=Test only/' -keyout "$work/key.pem" -out "$work/cert.pem" >/dev/null 2>&1
+          printf 'synthetic report' > "$work/input"
+          openssl cms -encrypt -binary -aes-256-gcm -in "$work/input" -outform DER -out "$work/encrypted.cms" "$work/cert.pem"
+          openssl cms -decrypt -binary -inform DER -in "$work/encrypted.cms" -recip "$work/cert.pem" -inkey "$work/key.pem" -out "$work/output"
+          cmp "$work/input" "$work/output"
+
+  collect:
+    needs: test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check required configuration
+        shell: bash
+        env:
+          PROVIDER: ${{ vars.GSC_WIF_PROVIDER }}
+          ACCOUNT: ${{ vars.GSC_SERVICE_ACCOUNT }}
+          REPORT_CERT: ${{ vars.GSC_REPORT_CERT_PEM }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$PROVIDER" || -z "$ACCOUNT" || -z "$REPORT_CERT" ]]; then
+            echo "::error::Search Console is not configured; see docs/gsc-monitoring.md."
+            exit 1
+          fi
+          printf '%s\n' "$REPORT_CERT" | openssl x509 -noout -checkend 0 >/dev/null
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        with:
+          workload_identity_provider: ${{ vars.GSC_WIF_PROVIDER }}
+          service_account: ${{ vars.GSC_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+          access_token_lifetime: 1200s
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Collect and encrypt private data
+        shell: bash
+        env:
+          GSC_TOKEN: ${{ steps.auth.outputs.access_token }}
+          GSC_SITE: ${{ vars.GSC_SITE || 'https://www.lswebagency.com/' }}
+          REPORT_CERT: ${{ vars.GSC_REPORT_CERT_PEM }}
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          export GSC_REPORT_PATH="$work/report.json"
+          printf '%s\n' "$REPORT_CERT" > "$work/cert.pem"
+          python3 scripts/gsc-weekly.py
+          openssl cms -encrypt -binary -aes-256-gcm -in "$GSC_REPORT_PATH" -outform DER -out "$RUNNER_TEMP/gsc-report.cms" "$work/cert.pem"
+      - name: Publish encrypted artifact only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gsc-weekly-encrypted
+          path: ${{ runner.temp }}/gsc-report.cms
+          if-no-files-found: error
+          retention-days: 30
