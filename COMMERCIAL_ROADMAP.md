@@ -9,7 +9,7 @@ Procedura: [.agents/skills/ls-commercial-growth/SKILL.md](.agents/skills/ls-comm
 | C01 | Consolidamento SEO tecnico | DONE | PR #61–62; run 48965903730: 94 URL, zero anomalie al collaudo. Non ripetere audit salvo regressioni. |
 | C02 | Correzioni commerciali e prezzi | DOING | PR #64 aperta; preview Netlify success, Vercel pending al controllo. Verificare build e preview, autorizzazione merge e deploy, poi controllare live. Importi invariati; IVA non applicata. |
 | C03 | Acquisizione lead | TODO | Controllare endpoint contatti e mini-analisi, test controllato CRM/email, verifica ricezione e deduplicazione; codice con fallback non equivale a test reale. |
-| C04 | Ricerca domanda e concorrenza | TODO | Inventario URL e cluster esistenti, SERP localizzate e fonti domanda gratuite; mappa query→URL; distinguere stime da dati. Può procedere in parallelo a C02/C03. |
+| C04 | Ricerca domanda e concorrenza | DOING | Inventario URL e cluster esistenti, SERP localizzate e fonti domanda gratuite; mappa query→URL; distinguere stime da dati. Può procedere in parallelo a C02/C03. |
 | C05 | Espansione territoriale | TODO | Valutare Sassari, Alghero, Olbia, altre città solo se opportunità documentata. Migliorare URL esistente prima di crearne una nuova. |
 | C06 | Specializzazione per settore | TODO | Valutare professionisti, ricettività, restyling WordPress e white label; definire proposta originale e prova di competenza, senza inventare clienti o risultati. |
 | C07 | Autorità e presenza locale | TODO | Analizzare scheda Google Business, coerenza contatti, portfolio reale, recensioni autentiche e backlink pertinenti. |
@@ -27,6 +27,11 @@ Procedura: [.agents/skills/ls-commercial-growth/SKILL.md](.agents/skills/ls-comm
 ## Prossimo passo
 C04: inventario URL locali e servizi, mappatura intenti e campione SERP per Sassari, Alghero, Olbia e due settori. Prioritizzare in base a domanda verificabile, competizione e potenziale di ricavo. In parallelo C02: verifica stato PR #64, build/preview e gate pubblicazione.
 
+## Checkpoint C04 — 2026-12-12
+Stato DOING. Inventario verificato nel codice: 8 città già con published=true nella collection cities: Sassari, Alghero, Olbia, Cagliari, Nuoro, Oristano, Porto Torres e Quartu Sant'Elena. Il template src/pages/local/[slug].astro genera le route. Titoli generici «[città] — Servizi Local»; verificare live, contenuti, indexability e GSC quando disponibile. Non creare nuove route città.
+Mappa preliminare: /servizi/siti-web = nazionale; /servizi/creazione-siti-web-sassari = transazionale Sassari; /local/sassari = hub locale multiservizio da distinguere; /local/alghero e /local/olbia = migliorare contenuti esistenti solo con intento distinto. Campione ricerca web: https://www.chefstudio.it/realizzazione-siti-web-sassari/ (Sassari, turismo), https://www.webconsulentzia.com/ (Olbia, booking), https://websardinia.it/dove-operiamo (copertura Sardegna), https://bizstudio.it/siti-web/per/medici/ e https://www.inclinic.it/realizzazione-siti-web-per-medici/ (specializzazione sanitaria). Presenza concorrenti non dimostra domanda o volumi. Prima priorità: confrontare contenuti attuali, intento e risultati organici per singola query; poi decidere se ottimizzare titoli/contenuti, senza promesse non verificabili. Nessuna nuova pagina ancora autorizzata o creata.
+Automazione quotidiana non creata: limite 5/5; mantenere task esistenti. Proseguire con checkpoint manuale o consolidare programmazione solo quando accessibile.
+ 
 ## Archivio checkpoint precedente
 # LS Web Agency — Commercial Roadmap
 
