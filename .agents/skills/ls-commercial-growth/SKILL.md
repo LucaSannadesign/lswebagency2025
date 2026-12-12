@@ -15,6 +15,7 @@ Usa COMMERCIAL_ROADMAP.md come registro canonico e questa skill come procedura. 
 6. Misura richieste qualificate, preventivi, vendite, tasso lead/visite e, se disponibili, impression/click non brand; nessuna stima di volume spacciata per dato.
  
 ## Gate
+- Priorità nazionale Italia (decisione Luca 12/12/2026): analisi e crescita per cluster di servizio; Sassari rimane sede reale e mercato secondario. Non espandere né modificare pagine territoriali senza validazione e decisione separata. Il pilota Alghero è sospeso. Prima di scegliere una nuova pagina verificare domanda, intento, concorrenza, margini e URL esistenti.
 - Nessun nuovo dominio, abbonamento, budget pubblicitario o infrastruttura senza approvazione.
 - Nessuna pagina città/settore senza evidenza di intento distinto, utilità originale, offerta reale, cannibalizzazione valutata e mappatura keyword→URL. Non inventare sedi, recensioni, risultati, prezzi o casi studio.
 - Prezzi pubblicati trasparenti: IVA non applicata se regime forfettario confermato; accessori espliciti. Non cambiare importi senza approvazione.
