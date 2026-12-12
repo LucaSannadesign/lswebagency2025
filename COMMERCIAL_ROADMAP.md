@@ -1,5 +1,35 @@
 # LS Web Agency — Commercial Roadmap
 
+Aggiornamento: 2026-12-12. Obiettivo: richieste qualificate e fatturato, senza nuovi costi fissi.
+Procedura: [.agents/skills/ls-commercial-growth/SKILL.md](.agents/skills/ls-commercial-growth/SKILL.md).
+
+## Stato operativo
+| ID | Fase | Stato | Evidenza / prossimo passo |
+|---|---|---|---|
+| C01 | Consolidamento SEO tecnico | DONE | PR #61–62; run 48965903730: 94 URL, zero anomalie al collaudo. Non ripetere audit salvo regressioni. |
+| C02 | Correzioni commerciali e prezzi | DOING | PR #64 aperta; preview Netlify success, Vercel pending al controllo. Verificare build e preview, autorizzazione merge e deploy, poi controllare live. Importi invariati; IVA non applicata. |
+| C03 | Acquisizione lead | TODO | Controllare endpoint contatti e mini-analisi, test controllato CRM/email, verifica ricezione e deduplicazione; codice con fallback non equivale a test reale. |
+| C04 | Ricerca domanda e concorrenza | TODO | Inventario URL e cluster esistenti, SERP localizzate e fonti domanda gratuite; mappa query→URL; distinguere stime da dati. Può procedere in parallelo a C02/C03. |
+| C05 | Espansione territoriale | TODO | Valutare Sassari, Alghero, Olbia, altre città solo se opportunità documentata. Migliorare URL esistente prima di crearne una nuova. |
+| C06 | Specializzazione per settore | TODO | Valutare professionisti, ricettività, restyling WordPress e white label; definire proposta originale e prova di competenza, senza inventare clienti o risultati. |
+| C07 | Autorità e presenza locale | TODO | Analizzare scheda Google Business, coerenza contatti, portfolio reale, recensioni autentiche e backlink pertinenti. |
+| C08 | Acquisizione commerciale | TODO | Selezionare prospect e predisporre messaggi personalizzati; invii solo con autorizzazione e rispetto privacy. Può procedere in parallelo. |
+| C09 | Misurazione | TODO | Baseline lead qualificati, preventivi, vendite, conversioni; GSC quando disponibile. Confronto periodico con azioni concrete. |
+| GSC | Integrazione API | BLOCKED | PR #63 integrata, collaudo offline riuscito; account di servizio creato secondo utente, da verificare. Completare da computer WIF e autorizzazioni secondo docs/gsc-monitoring.md. Nessun costo o chiave permanente. Non blocca C04–C08. |
+
+## Regole di avanzamento
+- Concludi un passo con evidenza e passa al prossimo indipendente. Non fermare tutto su un blocco.
+- Mantieni un solo registro canonico, non duplicare audit o automazioni.
+- Non pubblicare, inviare, acquistare o cambiare permessi senza autorizzazione pertinente.
+- Nessun dato sensibile in questo repository pubblico.
+- Decisioni nuove: niente domini o costi extra; non creare doorway pages; prezzi coerenti con regime fiscale.
+
+## Prossimo passo
+C04: inventario URL locali e servizi, mappatura intenti e campione SERP per Sassari, Alghero, Olbia e due settori. Prioritizzare in base a domanda verificabile, competizione e potenziale di ricavo. In parallelo C02: verifica stato PR #64, build/preview e gate pubblicazione.
+
+## Archivio checkpoint precedente
+# LS Web Agency — Commercial Roadmap
+
 Last update: 2026-09-11
 
 ## STEP CORRENTE
