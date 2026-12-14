@@ -28,6 +28,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import concurrent.futures
+          import json
           import os
           import re
           import time
@@ -82,26 +83,92 @@ jobs:
               return body.decode("utf-8", errors="replace")
 
           class Head(HTMLParser):
-              def __init__(self):
+              def __init__(self, url):
                   super().__init__()
+                  self.url = url
                   self.canonicals = []
                   self.robots = []
                   self.in_head = False
+                  self.jsonld = []
+                  self.script = None
+                  self.legacy_links = set()
 
               def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == "script" and (a.get("type") or "").lower().strip() == "application/ld+json":
+                      self.script = []
+                  if tag == "a" and a.get("href"):
+                      target = urllib.parse.urlsplit(urllib.parse.urljoin(self.url, a["href"]))
+                      if target.netloc == "www.lswebagency.com" and target.path.rstrip("/") == "/servizi/social-media-marketing":
+                          self.legacy_links.add(target.path)
                   if tag == "head":
                       self.in_head = True
                   if not self.in_head:
                       return
-                  a = dict(attrs)
                   if tag == "link" and "canonical" in (a.get("rel") or "").lower().split():
                       self.canonicals.append(a.get("href") or "")
                   if tag == "meta" and (a.get("name") or "").lower() in ("robots", "googlebot"):
                       self.robots.append(a.get("content") or "")
 
+              def handle_data(self, data):
+                  if self.script is not None:
+                      self.script.append(data)
+
               def handle_endtag(self, tag):
+                  if tag == "script" and self.script is not None:
+                      self.jsonld.append("".join(self.script))
+                      self.script = None
                   if tag == "head":
                       self.in_head = False
+
+          def breadcrumb_errors(page):
+              errors = []
+              def walk(node):
+                  if isinstance(node, list):
+                      for child in node:
+                          yield from walk(child)
+                  elif isinstance(node, dict):
+                      types = node.get("@type", [])
+                      if types == "BreadcrumbList" or isinstance(types, list) and "BreadcrumbList" in types:
+                          yield node
+                      for child in node.values():
+                          yield from walk(child)
+              for raw in page.jsonld:
+                  try:
+                      document = json.loads(raw)
+                  except ValueError:
+                      errors.append("invalid rendered JSON-LD")
+                      continue
+                  for trail in walk(document):
+                      items = trail.get("itemListElement")
+                      if not isinstance(items, list) or len(items) < 2:
+                          errors.append("BreadcrumbList needs at least two items")
+                          continue
+                      for pos, entry in enumerate(items, 1):
+                          if not isinstance(entry, dict) or entry.get("position") != pos:
+                              errors.append(f"invalid breadcrumb position {pos}")
+                              continue
+                          item = entry.get("item")
+                          if isinstance(item, dict):
+                              item = item.get("@id") or item.get("id")
+                          if item is None and pos == len(items) and "item" not in entry:
+                              continue  # Google permits an omitted final item.
+                          try:
+                              parsed = urllib.parse.urlsplit(item) if isinstance(item, str) else None
+                              valid = parsed and parsed.scheme == "https" and parsed.netloc == "www.lswebagency.com" and not parsed.query and not parsed.fragment and not any(ch.isspace() for ch in item)
+                          except ValueError:
+                              valid = False
+                          if not valid:
+                              errors.append(f"invalid breadcrumb URL at position {pos}")
+              return errors
+
+          # Regression fixtures exercise rendered HTML, including graph/object IDs.
+          fixture = Head(BASE + "/demo")
+          fixture.feed('<script type="application/ld+json">{"@graph":[{"@type":"BreadcrumbList","itemListElement":[{"position":1,"item":{"@id":"https://www.lswebagency.com/"}},{"position":2}]}]}</script>')
+          assert not breadcrumb_errors(fixture)
+          bad = Head(BASE + "/demo")
+          bad.feed('<script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"position":1,"item":"/servizi"},{"position":2}]}</script><a href="/servizi/social-media-marketing">old</a>')
+          assert breadcrumb_errors(bad) and bad.legacy_links
 
           def blocks_index(value):
               return bool(re.search(r"\b(?:noindex|none)\b", value, flags=re.I))
@@ -161,8 +228,11 @@ jobs:
                       return [f"{url}: HTTP {status} (expected 200, no redirect)"]
                   if "text/html" not in headers.get("Content-Type", "").lower():
                       return [f"{url}: unexpected content type"]
-                  page = Head()
+                  page = Head(url)
                   page.feed(decode(body))
+                  errors.extend(f"{url}: {error}" for error in breadcrumb_errors(page))
+                  for path in sorted(page.legacy_links):
+                      errors.append(f"{url}: link to retired URL {path}")
                   if page.canonicals != [url]:
                       errors.append(f"{url}: canonical {page.canonicals!r}")
                   directives = page.robots + headers.get_all("X-Robots-Tag", [])
@@ -193,6 +263,14 @@ jobs:
                           issue(error)
               except Exception as error:
                   issue(f"{old}: {error}")
+
+          # The GSC-reported legacy URL has no replacement; ensure it stays out of
+          # the sitemap and the HTML navigation instead of masking its 404.
+          retired = BASE + "/servizi/social-media-marketing"
+          if retired in urls:
+              issue("retired social-media-marketing URL in sitemap")
+          for error in audit(BASE + "/mappa-del-sito"):
+              issue(error)
 
           try:
               status, _, _ = get(BASE + "/__seo-monitor-nonexistent-page-8f32c1")
