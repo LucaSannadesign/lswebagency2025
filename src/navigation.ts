@@ -24,6 +24,7 @@ export const headerData = {
       ],
     },
     { text: 'Portfolio', href: '/portfolio' },
+    { text: 'Formazione', href: '/formazione' },
     { text: 'Blog', href: '/blog' },
     { text: 'Contatti', href: '/contatti' },
   ],
@@ -40,6 +41,7 @@ export const footerData = {
     { text: 'SEO Locale', href: '/servizi/seo-locale' },
     { text: 'Pagamenti', href: '/pagamenti' },
     { text: 'Portfolio', href: '/portfolio' },
+    { text: 'Formazione', href: '/formazione' },
     { text: 'Blog', href: '/blog' },
     { text: 'Contatti', href: '/contatti' },
 

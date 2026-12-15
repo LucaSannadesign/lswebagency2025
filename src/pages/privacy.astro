@@ -1,5 +1,6 @@
 ---
 import Layout from '@/layouts/PageLayout.astro';
+import { FORMATION_NOTICE_VERSION } from '@/lib/formationNotice.mjs';
 
 export const prerender = true;
 
@@ -23,18 +24,21 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <section class="container mx-auto px-6 py-12 text-lg text-gray-700 dark:text-gray-300">
+  <section class="privacy-page container mx-auto px-6 py-12 text-lg text-gray-700 dark:text-gray-300">
     <h1 class="text-3xl font-bold text-center text-gray-900 dark:text-white mb-6">
       Privacy Policy
     </h1>
 
     <p class="text-center max-w-3xl mx-auto mb-8">
-      Ultimo aggiornamento: <strong>14 Marzo 2025</strong>
+      Ultimo aggiornamento: <strong>15 dicembre 2026</strong> (aggiunta la sezione 8, richieste sui corsi di formazione)
     </p>
 
     <div class="text-center mb-10">
       <a href="#cookie" class="inline-block rounded-md ring-1 ring-emerald-400 px-4 py-2 hover:bg-emerald-50 dark:hover:bg-emerald-900/20">
         Vai alla sezione “Cookie”
+      </a>
+      <a href="#formazione" class="ml-3 inline-block rounded-md ring-1 ring-neutral-300 px-4 py-2 hover:bg-neutral-50 dark:hover:bg-neutral-900/20">
+        Richieste sui corsi di formazione
       </a>
       <button
         type="button"
@@ -91,7 +95,27 @@ const metadata = {
     >
       Gestisci preferenze cookie
     </button>
+
+    <h2 id="formazione" class="text-2xl font-semibold mt-8 scroll-mt-24">8. Richieste di informazioni sui corsi di formazione (LSWA Academy)</h2>
+    <p class="text-base">Versione dell’informativa: <strong>{FORMATION_NOTICE_VERSION}</strong>. Questa sezione integra le precedenti per il modulo della pagina <a href="/formazione" class="text-primary underline">Formazione</a>.</p>
+    <ul class="list-disc list-inside space-y-2 mt-3">
+      <li><strong>Dati raccolti:</strong> percorso di interesse, profilo (professionista, privato, azienda, ente), nome e cognome, email, nome dell’azienda o dell’ente quando richiesto, obiettivo descritto liberamente (facoltativo), data della richiesta e versione di questa informativa. Ti chiediamo di non inserire dati sanitari o altri dati particolari nel campo libero.</li>
+      <li><strong>Finalità:</strong> rispondere alla tua richiesta e informarti su date, programma e condizioni del percorso scelto; inviarti una conferma di ricezione e avvisare il nostro staff della richiesta.</li>
+      <li><strong>Base giuridica:</strong> misure precontrattuali adottate su tua richiesta (art. 6, par. 1, lett. b GDPR). La protezione del modulo da invii automatici e abusi si basa sul legittimo interesse alla sicurezza del servizio (art. 6, par. 1, lett. f).</li>
+      <li><strong>Nessun marketing:</strong> i dati non sono usati per newsletter, promozioni o altre comunicazioni commerciali e non vengono inseriti nelle liste dei contatti commerciali. Un’eventuale newsletter richiederebbe un consenso separato e facoltativo, che questo modulo non raccoglie.</li>
+      <li><strong>Conferimento:</strong> facoltativo; senza nome, email e presa visione dell’informativa non possiamo rispondere alla richiesta.</li>
+      <li><strong>Protezione antispam:</strong> l’indirizzo IP non viene salvato in chiaro. Ne conserviamo un’impronta cifrata non reversibile senza una chiave segreta, usata solo per limitare gli invii ripetuti.</li>
+      <li><strong>Conservazione:</strong> richieste che non diventano un’iscrizione, <strong>90 giorni</strong> dall’invio, poi cancellazione automatica; impronte antispam, <strong>24 ore</strong>. Se ti iscrivi a un corso, i dati sono conservati per il tempo necessario alle finalità contrattuali e amministrative e agli obblighi di legge applicabili.</li>
+      <li><strong>Fornitori che trattano i dati per nostro conto:</strong> Supabase (database, data center nell’Unione Europea, Irlanda), Vercel (hosting e funzioni del sito), Resend (invio delle email di conferma e di avviso). Vercel e Resend hanno sede negli Stati Uniti: gli eventuali trasferimenti avvengono con le garanzie previste dagli artt. 44–49 GDPR indicate nei rispettivi accordi sul trattamento dei dati.</li>
+      <li><strong>Decisioni automatizzate:</strong> nessuna. Ogni richiesta viene letta e gestita da una persona.</li>
+      <li><strong>Diritti:</strong> puoi chiedere in ogni momento accesso, rettifica, cancellazione, limitazione od opposizione scrivendo a <a href="mailto:info@lswebagency.com" class="text-primary underline">info@lswebagency.com</a>, e proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" class="text-primary underline" rel="noopener">garanteprivacy.it</a>).</li>
+    </ul>
   </section>
+
+  <style>
+    /* WCAG 1.4.3: text-primary (#1f5a54) is 2.4:1 on the dark background; brand mint is used in dark theme only. */
+    :global(.dark) .privacy-page a.text-primary { color: #8fd3c8; }
+  </style>
 
   <!-- JSON-LD -->
   <script

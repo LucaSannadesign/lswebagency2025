@@ -35,6 +35,10 @@
 | Notifiche transazionali via Resend | `formationNotify.server.mjs`, attivabile con un secondo interruttore |
 | Nessun nuovo costo | `pg_cron` incluso nel piano; Resend esistente; nessuna dipendenza nuova |
 
+### Conferma definitiva del titolare (2026-12-15, dopo il collaudo)
+
+Politica di conservazione per l'MVP **confermata come implementata**: richieste non convertite 90 giorni; dati antispam 24 ore; corsisti iscritti secondo le finalità contrattuali e amministrative. L'indicazione di 180 giorni arrivata da un'altra sessione è stata **respinta dal titolare** e non è stata applicata.
+
 ## 3. File modificati e commit
 
 **Sito — `4d65d767`**
@@ -109,7 +113,7 @@
 - Il rate limit per IP penalizza le reti con NAT condiviso: 5 richieste ogni 10 minuti.
 - `UNIQUE(course,email)` non distingue le edizioni dello stesso corso.
 - Le variabili `import.meta.env` lato server vengono incorporate al build. Dopo ogni modifica alle variabili d'ambiente serve un nuovo deploy, come per gli altri endpoint esistenti.
-- Le richieste convertite non hanno ancora una scadenza: la loro conservazione va definita insieme al rapporto con il cliente.
+- Richieste convertite (corsisti iscritti): escluse dalla cancellazione automatica; conservazione secondo le finalità contrattuali e amministrative applicabili (decisione del titolare, 2026-12-15).
 - La migrazione non è versionata in `ls-crm/db/`: la fonte unica resta `docs/formation/` del sito, per evitare una seconda copia divergente.
 
 ## 7. Rollback

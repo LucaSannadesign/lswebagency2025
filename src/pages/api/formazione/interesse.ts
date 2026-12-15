@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { isPreviewDeployment } from '../../../lib/deployEnv';
 import { handleFormationIntake } from '../../../lib/formationIntake.server.mjs';
 import { sendFormationNotifications } from '../../../lib/formationNotify.server.mjs';
+import { FORMATION_NOTICE_VERSION } from '../../../lib/formationNotice.mjs';
 
 export const prerender = false;
 export const POST: APIRoute = async ({ request, clientAddress }) => {
@@ -23,7 +24,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return await handleFormationIntake(request, {
       enabled, clientIp: clientAddress,
       secret: import.meta.env.FORMATION_RATE_SECRET,
-      noticeVersion: import.meta.env.FORMATION_NOTICE_VERSION,
+      noticeVersion: FORMATION_NOTICE_VERSION,
       store: async (params: Record<string, string>) => {
         const {data,error} = await db.rpc('formation_intake_submit',params);
         if (error) throw new Error('intake store unavailable');

@@ -2,11 +2,12 @@
 import PageLayout from '@/layouts/PageLayout.astro';
 import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import { isPreviewDeployment } from '@/lib/deployEnv';
+import { FORMATION_NOTICE_VERSION } from '@/lib/formationNotice.mjs';
 const demoMode = isPreviewDeployment();
 // Real intake only in production with the explicit release flag (same rule as the API).
 const intakeLive = !demoMode && import.meta.env.VERCEL_ENV === 'production' && import.meta.env.FORMATION_INTAKE_ENABLED === 'true';
 const showForm = demoMode || intakeLive;
-const noticeVersion = demoMode ? 'demo-v1' : String(import.meta.env.FORMATION_NOTICE_VERSION ?? '');
+const noticeVersion = FORMATION_NOTICE_VERSION;
 // Same public, international business number used by the existing site assistant.
 const rawWhatsApp = String(import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '').trim();
 const normalizedWhatsApp = rawWhatsApp.replace(/[\s().-]/g, '').replace(/^(?:\+|00)/, '');
@@ -30,7 +31,8 @@ const metadata = {
   title: 'Corsi di intelligenza artificiale e formazione digitale | LS Web Agency',
   description: 'Percorsi online live di AI, automazione e web design. Formazione pratica per professionisti e collaborazioni per scuole, enti e aziende.',
   canonical: '/formazione',
-  robots: { index: false, follow: false },
+  // Indexable in production only; previews stay noindex (also enforced by the middleware header).
+  robots: demoMode ? { index: false, follow: false } : { index: true, follow: true },
   ignoreTitleTemplate: true,
 };
 ---

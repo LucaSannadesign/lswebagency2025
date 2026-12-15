@@ -21,6 +21,7 @@ export async function GET({ site }: { site: URL }) {
     '/chi-siamo',
     '/servizi',
     '/portfolio',
+    '/formazione',
     '/contatti',
     '/blog',
     '/local',
