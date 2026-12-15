@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
 import { handleFormationIntake } from '../src/lib/formationIntake.server.mjs';
+import { sendFormationNotifications } from '../src/lib/formationNotify.server.mjs';
 
 const run = promisify(execFile);
 const HOST = process.env.LSWA_FORMATION_PGHOST;
@@ -70,8 +71,10 @@ test.describe('LSWA-ACADEMY-010 database integration', { skip, concurrency: fals
     const { stdout } = await run('psql', ['-X', '-At', '-h', HOST, '-p', PORT, '-U', 'postgres', '-d', DB, '-c', "SELECT to_regprocedure('public.formation_intake_submit(text,text,text,text,text,text,text,text)') IS NOT NULL"]);
     assert.equal(stdout.trim(), 't', 'run LSWA-ACADEMY-010_run.sh first');
   });
-  test.beforeEach(() => admin('TRUNCATE public.formation_intake, public.formation_intake_rate'));
-  test.after(() => admin('TRUNCATE public.formation_intake, public.formation_intake_rate'));
+  // CASCADE also empties the 011 audit trail (formation_intake_events) when present.
+  const RESET = 'TRUNCATE public.formation_intake, public.formation_intake_rate CASCADE';
+  test.beforeEach(() => admin(RESET));
+  test.after(() => admin(RESET));
 
   test('concurrency: 25 simultaneous sessions, one IP -> exactly 5 accepted', async () => {
     const results = await contended(25, (i) => rpc({ ...base(i), p_rate_key: 'a'.repeat(64) }, { barrier: true }));
@@ -140,5 +143,24 @@ test.describe('LSWA-ACADEMY-010 database integration', { skip, concurrency: fals
     const r = await handleFormationIntake(request(person), { ...options(), store: (p) => rpc({ ...p, p_notice_version: '' }) });
     assert.equal(r.status, 503);
     assert.deepEqual(await r.json(), { ok: false, error: 'NOT_AVAILABLE' });
+  });
+
+  // LSWA-ACADEMY-011: notification outcome recorded in the database, once, with Resend mocked.
+  test('handler -> DB -> notify: one send pair per new request, outcome recorded once (011)', async (t) => {
+    if (await admin("SELECT to_regprocedure('public.formation_intake_record_notification(text,text,text,text,text)') IS NULL") === 't') {
+      t.skip('011 migration not applied'); return;
+    }
+    const sent = [];
+    const fetchImpl = async (_url, init) => { sent.push(JSON.parse(init.body).to[0]); return new Response('{"id":"msg_test"}', { status: 200 }); };
+    const record = (req) => (internal, confirmation, error) => psql('authenticator', [
+      '-v', 'c=' + req.course, '-v', 'e=' + req.email, '-v', 'i=' + internal, '-v', 'k=' + confirmation, '-v', 'x=' + error,
+    ], "BEGIN;\nSET LOCAL ROLE service_role;\nSELECT public.formation_intake_record_notification(:'c', :'e', :'i', :'k', :'x');\nCOMMIT;");
+    const notify = (req) => sendFormationNotifications(req, { enabled: true, apiKey: 're_test_dummy', from: 'test@example.invalid', internalTo: 'interno@example.invalid', fetchImpl, record: record(req) });
+    const first = await handleFormationIntake(request(person), { ...options('198.51.100.20'), notify });
+    const again = await handleFormationIntake(request(person), { ...options('198.51.100.21'), notify });
+    assert.equal(first.status, 202); assert.equal(again.status, 202);
+    assert.deepEqual(sent, ['interno@example.invalid', 'demo@example.invalid']);
+    assert.equal(await admin("SELECT internal_notification || '|' || confirmation_notification || '|' || notification_error || '|' || (notified_at IS NOT NULL) FROM public.formation_intake"), 'sent|sent||true');
+    assert.equal(await admin("SELECT count(*) FROM public.formation_intake_events WHERE action = 'notification'"), '1');
   });
 });
