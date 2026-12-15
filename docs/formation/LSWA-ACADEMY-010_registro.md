@@ -5,6 +5,7 @@
 | Attività | LSWA-ACADEMY-010 — Database e collaudo |
 | Data | 2026-12-15 |
 | Branch | `feature/lswa-academy-005-formazione` (base `4f63e800`) |
+| Commit | `a8a360ae` (push il 2026-12-15, build di anteprima Vercel `success`) |
 | Ambiente | PostgreSQL 17.11 locale, cluster usa-e-getta (solo socket Unix, nessuna porta TCP), eliminato a fine prova |
 | Database di produzione | **non toccato** (solo lettura dei metadati di progetto: versione Postgres) |
 | Stato di accettazione | **ACCETTATO (collaudo locale)**: database e API Supabase verificati su ambienti usa-e-getta; nessun ambiente remoto coinvolto |
@@ -39,7 +40,7 @@
 | `tests/formationSupabase.integration.mjs` | test API reali `supabase-js` → Kong → PostgREST → Postgres su stack Supabase **locale**; rifiuta qualsiasi URL non loopback (SKIP) |
 | `docs/formation/LSWA-ACADEMY-010_run.sh` | esecuzione completa e riproducibile: crea il cluster, esegue tutto, lo distrugge; utilizzabile anche in CI con un server PG17 usa-e-getta |
 
-Nessun file applicativo modificato. Comando: `bash docs/formation/LSWA-ACADEMY-010_run.sh`.
+Nessun file applicativo modificato. Commit `a8a360ae`. Comando: `bash docs/formation/LSWA-ACADEMY-010_run.sh`.
 
 ## 4. Test eseguiti e risultati
 
@@ -120,7 +121,7 @@ Nota di trasparenza: durante l'ispezione della configurazione di Kong un filtro 
 
 ## 7. Rollback
 
-Nessuna modifica a database reali, configurazioni o codice applicativo. Per annullare (rimuove anche `tests/formationSupabase.integration.mjs`):
+Nessuna modifica a database reali, configurazioni o codice applicativo. Per annullare: `git revert a8a360ae`. Prima del commit:
 
 ```bash
 rm docs/formation/LSWA-ACADEMY-010_supabase-bootstrap.sql docs/formation/LSWA-ACADEMY-010_acceptance.sql \

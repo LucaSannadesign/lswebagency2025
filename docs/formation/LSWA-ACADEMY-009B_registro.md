@@ -6,7 +6,9 @@
 | Data | 2026-12-15 |
 | Branch | `feature/lswa-academy-005-formazione` (base `4f63e800`) |
 | Ambiente | worktree locale isolato, nessun deploy |
-| Stato di accettazione | **TECNICAMENTE COMPLETATO IN LOCALE — VERIFICA PENDENTE SU ANTEPRIMA VERCEL** |
+| Stato di accettazione | **ACCETTATO IN ANTEPRIMA** — pubblicazione in produzione soggetta ad approvazione |
+| Commit | `ab3c4c00` (push su `feature/lswa-academy-005-formazione` il 2026-12-15) |
+| Anteprima | `dpl_C8sfj9bY71t1nhQvh6V6mWatTksF` · `lswebagency2025-onnr6bvjm-lucasannadesigns-projects.vercel.app` (target: preview) |
 
 ## 1. Analisi iniziale
 
@@ -28,7 +30,7 @@
 | `src/pages/formazione.astro` | blocco "Catalogo formazione digitale 2027" in fondo alla sezione `#corsi`: formato, pagine e peso dichiarati; link "Consulta il catalogo" (nuova scheda, annunciata ai lettori di schermo) e "Scarica il PDF" (`download` con il nome file ufficiale). Solo classi C3 esistenti (`c3-btn c3-btn--s`) e tre regole CSS locali. |
 | `vercel.json` | header `X-Robots-Tag: noindex, nofollow` su `/formazione/*.pdf`, coerente con il `noindex` della pagina finché il lancio non è approvato. |
 
-Commit: **nessuno**. Le regole del progetto vietano commit e push senza approvazione.
+Commit: `ab3c4c00`, eseguito dopo approvazione esplicita del titolare.
 
 ## 3. Test eseguiti
 
@@ -59,13 +61,18 @@ Commit: **nessuno**. Le regole del progetto vietano commit e push senza approvaz
 - Basso: se il catalogo cambia, il PDF va sostituito mantenendo lo stesso URL; la cache Vercel predefinita dei file statici si rivalida.
 - Al lancio pubblico va rimosso l'header `noindex` dal PDF insieme al `noindex` della pagina, altrimenti il PDF resta fuori dall'indice.
 
-## 6. Verifiche ancora da fare (anteprima Vercel, dopo approvazione del push)
+## 6. Verifica sull'anteprima Vercel (eseguita)
 
-```bash
-curl -sI https://<anteprima>.vercel.app/formazione/lswa-catalogo-formazione-digitale-2027.pdf
-```
+| Verifica | Esito |
+| --- | --- |
+| Build Vercel del commit `a8a360ae` | `success` |
+| `GET /formazione/lswa-catalogo-formazione-digitale-2027.pdf` | 200, `application/pdf`, 93.186 byte, `content-disposition: inline` |
+| `x-robots-tag` del PDF | `noindex, nofollow`: è il valore della regola di `vercel.json`, diverso dal default Vercel per le anteprime (`noindex`), quindi la regola è attiva |
+| `GET /formazione` | 200, `meta robots noindex, nofollow`, header `noindex, nofollow`, canonical `https://www.lswebagency.com/formazione` |
+| Blocco catalogo in pagina | presenti i link "Consulta" e "Scarica" con `download` al nome ufficiale |
+| Modulo | in modalità dimostrativa ("Anteprima tecnica") |
 
-Atteso: `200`, `content-type: application/pdf`, `x-robots-tag: noindex, nofollow`. Aprire il PDF da iPhone/Android (visualizzatore nativo) e verificare il download da desktop.
+Lettura dell'anteprima protetta tramite il connettore Vercel (link di condivisione temporaneo, 23 ore). La verifica visiva responsive resta quella locale (§3): l'HTML servito in anteprima contiene lo stesso markup.
 
 ## 7. Rollback
 
@@ -76,8 +83,8 @@ git restore src/pages/formazione.astro vercel.json
 rm public/formazione/lswa-catalogo-formazione-digitale-2027.pdf
 ```
 
-Dopo il commit: `git revert <sha>`. Nessun dato, database o servizio esterno coinvolto.
+Dopo il commit: `git revert ab3c4c00`. Nessun dato, database o servizio esterno coinvolto.
 
 ## 8. Archiviazione
 
-Il registro va salvato in Drive in `LSWA Academy / 03 - Sito e piattaforma`. Stato dell'archiviazione indicato nel riepilogo della sessione.
+Archiviato in Drive in `03 - Sito e piattaforma` (v1 superata dalla v2 con commit e verifica anteprima).
