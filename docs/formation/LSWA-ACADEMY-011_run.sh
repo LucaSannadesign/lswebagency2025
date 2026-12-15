@@ -59,6 +59,12 @@ $restored$;
 SQL
 echo "== re-applying 011 after rollback"
 run LSWA-ACADEMY-011_crm-migration.sql
+echo "== 015 post-migration check (the read-only query used in Production)"
+CHECK="$(psql -X -At -F '|' -v ON_ERROR_STOP=1 -d "$DB" -f LSWA-ACADEMY-015_post-migration-check.sql)"
+echo "$CHECK"
+if grep -q '|f$' <<<"$CHECK" || [[ "$(grep -c '|t$' <<<"$CHECK")" -ne 11 ]]; then
+  echo "FAIL 015: post-migration check"; exit 4
+fi
 cd "$ROOT"
 node --test tests/formationDb.integration.mjs
 echo "== LSWA-ACADEMY-011: all database acceptance tests passed"
