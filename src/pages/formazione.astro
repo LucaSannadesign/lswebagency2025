@@ -6,7 +6,8 @@ const demoMode = isPreviewDeployment();
 // Same public, international business number used by the existing site assistant.
 const rawWhatsApp = String(import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '').trim();
 const normalizedWhatsApp = rawWhatsApp.replace(/[\s().-]/g, '').replace(/^(?:\+|00)/, '');
-const whatsappNumber = /^[1-9]\d{6,14}$/.test(normalizedWhatsApp) ? normalizedWhatsApp : '';
+// Fallback: existing published business contact in C3Footer and /contatti.
+const whatsappNumber = /^[1-9]\d{6,14}$/.test(normalizedWhatsApp) ? normalizedWhatsApp : '393403223494';
 const whatsappHref = (message: string) => whatsappNumber
   ? 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message)
   : '';
