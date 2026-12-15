@@ -19,6 +19,9 @@ const courses = [
   { slug: 'ai-automation', title: 'AI Automation', description: 'Automazioni e agenti AI per il business.', hours: 10, meetings: 5, price: 299, status: 'Raccolta interesse', audience: 'Professionisti e aziende con conoscenze di base dell’AI generativa.', outcome: 'Un workflow dimostrativo per classificare richieste e predisporre risposte da verificare.', modules: ['Analisi dei processi', 'Automazioni no-code con Make', 'Integrazione di servizi e API', 'Agenti AI e supervisione', 'Monitoraggio e sicurezza'] },
   { slug: 'ai-web-design', title: 'AI Web Design', description: 'Progettazione e sviluppo web assistiti dall’AI.', hours: 12, meetings: 6, price: 349, status: 'Raccolta interesse', audience: 'Designer e aspiranti sviluppatori con conoscenze elementari di HTML e CSS.', outcome: 'Una landing page responsive, con verifiche di accessibilità, SEO e pubblicazione.', modules: ['Brief e architettura dell’informazione', 'Wireframe e progettazione visiva', 'HTML e CSS assistiti dall’AI', 'Responsive design', 'SEO e qualità', 'Git e pubblicazione'] },
 ] as const;
+// LSWA-ACADEMY-009B — official catalog from the project archive, served as a static asset.
+// Static files bypass the middleware: noindex for this PDF is set in vercel.json.
+const catalogPdf = { href: '/formazione/lswa-catalogo-formazione-digitale-2027.pdf', filename: 'LSWA_Catalogo-formazione-digitale_2027.pdf' };
 const metadata = {
   title: 'Corsi di intelligenza artificiale e formazione digitale | LS Web Agency',
   description: 'Percorsi online live di AI, automazione e web design. Formazione pratica per professionisti e collaborazioni per scuole, enti e aziende.',
@@ -63,6 +66,16 @@ const metadata = {
             </article>
           ))}
         </div>
+        <aside class="academy-catalog" aria-labelledby="catalogo-title">
+          <div>
+            <h3 id="catalogo-title">Catalogo formazione digitale 2027</h3>
+            <p class="academy-muted">PDF · 4 pagine · 91 KB. Le schede dei tre percorsi in un unico documento; gli stessi contenuti sono consultabili in questa pagina.</p>
+          </div>
+          <div class="academy-catalog-actions">
+            <a class="c3-btn c3-btn--s" href={catalogPdf.href} type="application/pdf" target="_blank" rel="noopener" data-formation-catalog="consulta">Consulta il catalogo <span class="sr-only">(PDF, si apre in una nuova scheda)</span></a>
+            <a class="c3-btn c3-btn--s" href={catalogPdf.href} type="application/pdf" download={catalogPdf.filename} data-formation-catalog="scarica">Scarica il PDF <span class="sr-only">(91 KB)</span></a>
+          </div>
+        </aside>
       </div>
     </section>
     <section class="c3-sec c3-sec--ivory" aria-labelledby="metodo-title">
@@ -151,6 +164,9 @@ const metadata = {
   .academy-whatsapp:focus-visible { outline:3px solid var(--link); outline-offset:3px; }
   .academy-split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(1.5rem,5vw,5rem); align-items: start; }
   .academy-method { margin-top: 2.5rem; }
+  .academy-catalog { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .academy-catalog > div:first-child { flex: 1 1 32ch; min-width: 0; }
+  .academy-catalog-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
   .academy form { display: grid; gap: .85rem; }
   .academy label { font-weight: 650; }
   .academy-consent { display:flex; gap:.7rem; align-items:flex-start; min-height:44px; }
