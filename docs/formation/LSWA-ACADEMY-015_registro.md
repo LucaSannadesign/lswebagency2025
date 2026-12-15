@@ -35,7 +35,7 @@ Mancavano: una verifica eseguibile in produzione dopo la migrazione, un ordine d
 | Integrazione | branch vs `origin/main` | 0 commit indietro, merge senza conflitti |
 | CRM | PR #109: test, Vercel, GitGuardian | pass |
 | CRM | build Cloudflare `mail-hub-imap-tls-probe` | fail, **preesistente**: fallisce su tutte le PR #102–#109, la PR non tocca worker né wrangler |
-| Anteprima | deployment Vercel del push 013/015 | vedi registro su Drive, versione aggiornata dopo il push |
+| Anteprima | Vercel `dpl_FT38NyyAgghtCvUXbDhjnQSRwcn6` (sha `644d99a7`) | READY. `/formazione` 200 con `X-Robots-Tag: noindex, nofollow`, `data-notice-version="formazione-2026-12"`, link `/privacy#formazione`, voce di menu e footer; `/privacy` con sezione 8, versione, 90 giorni / 24 ore; `sitemap.xml` con `/formazione` (in anteprima `noindex`) |
 
 **NON ESEGUITI** (richiedono gate o credenziali): migrazione su `jzluttmlyailndrhmedh`; `pg_cron` reale; pagina CRM con login reale; invio Resend reale; smoke test di produzione. Il check 015 non è stato sottoposto a mutation test proprio; i casi che copre coincidono con quelli già provati dalle mutazioni 011.
 
