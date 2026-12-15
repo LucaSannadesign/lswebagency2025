@@ -3,6 +3,10 @@ import PageLayout from '@/layouts/PageLayout.astro';
 import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import { isPreviewDeployment } from '@/lib/deployEnv';
 const demoMode = isPreviewDeployment();
+// Real intake only in production with the explicit release flag (same rule as the API).
+const intakeLive = !demoMode && import.meta.env.VERCEL_ENV === 'production' && import.meta.env.FORMATION_INTAKE_ENABLED === 'true';
+const showForm = demoMode || intakeLive;
+const noticeVersion = demoMode ? 'demo-v1' : String(import.meta.env.FORMATION_NOTICE_VERSION ?? '');
 // Same public, international business number used by the existing site assistant.
 const rawWhatsApp = String(import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '').trim();
 const normalizedWhatsApp = rawWhatsApp.replace(/[\s().-]/g, '').replace(/^(?:\+|00)/, '');
@@ -95,26 +99,58 @@ const metadata = {
           <p class="c3-kicker">03 / Manifestazione di interesse</p>
           <h2 id="interest-title">Quale percorso ti interessa?</h2>
           <p>La manifestazione di interesse non comporta acquisti né impegni. AI Professional è il primo percorso in preparazione.</p>
-          <p class="academy-muted">{demoMode ? "Anteprima tecnica: il modulo usa esclusivamente dati di prova. Nessuna email e nessun salvataggio." : "La raccolta di interesse tramite modulo non è ancora attiva."}</p>
+          <p class="academy-muted">{demoMode ? "Anteprima tecnica: il modulo è quello reale, ma qui i dati non vengono salvati né inviati. Usa solo dati di prova." : intakeLive ? "Ti rispondiamo per email. Nessun acquisto, nessuna newsletter: usiamo i dati solo per questa richiesta." : "La raccolta di interesse tramite modulo non è ancora attiva."}</p>
           {generalWhatsApp ? <p><a class="academy-whatsapp" href={generalWhatsApp} target="_blank" rel="noopener noreferrer" data-formation-wa="generale" data-formation-wa-location="interesse">Preferisci un contatto diretto? Scrivimi su WhatsApp <span class="sr-only">(nuova scheda)</span></a></p> : <p><a class="academy-whatsapp" href="/contatti">Contatta LS Web Agency</a></p>}
         </div>
         <div class="academy-card">
-          {demoMode ? <form id="academy-interest-form" aria-describedby="academy-demo-note">
-            <p id="academy-demo-note" class="academy-muted">Dati dimostrativi: Test Demo · test@example.invalid. Non inserire dati personali.</p>
-            <label for="academy-course">Percorso</label>
-            <select id="academy-course" required>
-              {courses.map((course) => <option value={course.slug}>{course.title}</option>)}
-              <option value="collaborazioni">Docenze e collaborazioni</option>
-            </select>
-            <label for="academy-profile">Profilo</label>
-            <select id="academy-profile" required>
-              <option value="">Seleziona un profilo</option>
-              <option value="professionista">Professionista o freelance</option><option value="privato">Privato o studente</option><option value="azienda">Azienda</option><option value="ente">Scuola o ente</option>
-            </select>
-            <label class="academy-consent"><input id="academy-demo-ack" type="checkbox" required /> Confermo di utilizzare solo dati dimostrativi (simulazione, non consenso reale).</label>
-            <button type="button" class="c3-btn c3-btn--p" id="academy-demo-submit" disabled>Simula la richiesta</button>
+          {showForm ? <form id="academy-interest-form" novalidate data-notice-version={noticeVersion} data-mode={demoMode ? 'preview' : 'live'} aria-describedby={demoMode ? 'academy-demo-note' : undefined}>
+            {demoMode && <p id="academy-demo-note" class="academy-muted">Anteprima: dati di prova già compilati. Non inserire dati personali reali.</p>}
+            <p class="academy-muted academy-required-note">Tutti i campi sono obbligatori, salvo dove indicato.</p>
+            <div class="academy-field">
+              <label for="academy-course">Percorso</label>
+              <select id="academy-course" name="course" required>
+                {courses.map((course) => <option value={course.slug}>{course.title}</option>)}
+                <option value="collaborazioni">Docenze e collaborazioni (aziende ed enti)</option>
+              </select>
+            </div>
+            <div class="academy-field">
+              <label for="academy-profile">Profilo</label>
+              <select id="academy-profile" name="profile" required aria-describedby="academy-profile-error">
+                <option value="">Seleziona un profilo</option>
+                <option value="professionista">Professionista o freelance</option><option value="privato">Privato o studente</option><option value="azienda">Azienda</option><option value="ente">Scuola o ente pubblico</option>
+              </select>
+              <p id="academy-profile-error" class="academy-error" hidden></p>
+            </div>
+            <div class="academy-field" id="academy-organization-field" hidden>
+              <label for="academy-organization">Nome dell’azienda o dell’ente</label>
+              <input id="academy-organization" name="organization" type="text" autocomplete="organization" maxlength="150" aria-describedby="academy-organization-error" />
+              <p id="academy-organization-error" class="academy-error" hidden></p>
+            </div>
+            <div class="academy-field">
+              <label for="academy-name">Nome e cognome</label>
+              <input id="academy-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="100" value={demoMode ? 'Test Demo' : undefined} aria-describedby="academy-name-error" />
+              <p id="academy-name-error" class="academy-error" hidden></p>
+            </div>
+            <div class="academy-field">
+              <label for="academy-email">Email</label>
+              <input id="academy-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required maxlength="254" value={demoMode ? 'test@example.invalid' : undefined} aria-describedby="academy-email-hint academy-email-error" />
+              <p id="academy-email-hint" class="academy-muted">Ti scriviamo qui, solo per questa richiesta.</p>
+              <p id="academy-email-error" class="academy-error" hidden></p>
+            </div>
+            <div class="academy-field">
+              <label for="academy-goal">Cosa vorresti ottenere <span class="academy-optional">(facoltativo)</span></label>
+              <textarea id="academy-goal" name="goal" rows="3" maxlength="500" aria-describedby="academy-goal-hint academy-goal-error"></textarea>
+              <p id="academy-goal-hint" class="academy-muted">Massimo 500 caratteri. Non indicare dati sanitari o altri dati particolari.</p>
+              <p id="academy-goal-error" class="academy-error" hidden></p>
+            </div>
+            <div class="academy-hp" aria-hidden="true"><label for="academy-website">Lascia vuoto questo campo</label><input id="academy-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+            <div class="academy-field">
+              <label class="academy-consent"><input id="academy-privacy" name="privacy" type="checkbox" required aria-describedby="academy-privacy-error" /> <span>Ho letto l’<a href="/privacy#formazione" target="_blank" rel="noopener">informativa privacy<span class="sr-only"> (si apre in una nuova scheda)</span></a>. I dati servono solo a rispondere a questa richiesta: niente newsletter né promozioni.</span></label>
+              <p id="academy-privacy-error" class="academy-error" hidden></p>
+            </div>
+            <button type="submit" class="c3-btn c3-btn--p" id="academy-submit">{demoMode ? 'Invia (anteprima, nessun salvataggio)' : 'Invia la richiesta'}</button>
             <p id="academy-feedback" role="status" aria-live="polite"></p>
-            <noscript><p>La simulazione richiede JavaScript. Nessun dato viene inviato.</p></noscript>
+            <noscript><p>Il modulo richiede JavaScript. In alternativa scrivici dalla pagina <a href="/contatti">Contatti</a>.</p></noscript>
           </form> : <p>Modulo non disponibile. Le date saranno comunicate prima dell’apertura delle iscrizioni.</p>}
         </div>
       </div>
@@ -172,7 +208,16 @@ const metadata = {
   .academy-consent { display:flex; gap:.7rem; align-items:flex-start; min-height:44px; }
   .academy-consent input { flex:none; margin-top:.35rem; accent-color:var(--c3-ion); width:1.2rem; height:1.2rem; }
   .academy button:disabled { opacity:.6; cursor:not-allowed; }
-  .academy select,.academy textarea { width: 100%; color: var(--ink); background: var(--bg); border: 1px solid var(--ctrl); border-radius: 6px; padding: .7rem; min-height: 44px; font: inherit; }
+  .academy-field { display: grid; gap: .4rem; min-width: 0; }
+  .academy-field[hidden], .academy-error[hidden] { display: none; }
+  .academy input[type="text"], .academy input[type="email"] { width: 100%; color: var(--ink); background: var(--bg); border: 1px solid var(--ctrl); border-radius: 6px; padding: .7rem; min-height: 44px; font: inherit; }
+  .academy .academy-field [aria-invalid="true"] { border-color: var(--c3-ion); border-width: 2px; }
+  .academy-error { margin: 0; font-weight: 650; color: var(--ink); }
+  .academy-error::before { content: "⚠ "; color: var(--c3-ion); }
+  .academy-optional { font-weight: 400; color: var(--mute); }
+  .academy-consent a { color: var(--link); text-decoration: underline; }
+  .academy-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .academy select,.academy textarea { width: 100%; box-sizing: border-box; color: var(--ink); background: var(--bg); border: 1px solid var(--ctrl); border-radius: 6px; padding: .7rem; min-height: 44px; font: inherit; }
   .academy textarea { resize: vertical; }
   .academy :is(a,button,summary,select,textarea,input):focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
   .academy-faq { max-width: 850px; }
@@ -199,26 +244,73 @@ const metadata = {
   initFormationWhatsApp();
   document.addEventListener('astro:page-load', initFormationWhatsApp);
 
+  const FIELD_MESSAGES: Record<string, [string, string]> = {
+    profile: ['academy-profile', 'Seleziona il profilo che ti descrive.'],
+    organization: ['academy-organization', 'Indica il nome dell’azienda o dell’ente (almeno 2 caratteri).'],
+    name: ['academy-name', 'Indica nome e cognome (da 2 a 100 caratteri).'],
+    email: ['academy-email', 'Inserisci un indirizzo email valido, ad esempio nome@dominio.it.'],
+    goal: ['academy-goal', 'Il testo può contenere al massimo 500 caratteri.'],
+    privacy: ['academy-privacy', 'Per inviare la richiesta conferma di aver letto l’informativa privacy.'],
+  };
+
   function initAcademy() {
     const form = document.querySelector<HTMLFormElement>('#academy-interest-form');
     const select = document.querySelector<HTMLSelectElement>('#academy-course');
     const profile = document.querySelector<HTMLSelectElement>('#academy-profile');
-    const ack = document.querySelector<HTMLInputElement>('#academy-demo-ack');
-    const submit = document.querySelector<HTMLButtonElement>('#academy-demo-submit');
+    const orgField = document.querySelector<HTMLElement>('#academy-organization-field');
+    const org = document.querySelector<HTMLInputElement>('#academy-organization');
+    const submit = document.querySelector<HTMLButtonElement>('#academy-submit');
     const feedback = document.querySelector<HTMLElement>('#academy-feedback');
-    if (!form || !select || !profile || !ack || !submit || !feedback || form.dataset.ready === 'true') return;
+    if (!form || !select || !profile || !orgField || !org || !submit || !feedback || form.dataset.ready === 'true') return;
     form.dataset.ready = 'true';
-    submit.disabled = false;
-    form.onsubmit = (event) => event.preventDefault();
+    const preview = form.dataset.mode === 'preview';
+    const field = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
     let pending = false;
+
+    const setError = (key: string, show: boolean) => {
+      const [id, message] = FIELD_MESSAGES[key];
+      const input = field(id);
+      const error = document.getElementById(id + '-error');
+      if (!input || !error) return;
+      input.setAttribute('aria-invalid', String(show));
+      error.hidden = !show;
+      error.textContent = show ? message : '';
+    };
     const syncProfile = () => {
       const b2b = select.value === 'collaborazioni';
       for (const option of Array.from(profile.options)) {
-        option.disabled = b2b && ['privato','professionista'].includes(option.value);
+        option.disabled = b2b && ['privato', 'professionista'].includes(option.value);
       }
       if (profile.selectedOptions[0]?.disabled) profile.value = '';
+      const needsOrg = ['azienda', 'ente'].includes(profile.value);
+      orgField.hidden = !needsOrg;
+      org.required = needsOrg;
+      if (!needsOrg) { org.value = ''; setError('organization', false); }
+      if (preview && needsOrg && !org.value) org.value = 'Organizzazione Demo';
     };
+    // Client checks mirror the server (formationLead.mjs); the server remains authoritative.
+    const validate = (): string[] => {
+      const invalid: string[] = [];
+      const name = (field('academy-name')?.value ?? '').trim();
+      const email = (field('academy-email')?.value ?? '').trim();
+      const goal = (field('academy-goal')?.value ?? '').trim();
+      if (!profile.value) invalid.push('profile');
+      if (org.required && org.value.trim().length < 2) invalid.push('organization');
+      if (name.length < 2 || name.length > 100) invalid.push('name');
+      if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) invalid.push('email');
+      if (goal.length > 500) invalid.push('goal');
+      if (!(field('academy-privacy') as HTMLInputElement | null)?.checked) invalid.push('privacy');
+      for (const key of Object.keys(FIELD_MESSAGES)) setError(key, invalid.includes(key));
+      return invalid;
+    };
+    const lock = (locked: boolean) => {
+      pending = locked;
+      submit.disabled = locked;
+      submit.setAttribute('aria-busy', String(locked));
+    };
+
     select.addEventListener('change', syncProfile);
+    profile.addEventListener('change', syncProfile);
     document.querySelectorAll<HTMLAnchorElement>('[data-academy-course]').forEach((link) => {
       link.onclick = () => {
         if (pending) return;
@@ -228,39 +320,65 @@ const metadata = {
         feedback.textContent = '';
       };
     });
-    submit.onclick = async () => {
-      if (pending || !form.reportValidity()) return;
-      pending = true;
-      submit.disabled = true;
-      select.disabled = true;
-      profile.disabled = true;
-      ack.disabled = true;
-      feedback.textContent = 'Simulazione in corso…';
+
+    form.onsubmit = async (event) => {
+      event.preventDefault();
+      if (pending) return;
+      const invalid = validate();
+      if (invalid.length) {
+        feedback.textContent = invalid.length === 1 ? 'Controlla il campo evidenziato.' : `Controlla i ${invalid.length} campi evidenziati.`;
+        field(FIELD_MESSAGES[invalid[0]][0])?.focus();
+        return;
+      }
+      lock(true);
+      feedback.textContent = 'Invio in corso…';
       try {
-        // Only fixed fictional contact data. No user-entered personal data.
         const payload = {
           course: select.value, profile: profile.value,
-          name: 'Test Demo', email: 'test@example.invalid',
-          organization: ['azienda','ente'].includes(profile.value) ? 'Organizzazione Demo' : '',
-          goal: 'Richiesta di prova', website: '',
-          privacyNoticeAcknowledged: ack.checked, privacyNoticeVersion: 'demo-v1'
+          name: (field('academy-name')?.value ?? '').trim(),
+          email: (field('academy-email')?.value ?? '').trim(),
+          organization: org.required ? org.value.trim() : '',
+          goal: (field('academy-goal')?.value ?? '').trim(),
+          website: field('academy-website')?.value ?? '',
+          privacyNoticeAcknowledged: (field('academy-privacy') as HTMLInputElement | null)?.checked === true,
+          privacyNoticeVersion: form.dataset.noticeVersion,
         };
         const response = await fetch('/api/formazione/interesse', {
-          method: 'POST', headers: {'Content-Type':'application/json'},
-          body: JSON.stringify(payload), cache:'no-store', credentials:'same-origin',
-          signal: AbortSignal.timeout(10000)
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload), cache: 'no-store', credentials: 'same-origin',
+          signal: AbortSignal.timeout(15000),
         });
-        const result = await response.json();
-        if (!response.ok || result.ok !== true || result.preview !== true) throw new Error('preview not confirmed');
-        feedback.textContent = 'Simulazione confermata dal server. Nessun dato inviato al CRM o via email.';
+        const result = await response.json().catch(() => ({}));
+        if (response.ok && result.ok === true && (!preview || result.preview === true)) {
+          feedback.textContent = preview
+            ? 'Anteprima: risposta del server ricevuta. Nessun dato è stato salvato o inviato.'
+            : 'Richiesta ricevuta. Ti abbiamo inviato una conferma per email: se non la trovi, controlla lo spam. Nessun acquisto è stato effettuato.';
+          if (!preview) {
+            form.reset();
+            syncProfile();
+            try {
+              const consent = JSON.parse(localStorage.getItem('ls_cookie_consent_v1') || 'null');
+              const dataLayer = (window as Window & { dataLayer?: Record<string, unknown>[] }).dataLayer;
+              // Course and profile only: never name, email or free text.
+              if (consent?.analytics === true) dataLayer?.push({ event: 'formation_interest_submit', course: payload.course, profile: payload.profile });
+            } catch { /* analytics never blocks the form */ }
+          }
+        } else if (response.status === 422 && result.field === 'privacy') {
+          // The box was checked client-side: the server rejected an outdated notice version.
+          feedback.textContent = 'L’informativa privacy è stata aggiornata: ricarica la pagina e riprova.';
+        } else if (response.status === 422 && typeof result.field === 'string' && FIELD_MESSAGES[result.field]) {
+          setError(result.field, true);
+          feedback.textContent = 'Controlla il campo evidenziato.';
+          field(FIELD_MESSAGES[result.field][0])?.focus();
+        } else if (response.status === 429) {
+          feedback.textContent = 'Abbiamo ricevuto troppe richieste da questa connessione. Riprova tra 10 minuti.';
+        } else {
+          feedback.textContent = 'Il servizio non è disponibile in questo momento. Riprova più tardi o scrivici dalla pagina Contatti.';
+        }
       } catch {
-        feedback.textContent = 'Simulazione non confermata. Riprova: nessuna adesione è stata registrata.';
+        feedback.textContent = 'Connessione non riuscita. Nessuna richiesta è stata registrata: riprova.';
       } finally {
-        pending = false;
-        submit.disabled = false;
-        select.disabled = false;
-        profile.disabled = false;
-        ack.disabled = false;
+        lock(false);
       }
     };
     syncProfile();

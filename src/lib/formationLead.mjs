@@ -14,6 +14,7 @@ export function prepareTrainingLead(raw) {
   if (email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || /[\u0000-\u001f\u007f]/.test(email)) return fail("email");
   if (organization.length>150 || /[\u0000-\u001f\u007f]/.test(organization)) return fail("organization");
   if (course==="collaborazioni" && (!["azienda","ente"].includes(profile) || organization.length<2)) return fail("organization");
+  if (["azienda","ente"].includes(profile) && organization.length<2) return fail("organization"); // LSWA-ACADEMY-011: companies and public bodies are always identified
   if (goal.length>500 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(goal)) return fail("goal");
   if (raw.privacyNoticeAcknowledged!==true) return fail("privacy");
   if (raw.website!==undefined && (typeof raw.website!=="string" || raw.website.trim()!=="")) return fail("honeypot");

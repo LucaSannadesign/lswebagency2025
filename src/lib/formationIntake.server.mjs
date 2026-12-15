@@ -10,7 +10,9 @@ const json = (status, data, headers = {}) => new Response(JSON.stringify(data), 
 const accepted = () => json(202, { ok: true, message: 'Richiesta ricevuta. Nessun acquisto effettuato.' });
 
 // Adapter-independent; store must enforce atomic persistent rate limit and dedupe.
-export async function handleFormationIntake(request, { enabled = false, clientIp, secret, noticeVersion, store }) {
+// notify (optional) runs only for a NEW request ('accepted'), never for a duplicate;
+// its failure never changes the response, so a stored request is never reported lost.
+export async function handleFormationIntake(request, { enabled = false, clientIp, secret, noticeVersion, store, notify }) {
   if (!enabled) return json(503, { ok: false, error: 'NOT_AVAILABLE' });
   if (request.method !== 'POST') return json(405, { ok: false, error: 'METHOD' }, { Allow: 'POST' });
   const origin = request.headers.get('origin');
@@ -41,7 +43,11 @@ export async function handleFormationIntake(request, { enabled = false, clientIp
   const { course, profile, goal } = JSON.parse(parsed.lead.notes);
   const rateKey = createHmac('sha256', secret).update('formation-ip:v1:' + clientIp.toLowerCase()).digest('hex');
   try {
-    const result = await store({ p_rate_key: rateKey, p_course: course, p_email: parsed.lead.email, p_name: parsed.lead.contact_name, p_profile: profile, p_organization: typeof raw.organization === 'string' ? raw.organization.trim() : '', p_goal: goal, p_notice_version: noticeVersion });
+    const organization = typeof raw.organization === 'string' ? raw.organization.trim() : '';
+    const result = await store({ p_rate_key: rateKey, p_course: course, p_email: parsed.lead.email, p_name: parsed.lead.contact_name, p_profile: profile, p_organization: organization, p_goal: goal, p_notice_version: noticeVersion });
+    if (result === 'accepted' && typeof notify === 'function') {
+      try { await notify({ course, profile, name: parsed.lead.contact_name, email: parsed.lead.email, organization, goal, noticeVersion }); } catch { /* recorded by notify */ }
+    }
     if (result === 'accepted' || result === 'duplicate') return accepted();
     if (result === 'rate_limited') return json(429, { ok: false, error: 'TRY_LATER' }, { 'Retry-After': '600' });
   } catch { /* Fail closed. Never log PII or provider response. */ }

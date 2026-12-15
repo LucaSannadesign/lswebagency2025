@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { createClient } from '@supabase/supabase-js';
 import { isPreviewDeployment } from '../../../lib/deployEnv';
 import { handleFormationIntake } from '../../../lib/formationIntake.server.mjs';
+import { sendFormationNotifications } from '../../../lib/formationNotify.server.mjs';
 
 export const prerender = false;
 export const POST: APIRoute = async ({ request, clientAddress }) => {
@@ -28,6 +29,20 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         if (error) throw new Error('intake store unavailable');
         return data;
       },
+      // Real email only with a second explicit flag, on top of the intake flag.
+      notify: (req: Record<string, string>) => sendFormationNotifications(req, {
+        enabled: import.meta.env.FORMATION_NOTIFICATIONS_ENABLED === 'true',
+        apiKey: import.meta.env.RESEND_API_KEY,
+        from: import.meta.env.MAIL_FROM,
+        internalTo: import.meta.env.FORMATION_NOTIFY_TO || import.meta.env.MAIL_TO,
+        replyTo: import.meta.env.FORMATION_REPLY_TO,
+        crmUrl: import.meta.env.FORMATION_CRM_URL,
+        record: async (internal: string, confirmation: string, error: string) => {
+          await db.rpc('formation_intake_record_notification', {
+            p_course: req.course, p_email: req.email, p_internal: internal, p_confirmation: confirmation, p_error: error,
+          });
+        },
+      }),
     });
   } catch { return unavailable(); }
 };

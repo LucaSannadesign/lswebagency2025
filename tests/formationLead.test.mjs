@@ -15,6 +15,10 @@ const cases = [
  ['goal limit',()=>assert.equal(prepareTrainingLead({...sample,goal:'a'.repeat(501)}).field,'goal')],
  ['marketing never enabled',()=>assert.equal(JSON.parse(prepareTrainingLead({...sample,marketingOptIn:true}).lead.notes).marketingOptIn,false)],
  ['control chars',()=>assert.equal(prepareTrainingLead({...sample,name:'Demo\nTest'}).field,'name')],
+ ['company on a course needs organization',()=>assert.equal(prepareTrainingLead({...sample,profile:'azienda'}).field,'organization')],
+ ['public body on a course needs organization',()=>assert.equal(prepareTrainingLead({...sample,profile:'ente',organization:' '}).field,'organization')],
+ ['company with organization accepted',()=>assert.equal(prepareTrainingLead({...sample,profile:'azienda',organization:'Impresa Demo'}).ok,true)],
+ ['individual needs no organization',()=>assert.equal(prepareTrainingLead({...sample,profile:'privato'}).ok,true)],
  ['no sales value',()=>assert.equal(prepareTrainingLead(sample).lead.estimated_value,0)],
 ];
 for (const [name, run] of cases) test(name,run);
