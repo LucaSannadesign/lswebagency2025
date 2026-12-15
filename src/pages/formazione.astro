@@ -1,0 +1,157 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import C3PageHero from '@/components/c3/page/C3PageHero.astro';
+
+const courses = [
+  { slug: 'ai-professional', title: 'AI Professional', description: 'Intelligenza artificiale applicata al lavoro.', hours: 8, meetings: 4, price: 249, status: 'Prima edizione in preparazione', audience: 'Professionisti, freelance, impiegati e aziende. Competenze informatiche di base; nessuna programmazione.', outcome: 'Un assistente AI personalizzato, verificato con dati dimostrativi e supervisione umana.', modules: ['Fondamenti dell’AI e prompting', 'Documenti e produttività', 'Comunicazione e contenuti digitali', 'Assistenti AI personalizzati'] },
+  { slug: 'ai-automation', title: 'AI Automation', description: 'Automazioni e agenti AI per il business.', hours: 10, meetings: 5, price: 299, status: 'Raccolta interesse', audience: 'Professionisti e aziende con conoscenze di base dell’AI generativa.', outcome: 'Un workflow dimostrativo per classificare richieste e predisporre risposte da verificare.', modules: ['Analisi dei processi', 'Automazioni no-code con Make', 'Integrazione di servizi e API', 'Agenti AI e supervisione', 'Monitoraggio e sicurezza'] },
+  { slug: 'ai-web-design', title: 'AI Web Design', description: 'Progettazione e sviluppo web assistiti dall’AI.', hours: 12, meetings: 6, price: 349, status: 'Raccolta interesse', audience: 'Designer e aspiranti sviluppatori con conoscenze elementari di HTML e CSS.', outcome: 'Una landing page responsive, con verifiche di accessibilità, SEO e pubblicazione.', modules: ['Brief e architettura dell’informazione', 'Wireframe e progettazione visiva', 'HTML e CSS assistiti dall’AI', 'Responsive design', 'SEO e qualità', 'Git e pubblicazione'] },
+] as const;
+const metadata = {
+  title: 'Corsi di intelligenza artificiale e formazione digitale | LS Web Agency',
+  description: 'Percorsi online live di AI, automazione e web design. Formazione pratica per professionisti e collaborazioni per scuole, enti e aziende.',
+  canonical: '/formazione',
+  robots: { index: false, follow: false },
+  ignoreTitleTemplate: true,
+};
+---
+<PageLayout metadata={metadata} headerTone="dark">
+  <div class="c3 c3p academy">
+    <C3PageHero kicker="Formazione digitale" index="01" title="Impara a usare l’AI. Trasforma il tuo lavoro." accent="Trasforma il tuo lavoro." lead="Corsi specialistici di intelligenza artificiale, automazione e sviluppo web. Lezioni dal vivo, esercitazioni guidate e progetti concreti." actions={[{text:'Scopri i corsi',href:'#corsi'},{text:'Docenze e collaborazioni',href:'#collaborazioni',variant:'secondary'}]}>
+      <p class="academy-muted">Online live · Piccoli gruppi · Materiali operativi</p>
+    </C3PageHero>
+    <section id="corsi" class="c3-sec c3-sec--deep" aria-labelledby="corsi-title">
+      <div class="c3-sec-in">
+        <p class="c3-kicker">01 / Catalogo</p>
+        <h2 id="corsi-title">Tre competenze. Un metodo pratico.</h2>
+        <p class="academy-intro">Un percorso alla volta, con obiettivi concreti. Le date non sono ancora definite e le iscrizioni non sono aperte.</p>
+        <div class="academy-grid">
+          {courses.map((course, i) => (
+            <article id={course.slug} class:list={['academy-card', i === 0 && 'academy-card--featured']}>
+              <p class="academy-index">0{i + 1} / {course.status}</p>
+              <h3>{course.title}</h3>
+              <p>{course.description}</p>
+              <p class="academy-muted">{course.hours} ore · {course.meetings} incontri</p>
+              <p class="academy-price">{course.price} € <span>indicativi</span></p>
+              <details>
+                <summary>Programma e destinatari</summary>
+                <p>{course.audience}</p>
+                <ol>{course.modules.map((module) => <li>{module}</li>)}</ol>
+                <p><strong>Progetto finale:</strong> {course.outcome}</p>
+              </details>
+              <a class="c3-btn c3-btn--p academy-action" href="#interesse" data-academy-course={course.slug}>Ricevi informazioni <span class="sr-only">su {course.title}</span></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="c3-sec c3-sec--ivory" aria-labelledby="metodo-title">
+      <div class="c3-sec-in">
+        <p class="c3-kicker">02 / Metodo</p>
+        <h2 id="metodo-title">Dalla teoria a un progetto concreto.</h2>
+        <div class="academy-grid academy-method">
+          <div><h3>01. Comprendi</h3><p>Principi, strumenti e limiti dell’AI, con attenzione alla verifica e alla protezione dei dati.</p></div>
+          <div><h3>02. Sperimenta</h3><p>Dimostrazioni ed esercitazioni guidate in piccoli gruppi, con materiali operativi.</p></div>
+          <div><h3>03. Realizza</h3><p>Un progetto finale per applicare le competenze al tuo contesto professionale.</p></div>
+        </div>
+      </div>
+    </section>
+    <section id="interesse" class="c3-sec c3-sec--dark" aria-labelledby="interest-title">
+      <div class="c3-sec-in academy-split">
+        <div>
+          <p class="c3-kicker">03 / Manifestazione di interesse</p>
+          <h2 id="interest-title">Quale percorso ti interessa?</h2>
+          <p>La manifestazione di interesse non comporta acquisti né impegni. AI Professional è il primo percorso in preparazione.</p>
+          <p class="academy-muted">Anteprima tecnica: il modulo non raccoglie contatti reali, non invia email e non salva dati.</p>
+        </div>
+        <div class="academy-card">
+          <form id="academy-interest-form">
+            <label for="academy-course">Percorso</label>
+            <select id="academy-course" required>
+              {courses.map((course) => <option value={course.slug}>{course.title}</option>)}
+              <option value="collaborazioni">Docenze e collaborazioni</option>
+            </select>
+            <label for="academy-profile">Profilo</label>
+            <select id="academy-profile" required>
+              <option value="">Seleziona un profilo</option>
+              <option>Professionista o freelance</option><option>Privato o studente</option><option>Azienda</option><option>Scuola o ente</option>
+            </select>
+            <label for="academy-goal">Obiettivo (facoltativo, solo dati di esempio)</label>
+            <textarea id="academy-goal" rows="3" maxlength="500" placeholder="Es. migliorare la produttività"></textarea>
+            <button type="button" class="c3-btn c3-btn--p" id="academy-demo-submit">Simula la richiesta</button>
+            <p id="academy-feedback" role="status" aria-live="polite"></p>
+            <noscript><p>La simulazione richiede JavaScript. Nessun dato viene inviato.</p></noscript>
+          </form>
+        </div>
+      </div>
+    </section>
+    <section id="collaborazioni" class="c3-sec c3-sec--ivory" aria-labelledby="partner-title">
+      <div class="c3-sec-in academy-split">
+        <div><p class="c3-kicker">04 / Scuole, enti e aziende</p><h2 id="partner-title">Formazione su misura. In collaborazione.</h2><p>Docenze, laboratori e moduli specialistici progettati in base alle esigenze dell’ente o dell’impresa.</p></div>
+        <div><h3>Competenze e modalità</h3><p>Intelligenza artificiale, automazione, web design, UX/UI e comunicazione visiva. Programmi, durata e condizioni da concordare.</p><a class="c3-btn c3-btn--p" href="#interesse" data-academy-course="collaborazioni">Richiedi informazioni per il tuo ente</a></div>
+      </div>
+    </section>
+    <section class="c3-sec c3-sec--deep" aria-labelledby="faq-title">
+      <div class="c3-sec-in academy-faq">
+        <p class="c3-kicker">05 / FAQ</p><h2 id="faq-title">Domande frequenti</h2>
+        <details><summary>Posso iscrivermi subito?</summary><p>No. La prima edizione è in preparazione. Date e condizioni saranno comunicate prima dell’apertura delle iscrizioni.</p></details>
+        <details><summary>Devo saper programmare?</summary><p>Non per AI Professional. AI Web Design richiede conoscenze elementari di HTML e CSS.</p></details>
+        <details><summary>Il corso rilascia una qualifica riconosciuta?</summary><p>Non è un percorso abilitante né una qualifica professionale riconosciuta. Eventuali attestati di partecipazione saranno descritti prima dell’acquisto.</p></details>
+        <details><summary>Sono incluse licenze software?</summary><p>Gli strumenti necessari e gli eventuali costi aggiuntivi saranno indicati prima dell’acquisto.</p></details>
+      </div>
+    </section>
+  </div>
+</PageLayout>
+<style>
+  .academy { line-height: 1.65; }
+  .academy section[id] { scroll-margin-top: 100px; }
+  .academy h2 { font-size: clamp(2rem,4vw,3.8rem); line-height: 1.08; margin: 0 0 1.4rem; font-weight: 750; }
+  .academy h3 { font-size: clamp(1.35rem,2vw,1.8rem); line-height: 1.2; margin: 0; font-weight: 700; }
+  .academy p { margin-block: .6rem; }
+  .academy-intro { max-width: 66ch; margin-bottom: 2rem !important; color: var(--mute); }
+  .academy-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem; }
+  .academy-card { background: var(--panel); border: 1px solid var(--line); padding: clamp(1.25rem,2.4vw,2rem); border-radius: var(--c3-radius); min-width: 0; display: flex; flex-direction: column; gap: .8rem; }
+  .academy-card--featured { border-color: var(--c3-ion); }
+  .academy-card p { margin: 0; }
+  .academy-index { font-size: .82rem; color: var(--c3-ion); font-weight: 650; }
+  .academy-muted { color: var(--mute); font-size: .95rem; }
+  .academy-price { font-size: 2.2rem; font-weight: 750; line-height: 1.1; }
+  .academy-price span { font-size: .9rem; font-weight: 400; color: var(--mute); }
+  .academy details { border-top: 1px solid var(--line); padding: .8rem 0; }
+  .academy summary { cursor: pointer; min-height: 44px; padding-block: .45rem; font-weight: 650; }
+  .academy ol { padding-left: 1.4rem; list-style: decimal; margin-block: .7rem; }
+  .academy-action { margin-top: auto; align-self: flex-start; }
+  .academy-split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(1.5rem,5vw,5rem); align-items: start; }
+  .academy-method { margin-top: 2.5rem; }
+  .academy form { display: grid; gap: .85rem; }
+  .academy label { font-weight: 650; }
+  .academy select,.academy textarea { width: 100%; color: var(--ink); background: var(--bg); border: 1px solid var(--ctrl); border-radius: 6px; padding: .7rem; min-height: 44px; font: inherit; }
+  .academy textarea { resize: vertical; }
+  .academy :is(a,button,summary,select,textarea):focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+  .academy-faq { max-width: 850px; }
+  @media(max-width: 850px) { .academy-grid,.academy-split { grid-template-columns: minmax(0,1fr); } }
+</style>
+<script>
+  function initAcademy() {
+    const form = document.querySelector<HTMLFormElement>('#academy-interest-form');
+    const select = document.querySelector<HTMLSelectElement>('#academy-course');
+    const profile = document.querySelector<HTMLSelectElement>('#academy-profile');
+    const submit = document.querySelector<HTMLButtonElement>('#academy-demo-submit');
+    const feedback = document.querySelector<HTMLElement>('#academy-feedback');
+    if (!form || !select || !profile || !submit || !feedback) return;
+    form.onsubmit = (event) => event.preventDefault();
+    document.querySelectorAll<HTMLAnchorElement>('[data-academy-course]').forEach((link) => {
+      link.onclick = () => {
+        const value = link.dataset.academyCourse;
+        if (value && Array.from(select.options).some((option) => option.value === value)) select.value = value;
+        feedback.textContent = '';
+      };
+    });
+    submit.onclick = () => {
+      if (!form.reportValidity()) return;
+      feedback.textContent = 'Simulazione completata. Nessun dato inviato o salvato.';
+    };
+  }
+  initAcademy();
+  document.addEventListener('astro:page-load', initAcademy);
+</script>
