@@ -3,6 +3,15 @@ import PageLayout from '@/layouts/PageLayout.astro';
 import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import { isPreviewDeployment } from '@/lib/deployEnv';
 const demoMode = isPreviewDeployment();
+// Same public, international business number used by the existing site assistant.
+const rawWhatsApp = String(import.meta.env.PUBLIC_WHATSAPP_NUMBER ?? '').trim();
+const normalizedWhatsApp = rawWhatsApp.replace(/[\s().-]/g, '').replace(/^(?:\+|00)/, '');
+const whatsappNumber = /^[1-9]\d{6,14}$/.test(normalizedWhatsApp) ? normalizedWhatsApp : '';
+const whatsappHref = (message: string) => whatsappNumber
+  ? 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(message)
+  : '';
+const generalWhatsApp = whatsappHref('Buongiorno Luca, vorrei ricevere informazioni sui percorsi di formazione digitale di LS Web Agency.');
+const partnerWhatsApp = whatsappHref('Buongiorno Luca, rappresento un’azienda o un ente e vorrei valutare una collaborazione didattica con LS Web Agency.');
 
 const courses = [
   { slug: 'ai-professional', title: 'AI Professional', description: 'Intelligenza artificiale applicata al lavoro.', hours: 8, meetings: 4, price: 249, status: 'Prima edizione in preparazione', audience: 'Professionisti, freelance, impiegati e aziende. Competenze informatiche di base; nessuna programmazione.', outcome: 'Un assistente AI personalizzato, verificato con dati dimostrativi e supervisione umana.', modules: ['Fondamenti dell’AI e prompting', 'Documenti e produttività', 'Comunicazione e contenuti digitali', 'Assistenti AI personalizzati'] },
@@ -21,6 +30,10 @@ const metadata = {
   <div class="c3 c3p academy">
     <C3PageHero kicker="Formazione digitale" index="01" title="Impara a usare l’AI. Trasforma il tuo lavoro." accent="Trasforma il tuo lavoro." lead="Corsi specialistici di intelligenza artificiale, automazione e sviluppo web. Lezioni dal vivo, esercitazioni guidate e progetti concreti." actions={[{text:'Scopri i corsi',href:'#corsi'},{text:'Docenze e collaborazioni',href:'#collaborazioni',variant:'secondary'}]}>
       <p class="academy-muted">Online live · Piccoli gruppi · Materiali operativi</p>
+      {generalWhatsApp && <a class="academy-whatsapp academy-whatsapp--hero" href={generalWhatsApp} target="_blank" rel="noopener noreferrer" data-formation-wa="generale" data-formation-wa-location="hero">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3 20.5l1.3-4.8a8.6 8.6 0 1 1 16.2-4.1Z"/><path d="M8.5 8.1c.3-.3.6-.3.8.1l1 1.8c.1.3-.1.6-.5 1 .6 1.3 1.4 2.1 2.8 2.8.4-.5.7-.7 1-.5l1.8 1c.4.2.4.5.1.8-.5.6-1.3.8-2.2.5a8 8 0 0 1-5.3-5.3c-.3-.9-.1-1.7.5-2.2Z"/></svg>
+        Parla con il docente su WhatsApp <span class="sr-only">(si apre in una nuova scheda)</span>
+      </a>}
     </C3PageHero>
     <section id="corsi" class="c3-sec c3-sec--deep" aria-labelledby="corsi-title">
       <div class="c3-sec-in">
@@ -42,6 +55,10 @@ const metadata = {
                 <p><strong>Progetto finale:</strong> {course.outcome}</p>
               </details>
               <a class="c3-btn c3-btn--p academy-action" href="#interesse" data-academy-course={course.slug}>Ricevi informazioni <span class="sr-only">su {course.title}</span></a>
+              {whatsappNumber && <a class="academy-whatsapp" href={whatsappHref('Buongiorno Luca, sono interessato al corso ' + course.title + '. Vorrei ricevere informazioni sulle prossime lezioni e sulle modalità di partecipazione.')} target="_blank" rel="noopener noreferrer" data-formation-wa={course.slug} data-formation-wa-location="catalogo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.6 7.6L3 20.5l1.3-4.8a8.6 8.6 0 1 1 16.2-4.1Z"/><path d="M8.5 8.1c.3-.3.6-.3.8.1l1 1.8c.1.3-.1.6-.5 1 .6 1.3 1.4 2.1 2.8 2.8.4-.5.7-.7 1-.5l1.8 1c.4.2.4.5.1.8-.5.6-1.3.8-2.2.5a8 8 0 0 1-5.3-5.3c-.3-.9-.1-1.7.5-2.2Z"/></svg>
+                Hai domande? Scrivimi su WhatsApp <span class="sr-only">per {course.title} (nuova scheda)</span>
+              </a>}
             </article>
           ))}
         </div>
@@ -64,7 +81,8 @@ const metadata = {
           <p class="c3-kicker">03 / Manifestazione di interesse</p>
           <h2 id="interest-title">Quale percorso ti interessa?</h2>
           <p>La manifestazione di interesse non comporta acquisti né impegni. AI Professional è il primo percorso in preparazione.</p>
-          <p class="academy-muted">{demoMode ? "Anteprima tecnica: usa esclusivamente dati di prova preimpostati. Nessun contatto reale, nessuna email e nessun salvataggio." : "La raccolta di interesse non è ancora attiva."}</p>
+          <p class="academy-muted">{demoMode ? "Anteprima tecnica: il modulo usa esclusivamente dati di prova. Nessuna email e nessun salvataggio." : "La raccolta di interesse tramite modulo non è ancora attiva."}</p>
+          {generalWhatsApp ? <p><a class="academy-whatsapp" href={generalWhatsApp} target="_blank" rel="noopener noreferrer" data-formation-wa="generale" data-formation-wa-location="interesse">Preferisci un contatto diretto? Scrivimi su WhatsApp <span class="sr-only">(nuova scheda)</span></a></p> : <p><a class="academy-whatsapp" href="/contatti">Contatta LS Web Agency</a></p>}
         </div>
         <div class="academy-card">
           {demoMode ? <form id="academy-interest-form" aria-describedby="academy-demo-note">
@@ -90,7 +108,9 @@ const metadata = {
     <section id="collaborazioni" class="c3-sec c3-sec--ivory" aria-labelledby="partner-title">
       <div class="c3-sec-in academy-split">
         <div><p class="c3-kicker">04 / Scuole, enti e aziende</p><h2 id="partner-title">Formazione su misura. In collaborazione.</h2><p>Docenze, laboratori e moduli specialistici progettati in base alle esigenze dell’ente o dell’impresa.</p></div>
-        <div><h3>Competenze e modalità</h3><p>Intelligenza artificiale, automazione, web design, UX/UI e comunicazione visiva. Programmi, durata e condizioni da concordare.</p><a class="c3-btn c3-btn--p" href="#interesse" data-academy-course="collaborazioni">Richiedi informazioni per il tuo ente</a></div>
+        <div><h3>Competenze e modalità</h3><p>Intelligenza artificiale, automazione, web design, UX/UI e comunicazione visiva. Programmi, durata e condizioni da concordare.</p><a class="c3-btn c3-btn--p" href="#interesse" data-academy-course="collaborazioni">Richiedi informazioni per il tuo ente</a>
+          {partnerWhatsApp && <p><a class="academy-whatsapp" href={partnerWhatsApp} target="_blank" rel="noopener noreferrer" data-formation-wa="collaborazioni" data-formation-wa-location="enti">Contattami su WhatsApp per una collaborazione <span class="sr-only">(nuova scheda)</span></a></p>}
+        </div>
       </div>
     </section>
     <section class="c3-sec c3-sec--deep" aria-labelledby="faq-title">
@@ -123,6 +143,11 @@ const metadata = {
   .academy summary { cursor: pointer; min-height: 44px; padding-block: .45rem; font-weight: 650; }
   .academy ol { padding-left: 1.4rem; list-style: decimal; margin-block: .7rem; }
   .academy-action { margin-top: auto; align-self: flex-start; }
+  .academy-whatsapp { display:inline-flex; align-items:center; gap:.55rem; min-height:44px; max-width:100%; align-self:flex-start; color:var(--link); font-size:.94rem; font-weight:650; text-decoration:underline; text-underline-offset:.2em; overflow-wrap:anywhere; }
+  .academy-whatsapp svg { flex:none; }
+  .academy-whatsapp--hero { border:1px solid var(--c3-ion); border-radius:6px; padding:.6rem 1rem; text-decoration:none; margin-top:.8rem; }
+  .academy-whatsapp:hover { text-decoration:underline; }
+  .academy-whatsapp:focus-visible { outline:3px solid var(--link); outline-offset:3px; }
   .academy-split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(1.5rem,5vw,5rem); align-items: start; }
   .academy-method { margin-top: 2.5rem; }
   .academy form { display: grid; gap: .85rem; }
@@ -137,6 +162,26 @@ const metadata = {
   @media(max-width: 850px) { .academy-grid,.academy-split { grid-template-columns: minmax(0,1fr); } }
 </style>
 <script>
+  // No tracking in preview or without explicit analytics consent.
+  // Never send the destination phone number, message or user data to analytics.
+  function initFormationWhatsApp() {
+    document.querySelectorAll<HTMLAnchorElement>('[data-formation-wa]').forEach((link) => {
+      if (link.dataset.waBound === 'true') return;
+      link.dataset.waBound = 'true';
+      link.addEventListener('click', () => {
+        if (import.meta.env.VERCEL_ENV !== 'production' || !['lswebagency.com','www.lswebagency.com'].includes(location.hostname)) return;
+        try {
+          const consent = JSON.parse(localStorage.getItem('ls_cookie_consent_v1') || 'null');
+          if (consent?.analytics !== true) return;
+          const dataLayer = (window as Window & { dataLayer?: Record<string, unknown>[] }).dataLayer;
+          dataLayer?.push({ event:'formation_whatsapp_click', course:link.dataset.formationWa, placement:link.dataset.formationWaLocation });
+        } catch { /* Clicking WhatsApp must remain functional without analytics. */ }
+      });
+    });
+  }
+  initFormationWhatsApp();
+  document.addEventListener('astro:page-load', initFormationWhatsApp);
+
   function initAcademy() {
     const form = document.querySelector<HTMLFormElement>('#academy-interest-form');
     const select = document.querySelector<HTMLSelectElement>('#academy-course');
