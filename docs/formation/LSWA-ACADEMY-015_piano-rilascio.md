@@ -23,7 +23,7 @@ L'ordine è scelto in modo che **ogni passo, da solo, non esponga nulla di rotto
 
 | # | Passo | Chi | Effetto visibile | Verifica | Rollback del passo |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **GATE** — snapshot pre-change: deployment di produzione attuale del sito e del CRM (ID), elenco env `FORMATION_*` (solo nomi), backup logico o PITR disponibile su Supabase | Luca / Claude in lettura | nessuno | ID annotati nel registro | — |
+| 1 | **FATTO 2026-12-15** — snapshot pre-change (registro 015 §7). Piano Supabase Free: nessun backup automatico. **Prima del passo 2, dump logico** con `supabase db dump` (schema e dati) fuori dal repository | Claude in lettura; dump: Luca | nessuno | ID annotati nel registro; file di dump presenti | — |
 | 2 | **GATE** — applicare su `jzluttmlyailndrhmedh`: `LSWA-ACADEMY-007_intake-review.sql`, poi `LSWA-ACADEMY-011_crm-migration.sql` | Luca (SQL editor) o Claude dopo approvazione | nessuno: nessun codice in produzione le usa ancora | `LSWA-ACADEMY-015_post-migration-check.sql` → 11 righe `ok = true`; `get_advisors` sicurezza senza nuovi avvisi sulle tabelle formazione | `LSWA-ACADEMY-011_rollback.sql`, poi drop di 007 |
 | 3 | **GATE** — `LSWA-ACADEMY-011_pg-cron.sql` (abilita `pg_cron`, pianifica la purge alle 03:17 UTC) | Luca | nessuno | query `cron.job` in coda al check 015: un job attivo; il giorno dopo `cron.job_run_details` con `succeeded` | `SELECT cron.unschedule('lswa-formation-purge');` |
 | 4 | **GATE** — merge della PR #109 di ls-crm su `main` e deploy di produzione del CRM | Luca | voce «Formazione» nel CRM, dietro login e allowlist | `/crm/formazione` con login: elenco vuoto, nessun messaggio «Sezione predisposta» | revert del merge; il database non cambia |

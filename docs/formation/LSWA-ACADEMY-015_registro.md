@@ -7,7 +7,7 @@
 | Branch sito | `feature/lswa-academy-005-formazione` — 013 in `0eda7eb6`, 015 nel commit successivo |
 | Branch CRM | `LucaSannadesign/ls-crm` · `feat/lswa-academy-011-formazione` — `10b1ecc`, Draft PR #109 |
 | Produzione | **non toccata**. Lettura metadati Supabase: progetto `ACTIVE_HEALTHY`, regione `eu-west-1`, PostgreSQL 17.6 |
-| Stato di accettazione | **PRONTO PER IL RILASCIO — IN ATTESA DEI GATE UMANI** (piano §1, passi 1–8) |
+| Stato di accettazione | **PRONTO PER IL RILASCIO — passo 1 (snapshot) eseguito; passi 2–8 in attesa dei gate umani** |
 
 ## 1. Analisi iniziale
 
@@ -52,3 +52,29 @@ Piano 015 §3. Rollback di emergenza: togliere `FORMATION_INTAKE_ENABLED` e `FOR
 ## 6. Gate aperti (HUMAN_GATE_REQUIRED)
 
 Passi 1–8 del piano: snapshot, migrazione 007 + 011, `pg_cron`, merge e deploy del CRM, variabili di produzione, merge e deploy del sito (pubblicazione), attivazione del modulo, attivazione delle email con canary.
+
+## 7. Snapshot pre-change — passo 1 del piano (2026-12-15, approvato da Luca)
+
+Solo lettura. Nessuna modifica, nessun valore di variabili o credenziali letto o riportato.
+
+| Risorsa | Stato rilevato | Uso nel rollback |
+| --- | --- | --- |
+| Sito — progetto Vercel `lswebagency2025` (`prj_xoDcJ5oaxNBVjZ3JdLEACbKk1Sst`) | produzione = `dpl_BkECyw2tfSomrkHr6CwYFfYAZ9ev`, READY, da `main` `ba0fe185`; precedente `dpl_8i1gE6dNobxRUbxujPA4L7udLDru` (`fb0d2314`) | Instant Rollback a `dpl_BkECyw2tfSomrkHr6CwYFfYAZ9ev` dopo il passo 6 |
+| Branch sito | basato su `ba0fe185`, la stessa revisione in produzione: il deploy del passo 6 porterà solo i commit della formazione | — |
+| CRM — progetto Vercel `ls-crm` (`prj_GmZ3MYFn3KSMBH0hh7mz41oMyvdl`) | produzione = `dpl_6CWZsoEjvjVtNoRJ8qGRU8HtuGU2`, READY, da `main` `b8696c5`, base della PR #109; precedente `dpl_6z9feW1Ep8onQgXf7sz3KVWAE4aY` | Instant Rollback a `dpl_6CWZsoEjvjVtNoRJ8qGRU8HtuGU2` dopo il passo 4 |
+| Variabili di produzione del sito (solo nomi, via CLI) | **nessuna `FORMATION_*`**. Presenti `MAIL_FROM`, `MAIL_TO`, `RESEND_API_KEY`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_SERVICE_ROLE`, `PUBLIC_SUPABASE_ANON_KEY` | il modulo resta spento finché i flag non vengono impostati |
+| Accesso API alle variabili | l'API Vercel via MCP risponde 403 all'elenco; la CLI elenca solo i nomi (valori cifrati) | — |
+| Supabase `jzluttmlyailndrhmedh` | `ACTIVE_HEALTHY`, `eu-west-1`, PostgreSQL 17.6, organizzazione su piano **Free** | — |
+| Tabelle `formation_*` | **assenti**: 007 non ancora applicata. 20 tabelle in `public`, tutte con RLS attiva | il rollback 011 + drop 007 riporta a questo stato |
+| Migrazioni registrate | 35, ultima `20261204185959 control_plane_continuity_runner_role_20261204`; nessuna della formazione | — |
+| `pg_cron` | disponibile, non installato (rilevato in 011) | — |
+| **Backup** | **non disponibili**: la documentazione Supabase indica backup giornalieri solo per i piani Pro, Team ed Enterprise e PITR come add-on a pagamento; per il piano Free raccomanda un `supabase db dump` periodico | vedi nota sotto |
+
+**Conseguenza per il passo 2.** 007 e 011 creano solo oggetti nuovi e non modificano tabelle esistenti, quindi il rollback SQL collaudato basta a tornare allo stato attuale. Non esiste però una rete di sicurezza per errori imprevisti. **Prima del passo 2 serve un dump logico** fatto da Luca, a costo zero, con la CLI già installata (`supabase` 3.6.0, `pg_dump` 17.11):
+
+```
+supabase db dump --linked -f <cartella-sicura-fuori-dal-repo>/lswa-pre-007-schema.sql
+supabase db dump --linked --data-only -f <cartella-sicura-fuori-dal-repo>/lswa-pre-007-data.sql
+```
+
+Il dump dei dati contiene dati personali (lead, messaggi): va tenuto fuori dal repository, cifrato o in un archivio ad accesso riservato, e cancellato quando non serve più.
