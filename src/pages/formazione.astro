@@ -1,6 +1,8 @@
 ---
 import PageLayout from '@/layouts/PageLayout.astro';
 import C3PageHero from '@/components/c3/page/C3PageHero.astro';
+import { isPreviewDeployment } from '@/lib/deployEnv';
+const demoMode = isPreviewDeployment();
 
 const courses = [
   { slug: 'ai-professional', title: 'AI Professional', description: 'Intelligenza artificiale applicata al lavoro.', hours: 8, meetings: 4, price: 249, status: 'Prima edizione in preparazione', audience: 'Professionisti, freelance, impiegati e aziende. Competenze informatiche di base; nessuna programmazione.', outcome: 'Un assistente AI personalizzato, verificato con dati dimostrativi e supervisione umana.', modules: ['Fondamenti dell’AI e prompting', 'Documenti e produttività', 'Comunicazione e contenuti digitali', 'Assistenti AI personalizzati'] },
@@ -62,10 +64,11 @@ const metadata = {
           <p class="c3-kicker">03 / Manifestazione di interesse</p>
           <h2 id="interest-title">Quale percorso ti interessa?</h2>
           <p>La manifestazione di interesse non comporta acquisti né impegni. AI Professional è il primo percorso in preparazione.</p>
-          <p class="academy-muted">Anteprima tecnica: il modulo non raccoglie contatti reali, non invia email e non salva dati.</p>
+          <p class="academy-muted">{demoMode ? "Anteprima tecnica: usa esclusivamente dati di prova preimpostati. Nessun contatto reale, nessuna email e nessun salvataggio." : "La raccolta di interesse non è ancora attiva."}</p>
         </div>
         <div class="academy-card">
-          <form id="academy-interest-form">
+          {demoMode ? <form id="academy-interest-form" aria-describedby="academy-demo-note">
+            <p id="academy-demo-note" class="academy-muted">Dati dimostrativi: Test Demo · test@example.invalid. Non inserire dati personali.</p>
             <label for="academy-course">Percorso</label>
             <select id="academy-course" required>
               {courses.map((course) => <option value={course.slug}>{course.title}</option>)}
@@ -74,14 +77,13 @@ const metadata = {
             <label for="academy-profile">Profilo</label>
             <select id="academy-profile" required>
               <option value="">Seleziona un profilo</option>
-              <option>Professionista o freelance</option><option>Privato o studente</option><option>Azienda</option><option>Scuola o ente</option>
+              <option value="professionista">Professionista o freelance</option><option value="privato">Privato o studente</option><option value="azienda">Azienda</option><option value="ente">Scuola o ente</option>
             </select>
-            <label for="academy-goal">Obiettivo (facoltativo, solo dati di esempio)</label>
-            <textarea id="academy-goal" rows="3" maxlength="500" placeholder="Es. migliorare la produttività"></textarea>
-            <button type="button" class="c3-btn c3-btn--p" id="academy-demo-submit">Simula la richiesta</button>
+            <label class="academy-consent"><input id="academy-demo-ack" type="checkbox" required /> Confermo di utilizzare solo dati dimostrativi (simulazione, non consenso reale).</label>
+            <button type="button" class="c3-btn c3-btn--p" id="academy-demo-submit" disabled>Simula la richiesta</button>
             <p id="academy-feedback" role="status" aria-live="polite"></p>
             <noscript><p>La simulazione richiede JavaScript. Nessun dato viene inviato.</p></noscript>
-          </form>
+          </form> : <p>Modulo non disponibile. Le date saranno comunicate prima dell’apertura delle iscrizioni.</p>}
         </div>
       </div>
     </section>
@@ -125,9 +127,12 @@ const metadata = {
   .academy-method { margin-top: 2.5rem; }
   .academy form { display: grid; gap: .85rem; }
   .academy label { font-weight: 650; }
+  .academy-consent { display:flex; gap:.7rem; align-items:flex-start; min-height:44px; }
+  .academy-consent input { flex:none; margin-top:.35rem; accent-color:var(--c3-ion); width:1.2rem; height:1.2rem; }
+  .academy button:disabled { opacity:.6; cursor:not-allowed; }
   .academy select,.academy textarea { width: 100%; color: var(--ink); background: var(--bg); border: 1px solid var(--ctrl); border-radius: 6px; padding: .7rem; min-height: 44px; font: inherit; }
   .academy textarea { resize: vertical; }
-  .academy :is(a,button,summary,select,textarea):focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+  .academy :is(a,button,summary,select,textarea,input):focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
   .academy-faq { max-width: 850px; }
   @media(max-width: 850px) { .academy-grid,.academy-split { grid-template-columns: minmax(0,1fr); } }
 </style>
@@ -136,21 +141,67 @@ const metadata = {
     const form = document.querySelector<HTMLFormElement>('#academy-interest-form');
     const select = document.querySelector<HTMLSelectElement>('#academy-course');
     const profile = document.querySelector<HTMLSelectElement>('#academy-profile');
+    const ack = document.querySelector<HTMLInputElement>('#academy-demo-ack');
     const submit = document.querySelector<HTMLButtonElement>('#academy-demo-submit');
     const feedback = document.querySelector<HTMLElement>('#academy-feedback');
-    if (!form || !select || !profile || !submit || !feedback) return;
+    if (!form || !select || !profile || !ack || !submit || !feedback || form.dataset.ready === 'true') return;
+    form.dataset.ready = 'true';
+    submit.disabled = false;
     form.onsubmit = (event) => event.preventDefault();
+    let pending = false;
+    const syncProfile = () => {
+      const b2b = select.value === 'collaborazioni';
+      for (const option of Array.from(profile.options)) {
+        option.disabled = b2b && ['privato','professionista'].includes(option.value);
+      }
+      if (profile.selectedOptions[0]?.disabled) profile.value = '';
+    };
+    select.addEventListener('change', syncProfile);
     document.querySelectorAll<HTMLAnchorElement>('[data-academy-course]').forEach((link) => {
       link.onclick = () => {
+        if (pending) return;
         const value = link.dataset.academyCourse;
         if (value && Array.from(select.options).some((option) => option.value === value)) select.value = value;
+        syncProfile();
         feedback.textContent = '';
       };
     });
-    submit.onclick = () => {
-      if (!form.reportValidity()) return;
-      feedback.textContent = 'Simulazione completata. Nessun dato inviato o salvato.';
+    submit.onclick = async () => {
+      if (pending || !form.reportValidity()) return;
+      pending = true;
+      submit.disabled = true;
+      select.disabled = true;
+      profile.disabled = true;
+      ack.disabled = true;
+      feedback.textContent = 'Simulazione in corso…';
+      try {
+        // Only fixed fictional contact data. No user-entered personal data.
+        const payload = {
+          course: select.value, profile: profile.value,
+          name: 'Test Demo', email: 'test@example.invalid',
+          organization: ['azienda','ente'].includes(profile.value) ? 'Organizzazione Demo' : '',
+          goal: 'Richiesta di prova', website: '',
+          privacyNoticeAcknowledged: ack.checked, privacyNoticeVersion: 'demo-v1'
+        };
+        const response = await fetch('/api/formazione/interesse', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify(payload), cache:'no-store', credentials:'same-origin',
+          signal: AbortSignal.timeout(10000)
+        });
+        const result = await response.json();
+        if (!response.ok || result.ok !== true || result.preview !== true) throw new Error('preview not confirmed');
+        feedback.textContent = 'Simulazione confermata dal server. Nessun dato inviato al CRM o via email.';
+      } catch {
+        feedback.textContent = 'Simulazione non confermata. Riprova: nessuna adesione è stata registrata.';
+      } finally {
+        pending = false;
+        submit.disabled = false;
+        select.disabled = false;
+        profile.disabled = false;
+        ack.disabled = false;
+      }
     };
+    syncProfile();
   }
   initAcademy();
   document.addEventListener('astro:page-load', initAcademy);
