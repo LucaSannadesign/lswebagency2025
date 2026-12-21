@@ -5,7 +5,7 @@ import Button from '@/components/ui/Button.astro';
 const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } = Astro.props;
 ---
 
-<form id="contact-form">
+<form id="contact-form" data-lead-form="form_component">
   <!-- Honeypot anti-spam -->
   <input type="text" name="ref_note" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
 
@@ -102,6 +102,8 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
 </form>
 
 <script>
+  import { createLeadTracker } from '@/lib/trackLead';
+
   function setStatus(el: HTMLElement | null, text: string, kind: 'idle' | 'load' | 'ok' | 'err') {
     if (!el) return;
     el.textContent = text;
@@ -113,7 +115,7 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
   }
 
   function attachContactFormHandler() {
-    const form = document.getElementById('contact-form');
+    const form = document.querySelector<HTMLFormElement>('form[data-lead-form="form_component"]');
     if (!form || !(form instanceof HTMLFormElement)) return;
 
     // Guardia anti doppio binding: senza di essa una seconda inizializzazione
@@ -124,8 +126,12 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
     const statusEl = document.getElementById('contact-form-status');
     const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 
+    let isSubmitting = false;
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (isSubmitting) return;
+      isSubmitting = true;
+      const trackLead = createLeadTracker();
 
       if (submitBtn) submitBtn.disabled = true;
       setStatus(statusEl, 'Invio in corso…', 'load');
@@ -149,7 +155,7 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
           },
           body: JSON.stringify(payload),
         });
-        let body: { ok?: boolean; message?: string } = {};
+        let body: { ok?: boolean; received?: boolean; message?: string } = {};
         try {
           body = await res.json();
         } catch {
@@ -157,6 +163,7 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
         }
 
         if (res.ok && body.ok === true) {
+          if (body.received === true) trackLead('form_component', payload.service);
           const msg =
             typeof body.message === 'string' ? body.message : 'Messaggio inviato con successo.';
           setStatus(statusEl, msg, 'ok');
@@ -168,6 +175,7 @@ const { inputs, textarea, disclaimer, button = 'Contact us', description = '' } 
       } catch {
         setStatus(statusEl, 'Connessione non riuscita. Riprova.', 'err');
       } finally {
+        isSubmitting = false;
         if (submitBtn) submitBtn.disabled = false;
       }
     });

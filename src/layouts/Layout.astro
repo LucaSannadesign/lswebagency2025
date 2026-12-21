@@ -202,6 +202,9 @@ const jsonLdBlocks = md?.jsonLd
           if (saved && saved.analytics === true) {
             gtag('consent', 'update', { analytics_storage: 'granted' });
           }
+          if (saved && saved.marketing === true) {
+            gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+          }
         } catch (e) {
           // localStorage non disponibile: resta valido il default 'denied'.
         }

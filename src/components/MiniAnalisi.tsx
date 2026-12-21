@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createLeadTracker } from '@/lib/trackLead';
 import questionsData from '@/utils/mini-analisi/questions.json';
 import computeProfile, { type Answers, type Profile } from '@/utils/mini-analisi/computeProfile';
 import buildSummary, { type Summary } from '@/utils/mini-analisi/buildSummary';
@@ -256,6 +257,7 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
 
     if (submittingRef.current) return;
     submittingRef.current = true;
+    const trackLead = createLeadTracker();
     setSubmitState('sending');
     // Timeout: se l'API non risponde l'utente riceve comunque un feedback.
     const controller = new AbortController();
@@ -291,6 +293,9 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data?.ok) {
+        if (data.ok === true && (data.leadSaved === true || data.emailSent === true)) {
+          trackLead('mini_analisi', profile?.service);
+        }
         setClientReportExpected(data?.clientReportExpected === true);
         setSubmitState('success');
       } else {

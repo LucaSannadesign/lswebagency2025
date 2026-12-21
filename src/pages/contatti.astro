@@ -315,6 +315,7 @@ const AGENCY = {
 
       <form
         id="contact-form"
+        data-lead-form="contatti"
         method="POST"
         action="/api/contatti"
         class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-x-6 md:gap-y-5 w-full"
@@ -770,29 +771,31 @@ const AGENCY = {
   </script>
 
   <!-- Form handling script -->
-  <script is:inline>
+  <script>
+    import { createLeadTracker } from '@/lib/trackLead';
+
     function initContactForm() {
-      const form = document.getElementById('contact-form');
-      const submitBtn = document.getElementById('submit-btn');
+      const form = document.querySelector<HTMLFormElement>('form[data-lead-form="contatti"]');
+      const submitBtn = document.querySelector<HTMLButtonElement>('#submit-btn');
       const submitText = document.getElementById('submit-text');
       const submitLoading = document.getElementById('submit-loading');
       const feedback = document.getElementById('form-feedback');
       const feedbackContent = document.getElementById('form-feedback-content');
       const feedbackText = document.getElementById('form-feedback-text');
-      const serviceCategorySelect = document.getElementById('service-category');
+      const serviceCategorySelect = document.querySelector<HTMLSelectElement>('#service-category');
       const serviceOptionsWrap = document.getElementById('service-options-wrap');
       const webProjectOptions = document.getElementById('web-project-options');
 
       if (!form || !submitBtn) return;
 
       // Guardia anti doppio binding: l'inizializzazione può ripetersi sulla
-      // stessa pagina (script inline rieseguito + astro:page-load) e senza
+      // stessa pagina (DOMContentLoaded + astro:page-load) e senza
       // questo controllo il form registrerebbe due submit e due invii.
       if (form.dataset.contactFetchBound === '1') return;
       form.dataset.contactFetchBound = '1';
 
       function toggleWebProjectOptions() {
-        if (!webProjectOptions) return;
+        if (!form || !webProjectOptions) return;
         const show = Boolean(
           form.querySelector('input[name="service"][data-service-slug="sito-web"]:checked')
         );
@@ -800,7 +803,7 @@ const AGENCY = {
 
         if (!show) {
           webProjectOptions
-            .querySelectorAll('input[name="websitePackage"]')
+            .querySelectorAll<HTMLInputElement>('input[name="websitePackage"]')
             .forEach((input) => {
               input.checked = false;
             });
@@ -817,7 +820,7 @@ const AGENCY = {
           const isActive = panel.getAttribute('data-service-category') === category;
           panel.classList.toggle('hidden', !isActive);
           if (!isActive) {
-            panel.querySelectorAll('input[name="service"]').forEach((input) => {
+            panel.querySelectorAll<HTMLInputElement>('input[name="service"]').forEach((input) => {
               input.checked = false;
             });
           }
@@ -836,7 +839,7 @@ const AGENCY = {
       }
 
       // Show error
-      function showError(message) {
+      function showError(message: string) {
         if (!feedback || !feedbackText) return;
         feedback.classList.remove('hidden');
         feedback.classList.remove('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
@@ -850,8 +853,8 @@ const AGENCY = {
       }
 
       // Show success
-      function showSuccess(message) {
-        if (!feedback || !feedbackText) return;
+      function showSuccess(message: string) {
+        if (!feedback || !feedbackText || !feedbackContent) return;
         feedback.classList.remove('hidden');
         feedback.classList.remove('bg-red-50', 'border-red-200', 'text-red-800');
         feedback.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'dark:bg-emerald-900/20', 'dark:border-emerald-800', 'dark:text-emerald-200');
@@ -872,7 +875,7 @@ const AGENCY = {
       }
 
       // Validate field
-      function validateField(field) {
+      function validateField(field: HTMLInputElement | HTMLTextAreaElement) {
         const errorId = field.id + '-error';
         const errorEl = document.getElementById(errorId);
         
@@ -905,11 +908,11 @@ const AGENCY = {
       // Validate form
       function validateForm() {
         clearFieldErrors();
-        const name = document.getElementById('name');
-        const email = document.getElementById('email');
-        const websiteUrl = document.getElementById('website-url');
-        const message = document.getElementById('message');
-        const privacy = document.getElementById('privacy');
+        const name = document.querySelector<HTMLInputElement>('#name');
+        const email = document.querySelector<HTMLInputElement>('#email');
+        const websiteUrl = document.querySelector<HTMLInputElement>('#website-url');
+        const message = document.querySelector<HTMLTextAreaElement>('#message');
+        const privacy = document.querySelector<HTMLInputElement>('#privacy');
 
         let isValid = true;
         if (name && !validateField(name)) isValid = false;
@@ -929,7 +932,7 @@ const AGENCY = {
       }
 
       // Set loading state
-      function setLoading(loading) {
+      function setLoading(loading: boolean) {
         if (submitBtn) {
           submitBtn.disabled = loading;
           if (loading) {
@@ -967,17 +970,20 @@ const AGENCY = {
         }
 
         isSubmitting = true;
+        const trackLead = createLeadTracker();
         setLoading(true);
 
         try {
           // Prepara dati JSON dal form
           const formData = new FormData(form);
-          const selectedPackages = Array.from(form.querySelectorAll('input[name="websitePackage"]:checked'))
+          const selectedPackages = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="websitePackage"]:checked'))
             .map((el) => el.value);
 
-          const selectedServices = Array.from(form.querySelectorAll('input[name="service"]:checked'))
+          const selectedServices = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="service"]:checked'))
             .map((el) => el.value);
 
+          // Snapshot prima della fetch/reset; mai il testo del messaggio o le etichette libere.
+          const selectedServiceSlug = form.querySelector<HTMLInputElement>('input[name="service"]:checked')?.dataset.serviceSlug;
           const originalMessage = String(formData.get('message') || '');
           const websiteUrl = String(formData.get('websiteUrl') || '').trim();
           const requestedServizioSlug = String(formData.get('requestedServizioSlug') || '').trim();
@@ -1002,8 +1008,8 @@ const AGENCY = {
           }
 
           const data = {
-            name: formData.get('name') || '',
-            email: formData.get('email') || '',
+            name: String(formData.get('name') || ''),
+            email: String(formData.get('email') || ''),
             phone: formData.get('phone') || '',
             service: selectedServices.join(', '),
             message: enrichedMessage,
@@ -1077,6 +1083,11 @@ const AGENCY = {
             throw new Error(responseData.message || 'Errore durante l\'invio');
           }
 
+          // Il falso successo honeypot mantiene la UX esistente ma non genera una conversione.
+          if (responseData.ok === true && responseData.received === true) {
+            trackLead(requestedServizioSlug === 'assistenza' ? 'assistenza' : 'contatti', selectedServiceSlug ?? requestedServizioSlug);
+          }
+
           // Successo
           const successMessage = responseData.message || 'Messaggio inviato con successo! Ti risponderemo il prima possibile.';
           showSuccess(successMessage);
@@ -1110,7 +1121,7 @@ const AGENCY = {
       // Real-time validation on blur
       ['name', 'email', 'website-url', 'message'].forEach(id => {
         const field = document.getElementById(id);
-        if (field) {
+        if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
           field.addEventListener('blur', () => validateField(field));
           field.addEventListener('input', () => {
             if (field.classList.contains('border-red-500')) {
@@ -1129,7 +1140,7 @@ const AGENCY = {
       });
 
       // Privacy checkbox validation
-      const privacy = document.getElementById('privacy');
+      const privacy = document.querySelector<HTMLInputElement>('#privacy');
       if (privacy) {
         privacy.addEventListener('change', () => {
           const errorEl = document.getElementById('privacy-error');
@@ -1142,12 +1153,8 @@ const AGENCY = {
 
     // Con ClientRouter la pagina viene sostituita senza ricaricare il documento:
     // l'handler va riagganciato al form nuovo a ogni navigazione, altrimenti la
-    // richiesta non parte più. Lo script inline viene rieseguito a ogni swap,
-    // quindi il listener si registra una sola volta per documento.
-    if (!window.__lsContactFormLifecycle) {
-      window.__lsContactFormLifecycle = true;
-      document.addEventListener('astro:page-load', initContactForm);
-    }
+    // richiesta non parte più. Il modulo viene eseguito una sola volta per documento.
+    document.addEventListener('astro:page-load', initContactForm);
 
     // Fallback per il primo caricamento e per eventuali pagine senza router.
     if (document.readyState === 'loading') {
