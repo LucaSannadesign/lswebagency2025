@@ -243,7 +243,7 @@ const serviceSchema = {
               <span class="step-number">1</span>
               <h3>Richiedi l’audit</h3>
               <p>
-                Compili il form con il sito della tua struttura, la città e il tuo obiettivo principale.
+                Rispondi a poche domande sul tuo sito e sul tuo obiettivo, poi lasci i tuoi contatti.
                 In questo modo posso analizzare la situazione con un contesto chiaro.
               </p>
             </article>
@@ -465,65 +465,13 @@ const serviceSchema = {
         <div class="container narrow">
           <h2>Richiedi una valutazione iniziale del sito della tua struttura</h2>
           <p>
-            Compila il form per ricevere un primo riscontro su call to action, modulo richieste,
-            esperienza mobile e punti che possono ridurre le richieste dirette.
+            Rispondi a poche domande e scopri da dove iniziare. Per ricevere un primo riscontro
+            sul sito della tua struttura, lascia i tuoi contatti al termine.
           </p>
-
-          <form method="POST" action="/api/richieste-dirette" class="lead-form">
-            <div class="form-grid">
-              <div class="field">
-                <label for="nome">Nome e cognome</label>
-                <input id="nome" name="nome" type="text" required />
-              </div>
-
-              <div class="field">
-                <label for="struttura">Nome struttura</label>
-                <input id="struttura" name="struttura" type="text" required />
-              </div>
-
-              <div class="field">
-                <label for="sito">Sito web</label>
-                <input id="sito" name="sito" type="url" required />
-              </div>
-
-              <div class="field">
-                <label for="citta">Città</label>
-                <input id="citta" name="citta" type="text" required />
-              </div>
-
-              <div class="field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" required />
-              </div>
-
-              <div class="field">
-                <label for="telefono">Telefono</label>
-                <input id="telefono" name="telefono" type="tel" />
-              </div>
-
-              <div class="field field-full">
-                <label for="obiettivo">Obiettivo principale</label>
-                <select id="obiettivo" name="obiettivo" required>
-                  <option value="">Seleziona un obiettivo</option>
-                  <option value="aumentare-richieste-dirette">Aumentare richieste dirette</option>
-                  <option value="migliorare-modulo-richieste">Migliorare modulo richieste</option>
-                  <option value="capire-conversione-bassa">Capire perché il sito converte poco</option>
-                  <option value="migliorare-esperienza-mobile">Migliorare esperienza mobile</option>
-                  <option value="altro">Altro</option>
-                </select>
-              </div>
-
-              <div class="field field-full">
-                <label for="messaggio">Messaggio</label>
-                <textarea id="messaggio" name="messaggio" rows="5"></textarea>
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn-primary">Invia richiesta</button>
-            <p class="form-note">
-              Riceverai un primo riscontro orientativo entro 24–48 ore lavorative.
-            </p>
-          </form>
+          <a href="/mini-analisi" class="btn btn-primary">Inizia la valutazione gratuita</a>
+          <p class="form-note">
+            Riceverai un primo riscontro orientativo entro 24–48 ore lavorative.
+          </p>
         </div>
       </section>
 
