@@ -1,5 +1,8 @@
 ---
 import Layout from '@/layouts/PageLayout.astro';
+import { Icon } from 'astro-icon/components';
+import C3PageHero from '@/components/c3/page/C3PageHero.astro';
+import C3Section from '@/components/c3/page/C3Section.astro';
 
 const pageTitle =
   "Transizione Digitale Turismo | Più visibilità e richieste dirette | LS Web Agency";
@@ -90,6 +93,116 @@ const serviceSchema = {
     },
   ],
 };
+
+const AUDIENCE = [
+  'B&B e affittacamere',
+  'Agriturismi',
+  'Case vacanza',
+  'Piccoli hotel indipendenti',
+  'Attività esperienziali e operatori turistici locali',
+];
+
+const REQUEST_FIELDS = [
+  ['Date', 'dal 12 al 16 giugno'],
+  ['Ospiti', '2 adulti e 1 bambino'],
+  ['Sistemazione', 'camera tripla'],
+  ['Risposta', 'via email'],
+];
+
+const PROBLEMS = [
+  {
+    title: 'Sito poco chiaro o poco visibile',
+    desc: 'La struttura online esiste, ma non comunica bene il valore della tua attività e non accompagna il visitatore verso un’azione concreta.',
+  },
+  {
+    title: 'Call to action poco efficaci',
+    desc: 'Il visitatore guarda le informazioni ma non trova un percorso chiaro per chiedere disponibilità: pulsanti e inviti al contatto non sono abbastanza visibili o nei punti giusti.',
+  },
+  {
+    title: 'Richieste incomplete o sparse',
+    desc: 'Moduli generici raccolgono poche informazioni utili o creano attrito. Le richieste arrivano in modo frammentato, anche per telefono, e richiedono più tempo per essere gestite.',
+  },
+  {
+    title: 'Esperienza mobile poco efficace',
+    desc: 'Su smartphone testi, pulsanti e campi possono risultare scomodi o poco leggibili, con il rischio di perdere richieste utili.',
+  },
+];
+
+// Condizioni dell'audit allineate al catalogo (src/config/services.ts e /servizi/audit-rapido).
+const STEPS = [
+  {
+    name: 'Valutazione iniziale',
+    desc: 'Rispondi a poche domande sul tuo sito e sul tuo obiettivo, poi lasci i tuoi contatti: capiamo da dove iniziare.',
+    price: 'Gratuita',
+    terms: 'Primo riscontro orientativo entro 24–48 ore lavorative.',
+    cta: { text: 'Inizia la valutazione', href: '/mini-analisi', primary: true },
+  },
+  {
+    name: 'Audit del sito',
+    desc: 'Un’analisi su UX, SEO tecnica, performance e accessibilità per capire cosa sta frenando richieste, contatti e conversione del sito.',
+    price: '349 €',
+    terms: 'IVA non applicata · fino a 10 pagine · report entro 7 giorni lavorativi dalla conferma del perimetro.',
+    cta: { text: 'Richiedi disponibilità per l’audit', href: '/contatti?servizio=audit-rapido', primary: false },
+    items: [
+      'Analisi homepage',
+      'Verifica call to action',
+      'Analisi modulo richieste',
+      'Controllo esperienza mobile',
+      '3 criticità principali',
+      '3 priorità operative',
+    ],
+  },
+  {
+    name: 'Setup conversione',
+    desc: 'Implementazione delle ottimizzazioni principali per migliorare il percorso di contatto e la qualità delle richieste. Se vuoi, me ne occupo io, in modo leggero e mirato.',
+    price: '590 €',
+    featured: true,
+    items: [
+      'Ottimizzazione CTA principali',
+      'Revisione o miglioramento modulo richieste',
+      'Thank-you page più efficace',
+      'Email automatica di risposta',
+      'Micro miglioramenti UX',
+      'Flusso contatti più ordinato',
+    ],
+  },
+  {
+    name: 'Monitoraggio richieste',
+    desc: 'Un supporto leggero per controllare il funzionamento del flusso richieste e continuare a migliorarlo nel tempo.',
+    price: '79 €/mese',
+    items: [
+      'Controllo del flusso contatti',
+      'Mini report mensile',
+      'Una micro-ottimizzazione al mese',
+      'Verifica form e autoresponder',
+      'Supporto leggero continuativo',
+    ],
+  },
+];
+
+const OUTCOMES = [
+  {
+    title: 'Più richieste dirette',
+    desc: 'Un percorso più chiaro aiuta il visitatore a contattarti con maggiore facilità. Rafforzare il canale diretto riduce la dipendenza da portali e intermediazioni esterne.',
+  },
+  {
+    title: 'Meno tempo perso',
+    desc: 'Un modulo meglio progettato raccoglie informazioni più utili: meno richieste incomplete, passaggi confusi e attività ripetitive.',
+  },
+  {
+    title: 'Più controllo sui risultati',
+    desc: 'Migliorare sito, call to action e raccolta contatti aiuta la struttura a lavorare con maggiore consapevolezza e autonomia.',
+  },
+];
+
+const FAQS = [
+  { q: 'Devo rifare il sito?', a: 'No. L’obiettivo iniziale è lavorare su miglioramenti mirati: call to action, modulo richieste, esperienza mobile e flusso contatti.' },
+  { q: 'Lavori anche su WordPress?', a: 'Sì. Posso intervenire su WordPress e su altre configurazioni comuni, valutando caso per caso la soluzione più adatta.' },
+  { q: 'Quanto tempo richiede l’audit?', a: 'Il report dell’audit arriva entro 7 giorni lavorativi dalla conferma del perimetro. Per la valutazione iniziale gratuita il primo riscontro arriva in genere entro 24–48 ore lavorative, salvo casi particolari.' },
+  { q: 'È adatto anche a strutture piccole?', a: 'Sì. È pensato soprattutto per realtà che vogliono migliorare richieste dirette e gestione contatti senza affrontare subito interventi più complessi.' },
+  { q: 'Posso acquistare solo l’audit?', a: 'Sì. L’audit è il primo passo e può essere richiesto anche senza attivare subito il setup.' },
+  { q: 'Cosa succede dopo l’audit?', a: 'Ricevi una valutazione con criticità e priorità operative. Da lì puoi decidere se implementare da solo o affidare a me il setup delle ottimizzazioni principali.' },
+];
 ---
 
 <Layout
@@ -110,981 +223,367 @@ const serviceSchema = {
       "@graph": [localBusinessSchema, serviceSchema],
     },
   }}
+  headerTone="dark"
 >
-  <main>
-      <section class="hero">
-        <div class="container">
-          <span class="eyebrow">Servizi digitali per turismo e ospitalità</span>
+  <div class="c3 c3p c4-service-detail c4-turismo">
+    <C3PageHero
+      kicker="Servizi digitali per turismo e ospitalità"
+      title="Più visibilità e più richieste dirette per la tua attività turistica"
+      accent="richieste dirette"
+      size="l"
+      lead="Aiuto B&B, affittacamere, agriturismi, case vacanza, piccoli hotel indipendenti e attività turistiche locali a migliorare il sito, il percorso di contatto e la raccolta delle richieste, così da trasformare meglio le visite in contatti utili, senza rifare tutto da zero."
+    >
+      <div class="c3-phero-acts">
+        <a class="c3-btn c3-btn--p" href="/mini-analisi">
+          Inizia la valutazione gratuita <Icon name="tabler:arrow-right" class="tu-ico" aria-hidden="true" />
+        </a>
+        <a class="c3-btn c3-btn--s" href="#come-funziona">Scopri come funziona</a>
+      </div>
+      <ul class="tu-audience" aria-label="A chi è rivolto questo servizio">
+        {AUDIENCE.map((item) => <li>{item}</li>)}
+      </ul>
 
-          <h1>Più visibilità e più richieste dirette per la tua attività turistica</h1>
-
-          <p class="lead">
-            Aiuto B&amp;B, affittacamere, agriturismi, case vacanza, piccoli hotel indipendenti
-            e attività turistiche locali a migliorare il sito, il percorso di contatto
-            e la raccolta delle richieste, così da trasformare meglio le visite in contatti utili,
-            senza rifare tutto da zero.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#form" class="btn btn-primary">Richiedi disponibilità per l’audit</a>
-            <a href="#come-funziona" class="btn btn-secondary">Scopri come funziona</a>
-          </div>
-
-          <ul class="hero-points">
-            <li>Call to action più efficaci</li>
-            <li>Modulo richieste più chiaro</li>
-            <li>Esperienza mobile migliorata</li>
-            <li>Flusso contatti più ordinato</li>
-          </ul>
+      <figure slot="aside" class="tu-example" aria-labelledby="tu-example-cap">
+        <figcaption id="tu-example-cap">Esempio illustrativo: la stessa richiesta, con e senza un percorso chiaro</figcaption>
+        <div class="tu-vague">
+          <span class="tu-label">Messaggio generico</span>
+          <p>«Buongiorno, siete liberi?»</p>
         </div>
-      </section>
-
-      <section class="section">
-        <div class="container narrow">
-          <h2>Il problema non è solo essere online. È far lavorare davvero il sito.</h2>
-          <p>
-            Molte strutture turistiche hanno già un sito, una scheda Google o una presenza
-            sui portali, ma questo non basta per ottenere richieste dirette in modo costante.
-          </p>
-          <p>
-            Spesso il visitatore arriva sulla pagina, guarda alcune informazioni, ma non trova
-            un percorso chiaro per contattarti, chiedere disponibilità o compiere il passo successivo.
-          </p>
-          <p>
-            Il risultato è semplice: visite che non si trasformano in richieste, contatti poco chiari,
-            gestione dispersiva e maggiore dipendenza da intermediari e commissioni.
-          </p>
+        <Icon name="tabler:arrow-down" class="tu-arrow" aria-hidden="true" />
+        <div class="tu-complete">
+          <span class="tu-label">Richiesta completa</span>
+          <dl>
+            {REQUEST_FIELDS.map(([term, value]) => (
+              <div>
+                <dt>{term}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-      </section>
+      </figure>
+    </C3PageHero>
 
-      <section class="section section-alt">
-        <div class="container">
-          <h2>Le difficoltà più frequenti nelle attività turistiche</h2>
+    <C3Section
+      tone="deep"
+      id="problema"
+      index="01"
+      kicker="Le difficoltà più frequenti nelle attività turistiche"
+      title="Il problema non è solo essere online. È far lavorare davvero il sito."
+      accent="far lavorare davvero il sito."
+      lead="Molte strutture turistiche hanno già un sito, una scheda Google o una presenza sui portali, ma questo non basta per ottenere richieste dirette in modo costante."
+    >
+      <div class="c4-service-reasons">
+        {PROBLEMS.map((item, i) => (
+          <article class="c4-service-reason">
+            <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{item.title}</h3><p>{item.desc}</p></div>
+          </article>
+        ))}
+      </div>
+      <p class="tu-closing">
+        Se il sito non converte bene, la struttura resta più esposta a commissioni, intermediazioni e minore controllo
+        sul flusso delle richieste.
+      </p>
+    </C3Section>
 
-          <div class="grid grid-3">
-            <article class="card card-accent">
-              <h3>Sito poco chiaro o poco visibile</h3>
-              <p>
-                La struttura online esiste, ma non comunica bene il valore della tua attività
-                e non accompagna il visitatore verso un’azione concreta.
-              </p>
-            </article>
-
-            <article class="card card-accent">
-              <h3>Call to action poco efficaci</h3>
-              <p>
-                I pulsanti e gli inviti al contatto non sono abbastanza visibili, convincenti
-                o posizionati nei punti giusti della pagina.
-              </p>
-            </article>
-
-            <article class="card card-accent">
-              <h3>Modulo richieste troppo generico</h3>
-              <p>
-                Molti form raccolgono poche informazioni utili oppure creano attrito,
-                rendendo più difficile capire e gestire bene la richiesta.
-              </p>
-            </article>
-
-            <article class="card">
-              <h3>Troppe richieste via telefono o in modo dispersivo</h3>
-              <p>
-                Quando il sito non organizza bene il contatto, le informazioni arrivano in modo
-                frammentato e richiedono più tempo per essere gestite.
-              </p>
-            </article>
-
-            <article class="card">
-              <h3>Esperienza mobile poco efficace</h3>
-              <p>
-                Su smartphone testi, pulsanti e campi possono risultare scomodi o poco leggibili,
-                con il rischio di perdere richieste utili.
-              </p>
-            </article>
-
-            <article class="card">
-              <h3>Dipendenza da portali e intermediari</h3>
-              <p>
-                Se il sito non converte bene, la struttura resta più esposta a commissioni,
-                intermediazioni e minore controllo sul flusso delle richieste.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container narrow">
-          <h2>A chi è rivolto questo servizio</h2>
-          <p>
-            Questo servizio è pensato per realtà turistiche che vogliono migliorare la propria
-            presenza online in modo concreto, con un focus sulle richieste dirette e sulla gestione dei contatti.
-          </p>
-          <ul class="list-clean">
-            <li>B&amp;B e affittacamere</li>
-            <li>Agriturismi</li>
-            <li>Case vacanza</li>
-            <li>Piccoli hotel indipendenti</li>
-            <li>Attività esperienziali e operatori turistici locali</li>
-          </ul>
-          <p>
-            È una soluzione adatta soprattutto a chi vuole migliorare ciò che già esiste,
-            senza affrontare subito un rifacimento completo del sito.
-          </p>
-        </div>
-      </section>
-
-      <section id="come-funziona" class="section section-alt">
-        <div class="container">
-          <h2>Come funziona</h2>
-
-          <div class="grid grid-3">
-            <article class="card step-card card-accent">
-              <span class="step-number">1</span>
-              <h3>Richiedi l’audit</h3>
-              <p>
-                Rispondi a poche domande sul tuo sito e sul tuo obiettivo, poi lasci i tuoi contatti.
-                In questo modo posso analizzare la situazione con un contesto chiaro.
-              </p>
-            </article>
-
-            <article class="card step-card card-accent">
-              <span class="step-number">2</span>
-              <h3>Ricevi una valutazione iniziale</h3>
-              <p>
-                Analizzo struttura della pagina, call to action, modulo richieste, esperienza mobile
-                e principali punti che possono frenare le richieste dirette.
-              </p>
-            </article>
-
-            <article class="card step-card card-accent">
-              <span class="step-number">3</span>
-              <h3>Decidi se attivare il setup</h3>
-              <p>
-                Se vuoi, posso occuparmi io delle ottimizzazioni principali, intervenendo in modo leggero
-                e mirato per migliorare conversione, contatti e chiarezza del percorso utente.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container">
-          <h2>Un percorso semplice, con un primo passo chiaro</h2>
-          <p class="section-intro">
-            L’obiettivo non è complicare il tuo sito, ma renderlo più efficace.
-            Per questo il servizio è organizzato in tre livelli progressivi.
-          </p>
-
-          <div class="grid grid-3 pricing-grid">
-            <article class="card pricing-card">
-              <h3>Audit del sito</h3>
-              <p class="price">349 €</p>
-              <p class="price-copy">
-                Un'analisi su UX, SEO tecnica, performance e accessibilità per
-                capire cosa sta frenando richieste, contatti e conversione del sito.
-              </p>
-              <ul>
-                <li>Analisi homepage</li>
-                <li>Verifica call to action</li>
-                <li>Analisi modulo richieste</li>
-                <li>Controllo esperienza mobile</li>
-                <li>3 criticità principali</li>
-                <li>3 priorità operative</li>
+    <C3Section
+      tone="dark"
+      id="come-funziona"
+      index="02"
+      kicker="Come funziona"
+      title="Un percorso semplice, con un primo passo chiaro"
+      accent="primo passo chiaro"
+      lead="L’obiettivo non è complicare il tuo sito, ma renderlo più efficace. Parti da una valutazione gratuita: poi ci sono tre livelli di servizio progressivi."
+    >
+      <ol class="tu-path" start="0">
+        {STEPS.map((step, i) => (
+          <li class:list={['tu-step', { 'is-featured': step.featured, 'is-free': i === 0 }]}>
+            <span class="tu-node" aria-hidden="true">{i}</span>
+            <div class="tu-step-head">
+              {step.featured && <span class="tu-badge">Consigliato</span>}
+              <h3>{step.name}</h3>
+              <p>{step.desc}</p>
+            </div>
+            <div class="tu-step-price">
+              <p class="tu-price">{step.price}</p>
+              {step.terms && <p class="tu-terms">{step.terms}</p>}
+              {step.cta && (
+                <a class:list={['c3-btn', step.cta.primary ? 'c3-btn--p' : 'c3-btn--s']} href={step.cta.href}>
+                  {step.cta.text}
+                </a>
+              )}
+            </div>
+            {step.items && (
+              <ul class="tu-items">
+                {step.items.map((item) => <li>{item}</li>)}
               </ul>
-            </article>
+            )}
+          </li>
+        ))}
+      </ol>
+    </C3Section>
 
-            <article class="card pricing-card featured card-accent">
-              <span class="mini-badge">Consigliato</span>
-              <h3>Setup conversione</h3>
-              <p class="price">590 €</p>
-              <p class="price-copy">
-                Implementazione delle ottimizzazioni principali per migliorare
-                il percorso di contatto e la qualità delle richieste.
-              </p>
-              <ul>
-                <li>Ottimizzazione CTA principali</li>
-                <li>Revisione o miglioramento modulo richieste</li>
-                <li>Thank-you page più efficace</li>
-                <li>Email automatica di risposta</li>
-                <li>Micro miglioramenti UX</li>
-                <li>Flusso contatti più ordinato</li>
-              </ul>
-            </article>
+    <C3Section
+      tone="deep"
+      id="risultati"
+      index="03"
+      kicker="Cosa puoi ottenere"
+      title="Non un rifacimento totale. Un miglioramento mirato."
+      accent="Un miglioramento mirato."
+      lead="Questo servizio nasce per aiutarti a capire dove il sito perde opportunità e per intervenire in modo concreto su ciò che conta davvero: chiarezza, contatto, usabilità e richieste dirette."
+    >
+      <ul class="tu-outcomes">
+        {OUTCOMES.map((item) => (
+          <li>
+            <h3>{item.title}</h3>
+            <p>{item.desc}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="tu-closing">
+        È una soluzione adatta soprattutto a chi vuole migliorare ciò che già esiste, senza affrontare subito un
+        rifacimento completo del sito.
+      </p>
+    </C3Section>
 
-            <article class="card pricing-card">
-              <h3>Monitoraggio richieste</h3>
-              <p class="price">79 €/mese</p>
-              <p class="price-copy">
-                Un supporto leggero per controllare il funzionamento del flusso richieste
-                e continuare a migliorarlo nel tempo.
-              </p>
-              <ul>
-                <li>Controllo del flusso contatti</li>
-                <li>Mini report mensile</li>
-                <li>Una micro-ottimizzazione al mese</li>
-                <li>Verifica form e autoresponder</li>
-                <li>Supporto leggero continuativo</li>
-              </ul>
-            </article>
-          </div>
+    <C3Section tone="dark" id="faq">
+      <div class="tu-faq-grid">
+        <div>
+          <p class="c3-kicker"><span class="c3-idx" aria-hidden="true">04</span>{' '}Prima di iniziare</p>
+          <h2 class="c3-h2 tu-h2-sm">Domande frequenti</h2>
         </div>
-      </section>
-
-      <section class="section section-alt">
-        <div class="container">
-          <h2>Cosa puoi ottenere</h2>
-
-          <div class="grid grid-2">
-            <article class="card card-accent">
-              <h3>Più richieste dirette</h3>
-              <p>
-                Un percorso più chiaro aiuta il visitatore a compiere il passo successivo
-                e a contattarti con maggiore facilità.
-              </p>
-            </article>
-
-            <article class="card card-accent">
-              <h3>Contatti più leggibili e utili</h3>
-              <p>
-                Un modulo meglio progettato raccoglie informazioni più utili,
-                riduce la dispersione e facilita la gestione.
-              </p>
-            </article>
-
-            <article class="card">
-              <h3>Meno tempo perso</h3>
-              <p>
-                Con un flusso più ordinato, diminuiscono richieste incomplete,
-                passaggi confusi e attività ripetitive.
-              </p>
-            </article>
-
-            <article class="card">
-              <h3>Più controllo sui risultati</h3>
-              <p>
-                Migliorare sito, CTA e raccolta contatti aiuta la struttura
-                a lavorare con maggiore consapevolezza e autonomia.
-              </p>
-            </article>
-
-            <article class="card">
-              <h3>Minore dipendenza da portali</h3>
-              <p>
-                Rafforzare il canale diretto significa dare più valore al tuo sito
-                e ridurre la dipendenza da intermediazioni esterne.
-              </p>
-            </article>
-
-            <article class="card">
-              <h3>Un miglioramento concreto, non dispersivo</h3>
-              <p>
-                Il primo obiettivo non è rifare tutto, ma intervenire sui punti
-                che oggi possono limitare risultati e gestione.
-              </p>
-            </article>
-          </div>
+        <div class="tu-faq">
+          {FAQS.map((faq, i) => (
+            <details open={i === 0}>
+              <summary><h3>{faq.q}</h3></summary>
+              <p>{faq.a}</p>
+            </details>
+          ))}
         </div>
-      </section>
+      </div>
+    </C3Section>
 
-      <section class="section">
-        <div class="container narrow">
-          <h2>Non un rifacimento totale. Un miglioramento mirato.</h2>
-          <p>
-            Questo servizio non nasce per complicare la tua presenza online con strumenti inutili
-            o interventi troppo pesanti.
-          </p>
-          <p>
-            Nasce per aiutarti a capire dove il sito perde opportunità e per intervenire
-            in modo concreto su ciò che conta davvero: chiarezza, contatto, usabilità e richieste dirette.
-          </p>
-          <p>
-            Il primo obiettivo non è rifare tutto, ma migliorare i punti che oggi possono limitare
-            risultati e gestione.
-          </p>
-        </div>
-      </section>
-
-      <section class="section section-alt">
-        <div class="container narrow">
-          <h2>Domande frequenti</h2>
-
-          <div class="faq">
-            <article class="faq-item">
-              <h3>Devo rifare il sito?</h3>
-              <p>
-                No. L’obiettivo iniziale è lavorare su miglioramenti mirati:
-                call to action, modulo richieste, esperienza mobile e flusso contatti.
-              </p>
-            </article>
-
-            <article class="faq-item">
-              <h3>Lavori anche su WordPress?</h3>
-              <p>
-                Sì. Posso intervenire su WordPress e su altre configurazioni comuni,
-                valutando caso per caso la soluzione più adatta.
-              </p>
-            </article>
-
-            <article class="faq-item">
-              <h3>Quanto tempo richiede l’audit?</h3>
-              <p>
-                In genere la valutazione iniziale può essere restituita entro 24–48 ore lavorative,
-                salvo casi particolari.
-              </p>
-            </article>
-
-            <article class="faq-item">
-              <h3>È adatto anche a strutture piccole?</h3>
-              <p>
-                Sì. È pensato soprattutto per realtà che vogliono migliorare richieste dirette
-                e gestione contatti senza affrontare subito interventi più complessi.
-              </p>
-            </article>
-
-            <article class="faq-item">
-              <h3>Posso acquistare solo l’audit?</h3>
-              <p>
-                Sì. L’audit è il primo passo e può essere richiesto anche senza attivare subito il setup.
-              </p>
-            </article>
-
-            <article class="faq-item">
-              <h3>Cosa succede dopo l’audit?</h3>
-              <p>
-                Ricevi una valutazione con criticità e priorità operative. Da lì puoi decidere
-                se implementare da solo o affidare a me il setup delle ottimizzazioni principali.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="form" class="section cta-section">
-        <div class="container narrow">
-          <h2>Richiedi una valutazione iniziale del sito della tua struttura</h2>
-          <p>
-            Rispondi a poche domande e scopri da dove iniziare. Per ricevere un primo riscontro
-            sul sito della tua struttura, lascia i tuoi contatti al termine.
-          </p>
-          <a href="/mini-analisi" class="btn btn-primary">Inizia la valutazione gratuita</a>
-          <p class="form-note">
-            Riceverai un primo riscontro orientativo entro 24–48 ore lavorative.
-          </p>
-        </div>
-      </section>
-
-      <section class="section final-cta">
-        <div class="container narrow center">
-          <h2>Vuoi capire se il tuo sito sta perdendo richieste utili?</h2>
-          <p>
-            Parti da una valutazione iniziale e individua i punti che possono migliorare
-            contatti, chiarezza e richieste dirette.
-          </p>
-          <a href="#form" class="btn btn-primary">Richiedi disponibilità per l’audit</a>
-        </div>
-      </section>
-    </main>
-  </Layout>
+    <C3Section
+      tone="anth"
+      id="form"
+      kicker="Il primo passo"
+      title="Vuoi capire se il tuo sito sta perdendo richieste utili?"
+      accent="richieste utili?"
+      lead="Parti da una valutazione iniziale e individua i punti che possono migliorare contatti, chiarezza e richieste dirette."
+    >
+      <div class="tu-final">
+        <a class="c3-btn c3-btn--p" href="/mini-analisi">
+          Inizia la valutazione gratuita <Icon name="tabler:arrow-right" class="tu-ico" aria-hidden="true" />
+        </a>
+        <a class="c3-link" href="/contatti?servizio=audit-rapido">Richiedi disponibilità per l’audit (349 €)</a>
+      </div>
+      <p class="tu-note">Riceverai un primo riscontro orientativo entro 24–48 ore lavorative.</p>
+    </C3Section>
+  </div>
+</Layout>
 
 <style>
-  :global(html) {
-    scroll-behavior: smooth;
-  }
+  .tu-ico { width: 18px; height: 18px; flex: none; }
 
-  :global(*) {
-    box-sizing: border-box;
-  }
-
-  .container {
-    width: min(1120px, calc(100% - 2rem));
-    margin: 0 auto;
-  }
-
-  .narrow {
-    width: min(820px, calc(100% - 2rem));
-    margin: 0 auto;
-  }
-
-  .center {
-    text-align: center;
-  }
-
-  .section {
-    padding: 5rem 0;
-  }
-
-  .section-alt {
-    /* usa il background ereditato dal body/layout */
-  }
-
-  .hero {
-    position: relative;
-    overflow: hidden;
-    padding: 6rem 0 5rem;
-    /* background gestito dal body/layout */
-  }
-
-  .hero .container {
-    position: relative;
-    z-index: 1;
-    min-height: 560px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-right: min(42%, 460px);
-  }
-
-  .hero::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: min(42vw, 620px);
-    height: 100%;
-    background: url("/images/turismo-hero-right.webp");
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: contain;
-    pointer-events: none;
-    opacity: 1;
-  }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    width: fit-content;
-    min-height: 30px;
-    padding: 0.2rem 0.8rem;
-    margin-bottom: 1rem;
-    border-radius: 999px;
-    font-size: 0.84rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: #1F5A54;
-    background: rgba(31 90 84, 0.08);
-    border: 1px solid rgba(31 90 84, 0.14);
-  }
-
-  h1,
-  h2,
-  h3 {
-    margin: 0 0 1rem;
-    line-height: 1.15;
-  }
-
-  h1 {
-    font-size: clamp(2rem, 5vw, 3.7rem);
-    max-width: 12ch;
-    letter-spacing: -0.035em;
-  }
-
-  .section h2 {
-    position: relative;
-    padding-left: 1rem;
-    margin-bottom: 1.25rem;
-    letter-spacing: -0.02em;
-  }
-
-  .section h2::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.14em;
-    width: 4px;
-    height: 1.08em;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #1F5A54 0%, #267A70 100%);
-  }
-
-  h2 {
-    font-size: clamp(1.65rem, 3vw, 2.5rem);
-  }
-
-  h3 {
-    font-size: 1.12rem;
-    letter-spacing: -0.01em;
-  }
-
-  p {
-    margin: 0 0 1rem;
-  }
-
-  .lead {
-    font-size: 1.1rem;
-    max-width: 64ch;
-  }
-
-  .section-intro {
-    max-width: 64ch;
-    margin-bottom: 1.5rem;
-  }
-
-  .hero-actions {
+  /* Testata: destinatari ed esempio di richiesta */
+  .tu-audience {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.85rem;
-    margin: 1.8rem 0;
+    gap: 8px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tu-audience li {
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--mute);
+    font-size: 13px;
+  }
+  .tu-example { display: grid; gap: 12px; justify-items: center; margin: 0; }
+  .tu-example figcaption { justify-self: start; color: var(--mute); font-size: 13px; line-height: 1.5; }
+  .tu-vague,
+  .tu-complete {
+    width: 100%;
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+  .tu-vague { border-style: dashed; color: var(--mute); }
+  .tu-vague p { margin: 8px 0 0; font-size: 18px; }
+  .tu-complete { background: var(--panel); border-color: var(--link); }
+  .tu-label {
+    color: var(--link);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .tu-vague .tu-label { color: var(--mute); }
+  .tu-complete dl { margin: 10px 0 0; }
+  .tu-complete dl > div {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: 14px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .tu-complete dl > div:last-child { padding-bottom: 0; }
+  .tu-complete dt { color: var(--mute); }
+  .tu-complete dd { margin: 0; }
+  .tu-arrow { width: 22px; height: 22px; color: var(--link); }
+
+  .tu-closing {
+    max-width: 62ch;
+    margin: 32px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font: 700 clamp(22px, 2.4vw, 32px) / 1.25 var(--c3-disp);
+    font-stretch: 86%;
   }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 0.92rem 1.45rem;
+  /* Percorso: una riga per tappa, unite da un filo */
+  .tu-path { margin: 0; padding: 0; list-style: none; }
+  .tu-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 3fr);
+    grid-template-areas: 'head items price';
+    gap: 24px clamp(24px, 3vw, 48px);
+    padding: 40px 0 40px 72px;
+    border-top: 1px solid var(--line);
+  }
+  .tu-step:last-child { border-bottom: 1px solid var(--line); }
+  .tu-step::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: -1px;
+    left: 21px;
+    width: 1px;
+    background: var(--link);
+    opacity: 0.45;
+  }
+  .tu-step:first-child::before { top: 40px; }
+  .tu-step:last-child::before { bottom: auto; height: 62px; }
+  .tu-node {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--link);
     border-radius: 999px;
-    text-decoration: none;
+    background: var(--link);
+    color: var(--bg);
     font-weight: 700;
-    border: 1px solid transparent;
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      color 0.2s ease,
-      transform 0.2s ease;
+  }
+  .tu-step.is-free .tu-node { background: var(--bg); color: var(--link); }
+  .tu-step-head { grid-area: head; }
+  .tu-step h3 {
+    margin: 0;
+    font: 800 clamp(28px, 2.8vw, 42px) / 1.02 var(--c3-disp);
+    font-stretch: 80%;
+    letter-spacing: -0.02em;
+  }
+  .tu-step-head p { margin: 14px 0 0; color: var(--mute); font-size: 16px; }
+  .tu-badge {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border: 1px solid var(--link);
+    border-radius: 999px;
+    color: var(--link);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .tu-items { grid-area: items; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .tu-items li { position: relative; padding: 5px 0 5px 20px; }
+  .tu-items li::before {
+    content: '';
+    position: absolute;
+    top: calc(5px + 0.75em);
+    left: 0;
+    width: 10px;
+    height: 1px;
+    background: var(--link);
+  }
+  .tu-step-price { grid-area: price; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .tu-price { margin: 0; font: 800 clamp(34px, 3.4vw, 52px) / 1 var(--c3-disp); font-stretch: 80%; }
+  .tu-terms { margin: 0; color: var(--mute); font-size: 14px; line-height: 1.5; }
+  .tu-step-price .c3-btn { min-height: 52px; margin-top: 8px; padding-block: 12px; }
+
+  .tu-outcomes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 40px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tu-outcomes li { padding-top: 24px; border-top: 1px solid var(--link); }
+  .tu-outcomes h3 {
+    margin: 0 0 12px;
+    font: 750 clamp(24px, 2.2vw, 32px) / 1.12 var(--c3-disp);
+    font-stretch: 84%;
+  }
+  .tu-outcomes p { margin: 0; color: var(--mute); font-size: 16px; }
+
+  /* FAQ: stesso linguaggio della home, con <details> nativo */
+  .tu-faq-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 48px; }
+  .tu-h2-sm { font-size: clamp(38px, 4.6vw, 68px); }
+  .tu-faq details { border-top: 1px solid var(--line); }
+  .tu-faq details:last-child { border-bottom: 1px solid var(--line); }
+  .tu-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 0;
+    list-style: none;
     cursor: pointer;
   }
-
-  .btn:hover {
-    transform: translateY(-1px);
+  .tu-faq summary::-webkit-details-marker { display: none; }
+  .tu-faq summary::after {
+    content: '+';
+    flex: none;
+    color: var(--link);
+    font: 300 30px / 1 var(--c3-text);
+    transition: transform 0.3s;
   }
+  .tu-faq details[open] summary::after { transform: rotate(45deg); }
+  .tu-faq h3 { margin: 0; font: 700 clamp(19px, 2vw, 26px) / 1.25 var(--c3-disp); font-stretch: 90%; }
+  .tu-faq details p { max-width: 680px; margin: 0 0 24px; color: var(--mute); }
 
-  .btn-primary {
-    background: #15181B;
-    color: #ffffff;
-    border-color: #15181B;
-    box-shadow: none;
-  }
+  .tu-final { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
+  .tu-note { margin: 20px 0 0; color: var(--mute); font-size: 14px; }
 
-  .btn-primary:hover {
-    background: #111827;
-    border-color: #111827;
-  }
-
-  .btn-secondary {
-    background: #ffffff;
-    color: #111827;
-    border-color: #cbd5e1;
-    box-shadow: none;
-  }
-
-  .btn-secondary:hover {
-    border-color: #94a3b8;
-    background: #ffffff;
-  }
-
-  :global(.dark) .btn-secondary {
-    background: #f9fafb;
-    color: #0D0F11;
-    border-color: #e5e7eb;
-  }
-
-  :global(.dark) .btn-secondary:hover {
-    background: #e5e7eb;
-    border-color: #cbd5e1;
-  }
-
-  .hero-points,
-  .list-clean {
-    padding: 0;
-    margin: 1.25rem 0 0;
-    list-style: none;
-  }
-
-  .hero-points {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.95rem 1rem;
-    max-width: 780px;
-  }
-
-  .hero-points li,
-  .list-clean li,
-  .pricing-card ul li {
-    position: relative;
-    padding-left: 1.15rem;
-  }
-
-  .hero-points li::before,
-  .list-clean li::before,
-  .pricing-card ul li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.58em;
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: #1F5A54;
-    box-shadow: 0 0 0 4px rgba(31 90 84, 0.09);
-  }
-
-  .list-clean li {
-    margin-bottom: 0.6rem;
-  }
-
-  .grid {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .grid-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .grid-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .card {
-    position: relative;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 1.25rem;
-    padding: 1.35rem;
-    box-shadow: 0 6px 22px rgba(15, 23, 42, 0.04);
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease,
-      border-color 0.2s ease;
-  }
-
-  .card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
-    border-color: rgba(148, 163, 184, 0.36);
-  }
-
-  :global(.dark) .card {
-    background: radial-gradient(circle at top left, rgba(31, 41, 55, 0.92), rgba(15, 23, 42, 1));
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    box-shadow:
-      0 18px 45px rgba(15, 23, 42, 0.68),
-      0 0 0 1px rgba(15, 23, 42, 0.7);
-  }
-
-  :global(.dark) .card:hover {
-    box-shadow:
-      0 22px 60px rgba(15, 23, 42, 0.8),
-      0 0 0 1px rgba(31 90 84, 0.3);
-    border-color: rgba(31 90 84, 0.65);
-  }
-
-  .card-accent {
-    overflow: hidden;
-  }
-
-  .card-accent::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: linear-gradient(90deg, #1F5A54 0%, #267A70 100%);
-  }
-
-  .card h3 {
-    position: relative;
-    padding-bottom: 0.55rem;
-  }
-
-  .card h3::after {
-    content: "";
-    display: block;
-    width: 36px;
-    height: 2px;
-    margin-top: 0.55rem;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #267A70 0%, rgba(31 90 84, 0.2) 100%);
-  }
-
-  .card p {
-    color: #475569;
-  }
-
-  :global(.dark) .card p {
-    color: #9ca3af;
-  }
-
-  .step-number {
-    display: inline-flex;
-    width: 2rem;
-    height: 2rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 999px;
-    background: #F3F2EE;
-    color: #1F5A54;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
-  }
-
-  .pricing-card {
-    padding: 1.7rem 1.6rem 1.6rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .pricing-card h3 {
-    margin-bottom: 0.15rem;
-    font-size: 1.15rem;
-    letter-spacing: -0.01em;
-  }
-
-  .pricing-card .price {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.2rem;
-    margin-top: 0.15rem;
-    margin-bottom: 0.85rem;
-    line-height: 1;
-    font-size: 1.9rem;
-    font-weight: 800;
-    color: #15181B;
-  }
-
-  :global(.dark) .pricing-card .price {
-    color: #f9fafb;
-  }
-
-  .price-copy {
-    margin-bottom: 1.05rem;
-    color: #4b5563;
-  }
-
-  :global(.dark) .price-copy {
-    color: #9ca3af;
-  }
-
-  .pricing-card ul {
-    margin: 0;
-    padding-left: 0;
-    list-style: none;
-  }
-
-  .pricing-card li {
-    margin-bottom: 0.5rem;
-  }
-
-  .pricing-card.featured {
-    background:
-      linear-gradient(180deg, #F3F2EE 0%, #ffffff 100%);
-    border-color: rgba(31 90 84, 0.26);
-    box-shadow: 0 10px 28px rgba(31 90 84, 0.08);
-  }
-
-  :global(.dark) .pricing-card.featured {
-    background:
-      radial-gradient(circle at top left, rgba(31 90 84, 0.36) 0%, transparent 60%),
-      radial-gradient(circle at bottom right, rgba(95 184 171, 0.16) 0%, transparent 55%),
-      linear-gradient(180deg, #0D0F11 0%, #0D0F11 100%);
-    border-color: rgba(31 90 84, 0.6);
-    box-shadow:
-      0 18px 52px rgba(15, 23, 42, 0.9),
-      0 0 0 1px rgba(31 90 84, 0.4);
-  }
-
-  .mini-badge {
-    display: inline-flex;
-    align-items: center;
-    min-height: 28px;
-    padding: 0.2rem 0.7rem;
-    margin-bottom: 0.9rem;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #D9D6CF;
-    background: rgba(31 90 84, 0.2);
-    border: 1px solid rgba(31 90 84, 0.4);
-  }
-
-  .faq {
-    display: grid;
-    gap: 0.15rem;
-  }
-
-  .faq-item {
-    position: relative;
-    padding: 1.25rem 0 1.25rem 1rem;
-    border-bottom: 1px solid #e5e7eb;
-  }
-
-  .faq-item::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 1.35rem;
-    width: 3px;
-    height: 1.1rem;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #267A70 0%, #1F5A54 100%);
-  }
-
-  .faq-item h3 {
-    margin-bottom: 0.45rem;
-  }
-
-  .faq-item p {
-    color: #9ca3af;
-  }
-
-  .cta-section {
-    background: #f9fafb;
-  }
-
-  :global(.dark) .cta-section {
-    background:
-      radial-gradient(circle at top right, rgba(31 90 84, 0.26) 0%, transparent 30%),
-      linear-gradient(180deg, #0D0F11 0%, #0D0F11 100%);
-  }
-
-  .lead-form {
-    margin-top: 1.5rem;
-    padding: 1.5rem;
-    border-radius: 1.35rem;
-    background: #ffffff;
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-  }
-
-  :global(.dark) .lead-form {
-    background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.98));
-    border: 1px solid rgba(148, 163, 184, 0.45);
-    box-shadow:
-      0 22px 60px rgba(15, 23, 42, 0.95),
-      0 0 0 1px rgba(15, 23, 42, 0.9);
-  }
-
-  .form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.42rem;
-  }
-
-  .field-full {
-    grid-column: 1 / -1;
-  }
-
-  label {
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: #15181B;
-  }
-
-  :global(.dark) label {
-    color: #e5e7eb;
-  }
-
-  input,
-  select,
-  textarea {
-    width: 100%;
-    min-height: 48px;
-    padding: 0.85rem 0.95rem;
-    border: 1px solid #d1d5db;
-    border-radius: 0.95rem;
-    font: inherit;
-    background: #ffffff;
-    color: #15181B;
-    transition:
-      border-color 0.2s ease,
-      box-shadow 0.2s ease,
-      background 0.2s ease;
-  }
-
-  textarea {
-    min-height: 140px;
-    resize: vertical;
-  }
-
-  input:hover,
-  select:hover,
-  textarea:hover {
-    border-color: #cbd5e1;
-  }
-
-  input:focus,
-  select:focus,
-  textarea:focus {
-    outline: none;
-    border-color: #1F5A54;
-    box-shadow: 0 0 0 4px rgba(31 90 84, 0.16);
-    background: #ffffff;
-  }
-
-  :global(.dark) input,
-  :global(.dark) select,
-  :global(.dark) textarea {
-    border-color: #334155;
-    background: #0D0F11;
-    color: #e5e7eb;
-  }
-
-  :global(.dark) input:hover,
-  :global(.dark) select:hover,
-  :global(.dark) textarea:hover {
-    border-color: #475569;
-  }
-
-  :global(.dark) input:focus,
-  :global(.dark) select:focus,
-  :global(.dark) textarea:focus {
-    border-color: #267A70;
-    box-shadow: 0 0 0 4px rgba(31 90 84, 0.32);
-    background: #0D0F11;
-  }
-
-  .form-note {
-    margin-top: 0.9rem;
-    font-size: 0.95rem;
-    color: #9ca3af;
-  }
-
-  .final-cta {
-    background: #f9fafb;
-  }
-
-  :global(.dark) .final-cta {
-    background:
-      radial-gradient(circle at top, rgba(31 90 84, 0.4) 0%, transparent 40%),
-      linear-gradient(180deg, #0D0F11 0%, #0D0F11 100%);
-  }
-
-  @media (max-width: 900px) {
-    .grid-3,
-    .grid-2,
-    .form-grid,
-    .hero-points {
-      grid-template-columns: 1fr;
+  @media (max-width: 1023px) {
+    .tu-example { width: 100%; max-width: 540px; }
+    .tu-step {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-areas: 'head price' 'items items';
     }
-
-    .section {
-      padding: 4rem 0;
+    .tu-faq-grid,
+    .tu-outcomes { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .tu-step {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'head' 'price' 'items';
+      padding: 32px 0 32px 48px;
     }
-
-    .hero {
-      padding: 5rem 0 4rem;
-    }
-
-    .hero .container {
-      min-height: auto;
-      padding-right: 0;
-    }
-
-    .hero::after {
-      display: none;
-    }
-
-    .section h2 {
-      padding-left: 0.85rem;
-    }
+    .tu-step::before { left: 15px; }
+    .tu-step:first-child::before { top: 32px; }
+    .tu-step:last-child::before { height: 48px; }
+    .tu-node { top: 32px; width: 32px; height: 32px; font-size: 14px; }
+    .tu-step-price .c3-btn,
+    .tu-final .c3-btn { width: 100%; height: auto; min-height: 52px; padding-block: 12px; }
+    .c3-phero-acts .c3-btn { height: auto; padding-block: 12px; }
   }
 </style>
