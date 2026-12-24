@@ -69,7 +69,20 @@ import { randomUUID } from "node:crypto";
             new Error("network down"),
           ]
         : [];
-    globalThis.window = { crypto: { randomUUID }, dataLayer: [] };
+    // Consenso Marketing concesso: si registrano le chiamate al Pixel Meta.
+    const metaCalls = [];
+    globalThis.window = {
+      crypto: { randomUUID },
+      dataLayer: [],
+      location: { href: "https://www.lswebagency.com/mini-analisi" },
+      __lsMetaPixel: true,
+      fbq: (...args) => metaCalls.push(args),
+    };
+    globalThis.document = { referrer: "" };
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      value: { getItem: () => JSON.stringify({ marketing: true, v: 2 }) },
+    });
     globalThis.fetch = async (url, options) => {
       payloads.push(JSON.parse(options.body));
       const next = responses.shift();
@@ -204,6 +217,13 @@ import { randomUUID } from "node:crypto";
       assert.match(event.transaction_id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
       assert.ok(!JSON.stringify(event).includes("qa@example.com"));
     }
+    // Meta Lead: uno per ogni ls_lead_submit, con eventID uguale a transaction_id.
+    assert.deepEqual(
+      metaCalls.filter(([command]) => command === "track"),
+      window.dataLayer
+        .filter(({ event }) => event === "ls_lead_submit")
+        .map((e) => ["track", "Lead", {}, { eventID: e.transaction_id }]),
+    );
     delete globalThis.window;
     console.log("PASS component handlers:", mode);
   }
