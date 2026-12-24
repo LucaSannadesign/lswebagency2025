@@ -10,6 +10,7 @@ import CustomStyles from "@/components/CustomStyles.astro";
 import ApplyColorMode from "@/components/common/ApplyColorMode.astro";
 import SiteVerification from "@/components/common/SiteVerification.astro";
 import BasicScripts from "@/components/common/BasicScripts.astro";
+import MetaPixel from "@/components/MetaPixel.astro";
 import PersonalizationTracker from "@/components/ux/PersonalizationTracker.astro";
 
 import { ClientRouter } from "astro:transitions";
@@ -252,6 +253,7 @@ const jsonLdBlocks = md?.jsonLd
     <slot />
     <PersonalizationTracker />
     <BasicScripts />
+    {!isPreview && <MetaPixel />}
     {!isPreview && <Analytics />}
   </body>
 </html>

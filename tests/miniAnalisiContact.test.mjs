@@ -69,7 +69,20 @@ import { randomUUID } from "node:crypto";
             new Error("network down"),
           ]
         : [];
-    globalThis.window = { crypto: { randomUUID }, dataLayer: [] };
+    // Consenso Marketing concesso: si registrano le chiamate al Pixel Meta.
+    const metaCalls = [];
+    globalThis.window = {
+      crypto: { randomUUID },
+      dataLayer: [],
+      location: { href: "https://www.lswebagency.com/mini-analisi" },
+      __lsMetaPixel: true,
+      fbq: (...args) => metaCalls.push(args),
+    };
+    globalThis.document = { referrer: "" };
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      value: { getItem: () => JSON.stringify({ marketing: true, v: 2 }) },
+    });
     globalThis.fetch = async (url, options) => {
       payloads.push(JSON.parse(options.body));
       const next = responses.shift();
@@ -204,6 +217,11 @@ import { randomUUID } from "node:crypto";
       assert.match(event.transaction_id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
       assert.ok(!JSON.stringify(event).includes("qa@example.com"));
     }
+    // Meta Lead: un solo evento, senza parametri, solo con lead salvato nel CRM.
+    assert.deepEqual(
+      metaCalls.filter(([command]) => command === "track"),
+      ["honeypot", "unconfirmed", "email-only"].includes(mode) ? [] : [["track", "Lead"]],
+    );
     delete globalThis.window;
     console.log("PASS component handlers:", mode);
   }

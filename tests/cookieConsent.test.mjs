@@ -157,13 +157,15 @@ test("revoca: elimina solo i cookie della categoria revocata", () => {
     _ga_FX8HDJJM7B: "1",
     _gcl_au: "1",
     _gcl_aw: "1",
+    _fbp: "1",
+    _fbc: "1",
     _gallery: "1",
     altro: "1",
   };
   const p = page({
-    saved: { analytics: true, marketing: true },
+    saved: { analytics: true, marketing: true, v: 2 },
     cookies,
-    storage: { _gcl_ls: "x", theme: "dark" },
+    storage: { _gcl_ls: "x", lastExternalReferrer: "x", theme: "dark" },
   });
   p.run(bannerScript);
   p.el("prefs").click();
@@ -184,6 +186,7 @@ test("revoca: elimina solo i cookie della categoria revocata", () => {
     "ls_cookie_consent",
   ]);
   assert.equal(p.store._gcl_ls, undefined);
+  assert.equal(p.store.lastExternalReferrer, undefined);
   assert.equal(p.store.theme, "dark");
   assert.ok(p.deletions.some((d) => d.includes("Domain=.lswebagency.com")));
   assert.ok(!p.deletions.some((d) => /Domain=\.com(;|$)/.test(d)));
@@ -220,6 +223,25 @@ test("visita successiva: ripristina solo le categorie concesse in modo esplicito
     null,
   ])
     assert.deepEqual(restored(value), {});
+});
+
+test("consenso Marketing precedente a Meta: il banner torna, senza spunta preimpostata", () => {
+  const legacy = page({ saved: { analytics: true, marketing: true } });
+  legacy.run(bannerScript);
+  assert.equal(legacy.el("banner").classList.contains("hidden"), false);
+  legacy.el("prefs").click();
+  assert.equal(legacy.el("marketing").checked, false);
+  legacy.el("accept").click();
+  assert.equal(legacy.saved().v, 2);
+
+  for (const saved of [
+    { analytics: true, marketing: false },
+    { analytics: true, marketing: true, v: 2 },
+  ]) {
+    const p = page({ saved });
+    p.run(bannerScript);
+    assert.equal(p.el("banner").classList.contains("hidden"), true);
+  }
 });
 
 test("un solo evento lead nel codice: nessun nome alternativo che duplichi la conversione", () => {

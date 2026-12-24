@@ -9,7 +9,7 @@
 
           <p class="ls-cookie-description">
             Usiamo cookie necessari. Con il tuo consenso attiviamo anche cookie
-            <strong>statistici</strong> e di <strong>marketing</strong>.
+            <strong>statistici</strong> e di <strong>marketing</strong> (Google e Meta).
           </p>
 
           <p class="ls-cookie-policy">
@@ -75,8 +75,8 @@
 
         <label class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-800">
           <div>
-            <p class="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">Marketing (Google Ads)</p>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Misura i risultati dei nostri annunci e può personalizzare la pubblicità.</p>
+            <p class="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">Marketing (Google Ads e Meta)</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Misura i risultati dei nostri annunci su Google, Facebook e Instagram e può personalizzare la pubblicità.</p>
           </div>
           <input id="cookie-marketing" type="checkbox" class="h-5 w-5 shrink-0" />
         </label>
@@ -269,6 +269,13 @@
   // viene rieseguito durante una navigazione con Astro ClientRouter.
   (function () {
     var KEY = 'ls_cookie_consent_v1';
+    // Versione 2: la categoria Marketing include Meta. Le scelte Marketing concesse
+    // prima non valgono per Meta e vanno richieste di nuovo.
+    var VERSION = 2;
+
+    function isOutdated(consent) {
+      return !!consent && consent.marketing === true && consent.v !== VERSION;
+    }
 
     function readConsent() {
       try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
@@ -293,7 +300,7 @@
     function clearDeniedCookies(consent) {
       var denied = [];
       if (consent.analytics !== true) denied.push(/^_ga(_|$)/);
-      if (consent.marketing !== true) denied.push(/^_gcl_/, /^_gac_/);
+      if (consent.marketing !== true) denied.push(/^_gcl_/, /^_gac_/, /^_fb[pc]$/, /^lastExternalReferrer/);
       if (!denied.length) return;
       function isDenied(name) { return denied.some(function (re) { return re.test(name); }); }
 
@@ -329,7 +336,7 @@
       var chkMarketing = document.getElementById('cookie-marketing');
       var c = readConsent() || { analytics: false, marketing: false, ts: Date.now() };
       if (chkAnalytics) chkAnalytics.checked = c.analytics === true;
-      if (chkMarketing) chkMarketing.checked = c.marketing === true;
+      if (chkMarketing) chkMarketing.checked = c.marketing === true && !isOutdated(c);
       modal.classList.remove('hidden');
       if (chkAnalytics) chkAnalytics.focus();
     }
@@ -362,13 +369,14 @@
       function closeModal() { closePreferences(); }
       function openModal() { openPreferences(); }
       function decide(analytics, marketing) {
-        writeConsent({ analytics: analytics, marketing: marketing, ts: Date.now() });
+        writeConsent({ analytics: analytics, marketing: marketing, v: VERSION, ts: Date.now() });
         hideBanner();
         closeModal();
       }
 
       // Stato coerente con la scelta già salvata, anche dopo uno swap di pagina.
-      if (readConsent()) hideBanner(); else banner.classList.remove('hidden');
+      var saved = readConsent();
+      if (saved && !isOutdated(saved)) hideBanner(); else banner.classList.remove('hidden');
 
       if (btnAccept) btnAccept.addEventListener('click', function () { decide(true, true); });
       if (btnReject) btnReject.addEventListener('click', function () { decide(false, false); });

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createLeadTracker } from '@/lib/trackLead';
+import { trackMetaLead } from '@/lib/metaPixel';
 import questionsData from '@/utils/mini-analisi/questions.json';
 import computeProfile, { type Answers, type Profile } from '@/utils/mini-analisi/computeProfile';
 import buildSummary, { type Summary } from '@/utils/mini-analisi/buildSummary';
@@ -296,6 +297,8 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
         if (data.ok === true && (data.leadSaved === true || data.emailSent === true)) {
           trackLead('mini_analisi', profile?.service);
         }
+        // Meta Lead: solo Mini-Analisi e solo con il lead salvato nel CRM.
+        if (!isAssistant && data.leadSaved === true) trackMetaLead();
         setClientReportExpected(data?.clientReportExpected === true);
         setSubmitState('success');
       } else {
