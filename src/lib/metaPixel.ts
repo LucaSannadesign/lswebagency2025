@@ -120,7 +120,7 @@ export function initMetaPixel(): void {
   syncMetaPixel();
 }
 
-/** Evento standard Lead: da chiamare solo con il transaction_id di un ls_lead_submit emesso. */
+/** Evento standard Lead: solo dopo il salvataggio nel CRM, con il transaction_id di ls_lead_submit. */
 export function trackMetaLead(transactionId: string): void {
   try {
     if (
