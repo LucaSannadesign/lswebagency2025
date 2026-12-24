@@ -5,6 +5,7 @@ import { META_CONSENT_VERSION, META_PIXEL_ID } from "../src/lib/metaPixel.ts";
 
 const KEY = "ls_cookie_consent_v1";
 const GRANTED = { analytics: false, marketing: true, v: META_CONSENT_VERSION };
+const LEAD = ["Lead", {}, { eventID: "tx-1" }];
 let instance = 0;
 
 // DOM minimo; ogni pagina ricarica il modulo, come una navigazione completa.
@@ -60,7 +61,7 @@ test("senza consenso: nessuna richiesta a Meta e nessun evento", async () => {
     const p = await page({ saved });
     p.pixel.initMetaPixel();
     p.emit("astro:page-load");
-    p.pixel.trackMetaLead();
+    p.pixel.trackMetaLead("tx-1");
     assert.equal(p.scripts.length, 0);
     assert.equal(window.fbq, undefined);
   }
@@ -91,15 +92,15 @@ test("dopo il consenso: un solo script, autoConfig spento prima di init, una Pag
   assert.equal(p.scripts.length, 1);
 });
 
-test("Lead standard senza parametri; la revoca ferma tutto e il riconsenso non duplica", async () => {
+test("Lead standard con il solo eventID; la revoca ferma tutto e il riconsenso non duplica", async () => {
   const p = await page({ saved: GRANTED });
   p.pixel.initMetaPixel();
-  p.pixel.trackMetaLead();
-  assert.deepEqual(p.tracked(), [["PageView"], ["Lead"]]);
+  p.pixel.trackMetaLead("tx-1");
+  assert.deepEqual(p.tracked(), [["PageView"], LEAD]);
 
   p.decide({ marketing: false, v: META_CONSENT_VERSION });
   assert.deepEqual(p.calls().at(-1), ["consent", "revoke"]);
-  p.pixel.trackMetaLead();
+  p.pixel.trackMetaLead("tx-1");
   p.emit("astro:after-swap");
   p.emit("astro:page-load");
   // Nulla in coda durante la revoca: niente può essere inviato al riconsenso.
@@ -107,7 +108,7 @@ test("Lead standard senza parametri; la revoca ferma tutto e il riconsenso non d
 
   p.decide(GRANTED);
   p.decide(GRANTED);
-  assert.deepEqual(p.tracked(), [["PageView"], ["Lead"], ["PageView"]]);
+  assert.deepEqual(p.tracked(), [["PageView"], LEAD, ["PageView"]]);
 });
 
 test("dati personali in URL o referrer: non si invia nulla", async () => {
@@ -118,7 +119,7 @@ test("dati personali in URL o referrer: non si invia nulla", async () => {
   ]) {
     const p = await page({ saved: GRANTED, ...options });
     p.pixel.initMetaPixel();
-    p.pixel.trackMetaLead();
+    p.pixel.trackMetaLead("tx-1");
     assert.equal(window.fbq, undefined);
   }
 });

@@ -217,10 +217,12 @@ import { randomUUID } from "node:crypto";
       assert.match(event.transaction_id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i);
       assert.ok(!JSON.stringify(event).includes("qa@example.com"));
     }
-    // Meta Lead: un solo evento, senza parametri, solo con lead salvato nel CRM.
+    // Meta Lead: uno per ogni ls_lead_submit, con eventID uguale a transaction_id.
     assert.deepEqual(
       metaCalls.filter(([command]) => command === "track"),
-      ["honeypot", "unconfirmed", "email-only"].includes(mode) ? [] : [["track", "Lead"]],
+      window.dataLayer
+        .filter(({ event }) => event === "ls_lead_submit")
+        .map((e) => ["track", "Lead", {}, { eventID: e.transaction_id }]),
     );
     delete globalThis.window;
     console.log("PASS component handlers:", mode);

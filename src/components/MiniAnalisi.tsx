@@ -295,10 +295,10 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
       const data = await res.json().catch(() => ({}));
       if (res.ok && data?.ok) {
         if (data.ok === true && (data.leadSaved === true || data.emailSent === true)) {
-          trackLead('mini_analisi', profile?.service);
+          const transactionId = trackLead('mini_analisi', profile?.service);
+          // Meta Lead: uno per ogni ls_lead_submit, con lo stesso identificativo.
+          if (transactionId) trackMetaLead(transactionId);
         }
-        // Meta Lead: solo Mini-Analisi e solo con il lead salvato nel CRM.
-        if (!isAssistant && data.leadSaved === true) trackMetaLead();
         setClientReportExpected(data?.clientReportExpected === true);
         setSubmitState('success');
       } else {

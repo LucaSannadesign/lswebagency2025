@@ -33,7 +33,8 @@ export function leadServiceSlug(value: unknown): string {
 export function createLeadTracker() {
   let tracked = false;
 
-  return function trackLead(formId: LeadFormId, service: unknown): void {
+  // Restituisce il transaction_id solo quando ls_lead_submit è stato emesso.
+  return function trackLead(formId: LeadFormId, service: unknown): string | undefined {
     if (tracked || typeof window === 'undefined' || !FORM_IDS.includes(formId)) return;
 
     try {
@@ -49,6 +50,7 @@ export function createLeadTracker() {
         lead_service: leadServiceSlug(service),
         transaction_id: transactionId,
       });
+      return transactionId;
     } catch {
       // Analytics non deve trasformare un lead ricevuto in un errore del form.
     }

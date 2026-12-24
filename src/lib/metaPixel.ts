@@ -1,5 +1,5 @@
 // Meta Pixel di LS Web Agency: nessuna richiesta a Meta senza consenso Marketing.
-// Agli eventi non si passano mai parametri: i dati dei moduli restano sul sito.
+// Agli eventi si passa solo eventID, un codice casuale: i dati dei moduli restano sul sito.
 
 export const META_PIXEL_ID = "1150207104460798";
 const CONSENT_KEY = "ls_cookie_consent_v1";
@@ -120,8 +120,8 @@ export function initMetaPixel(): void {
   syncMetaPixel();
 }
 
-/** Evento standard Lead: da chiamare solo dopo il salvataggio confermato nel CRM. */
-export function trackMetaLead(): void {
+/** Evento standard Lead: da chiamare solo con il transaction_id di un ls_lead_submit emesso. */
+export function trackMetaLead(transactionId: string): void {
   try {
     if (
       typeof window === "undefined" ||
@@ -131,7 +131,7 @@ export function trackMetaLead(): void {
       return;
     const fbq = loadPixel();
     fbq("consent", "grant");
-    fbq("track", "Lead");
+    fbq("track", "Lead", {}, { eventID: transactionId });
   } catch {
     // Un errore di tracciamento non trasforma un lead ricevuto in un errore del modulo.
   }
