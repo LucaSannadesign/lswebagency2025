@@ -1,13 +1,16 @@
 ---
 import Layout from '@/layouts/PageLayout.astro';
+import { useT } from '@/i18n/t';
 
-const metadata = {
+const { t, h, tr } = useT(Astro.url, 'pages/grazie/assistente-ai');
+
+const metadata = tr({
   title: 'Richiesta ricevuta — Assistente AI',
   description:
     'Grazie, la tua richiesta relativa all’Assistente AI è stata ricevuta. Ti ricontatteremo per confermare disponibilità, tempi e preventivo.',
   canonical: '/grazie/assistente-ai',
   robots: { index: false, follow: false }, // le pagine "grazie" non dovrebbero indicizzarsi
-};
+});
 
 // Link configurabili via env
 const wa = import.meta.env.PUBLIC_WHATSAPP_DEMO_LINK || '#';
@@ -20,28 +23,28 @@ const calendarLink = import.meta.env.PUBLIC_ONBOARDING_CALENDAR_URL || '#';
     <div class="absolute inset-0 -z-10 bg-gradient-to-b from-emerald-100 via-white to-white dark:from-emerald-900/30 dark:via-transparent"></div>
     <div class="container mx-auto px-6 pt-16 pb-10 text-center">
       <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-500 text-white text-2xl">✓</div>
-      <h1 class="mt-4 text-3xl md:text-5xl font-extrabold tracking-tight">Richiesta ricevuta</h1>
+      <h1 class="mt-4 text-3xl md:text-5xl font-extrabold tracking-tight">{t('Richiesta ricevuta')}</h1>
       <p class="mt-4 max-w-2xl mx-auto text-neutral-600 dark:text-neutral-300">
-        Grazie, la tua richiesta relativa all’Assistente AI è stata ricevuta. Ti ricontatterò per confermare disponibilità, tempi e preventivo.
+        {t('Grazie, la tua richiesta relativa all’Assistente AI è stata ricevuta. Ti ricontatterò per confermare disponibilità, tempi e preventivo.')}
       </p>
       <div class="mt-6 flex flex-wrap justify-center gap-3">
         {onboardingForm !== '#' && (
           <a href={onboardingForm} target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center justify-center rounded-full px-5 py-3 text-white bg-emerald-600 hover:bg-emerald-700 transition">
-            Compila il modulo di onboarding
+            {t('Compila il modulo di onboarding')}
           </a>
         )}
         {calendarLink !== '#' && (
           <a href={calendarLink} target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center justify-center rounded-full px-5 py-3 border border-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">
-            Prenota la call di avvio
+            {t('Prenota la call di avvio')}
           </a>
         )}
-        <a href="/servizi/assistente-ai-sito-whatsapp" class="inline-flex items-center justify-center rounded-full px-5 py-3 border border-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">
-          Assistente AI — pagina servizio
+        <a href={h('/servizi/assistente-ai-sito-whatsapp')} class="inline-flex items-center justify-center rounded-full px-5 py-3 border border-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+          {t('Assistente AI — pagina servizio')}
         </a>
-        <a href="/" class="inline-flex items-center justify-center rounded-full px-5 py-3 bg-black text-white hover:opacity-90">
-          Torna alla Home
+        <a href={h('/')} class="inline-flex items-center justify-center rounded-full px-5 py-3 bg-black text-white hover:opacity-90">
+          {t('Torna alla Home')}
         </a>
       </div>
     </div>
@@ -50,22 +53,21 @@ const calendarLink = import.meta.env.PUBLIC_ONBOARDING_CALENDAR_URL || '#';
   <section class="container mx-auto px-6 py-10">
     <div class="grid md:grid-cols-3 gap-6">
       <div class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 shadow-sm">
-        <h3 class="font-semibold text-lg mb-2">1) Modulo di onboarding</h3>
+        <h3 class="font-semibold text-lg mb-2">{t('1) Modulo di onboarding')}</h3>
         <p class="text-neutral-600 dark:text-neutral-300">
-          Inviaci <strong>FAQ reali</strong>, link al sito/menù/listino, policy, orari, recapiti WhatsApp.
-          È il materiale che useremo per addestrare l’assistente.
+          {t('Inviaci')} <strong>{t('FAQ reali')}</strong>{t(', link al sito/menù/listino, policy, orari, recapiti WhatsApp. È il materiale che useremo per addestrare l’assistente.')}
         </p>
       </div>
       <div class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 shadow-sm">
-        <h3 class="font-semibold text-lg mb-2">2) Call di avvio</h3>
+        <h3 class="font-semibold text-lg mb-2">{t('2) Call di avvio')}</h3>
         <p class="text-neutral-600 dark:text-neutral-300">
-          Allineiamo obiettivi, tono di voce, messaggi chiave ed eventuali <em>flow</em> di disponibilità/inoltro a umano.
+          {t('Allineiamo obiettivi, tono di voce, messaggi chiave ed eventuali')} <em>{t('flow')}</em> {t('di disponibilità/inoltro a umano.')}
         </p>
       </div>
       <div class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 shadow-sm">
-        <h3 class="font-semibold text-lg mb-2">3) Integrazione & Go-live</h3>
+        <h3 class="font-semibold text-lg mb-2">{t('3) Integrazione & Go-live')}</h3>
         <p class="text-neutral-600 dark:text-neutral-300">
-          Inseriamo il widget sul sito, abilitiamo WhatsApp, testiamo casi reali e andiamo online. Tempi stimati: 5–10 gg.
+          {t('Inseriamo il widget sul sito, abilitiamo WhatsApp, testiamo casi reali e andiamo online. Tempi stimati: 5–10 gg.')}
         </p>
       </div>
     </div>
@@ -73,12 +75,12 @@ const calendarLink = import.meta.env.PUBLIC_ONBOARDING_CALENDAR_URL || '#';
     {wa !== '#' && (
       <div class="mt-10 rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-neutral-50 dark:bg-neutral-900/40 text-center">
         <p class="text-neutral-700 dark:text-neutral-300">
-          Per assistenza rapida o domande sulla richiesta, scrivici su WhatsApp.
+          {t('Per assistenza rapida o domande sulla richiesta, scrivici su WhatsApp.')}
         </p>
         <div class="mt-3">
           <a href={wa} target="_blank" rel="noopener noreferrer"
              class="inline-flex items-center rounded-full px-4 py-2 border border-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">
-            Contatta supporto su WhatsApp
+            {t('Contatta supporto su WhatsApp')}
           </a>
         </div>
       </div>

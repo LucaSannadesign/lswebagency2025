@@ -1,4 +1,7 @@
 ---
+import { useT } from '@/i18n/t';
+
+const { t, h } = useT(Astro.url, 'components/c3/C3About');
 /**
  * Chi sono + per chi è + metodo. Solo affermazioni verificabili sul sito.
  */
@@ -6,61 +9,61 @@
 
 <section class="c3-band c3-about" id="chi-sono" data-c3-chapter="light" data-c3-tone="light" aria-labelledby="c3-h-chi">
   <div class="c3-grid12">
-    <div class="c3-full"><h2 class="c3-kicker" id="c3-h-chi"><span class="c3-idx" aria-hidden="true">04</span>Chi sono</h2></div>
+    <div class="c3-full"><h2 class="c3-kicker" id="c3-h-chi"><span class="c3-idx" aria-hidden="true">04</span>{t('Chi sono')}</h2></div>
     <p class="c3-stmt">
-      Un buon progetto digitale nasce dall’incontro tra cultura visiva, tecnologia e attenzione alle persone. Seguo ogni fase in prima persona, dalla progettazione alla manutenzione.
+      {t('Un buon progetto digitale nasce dall’incontro tra cultura visiva, tecnologia e attenzione alle persone. Seguo ogni fase in prima persona, dalla progettazione alla manutenzione.')}
     </p>
     <div class="c3-facts">
-      <p><strong>Un solo interlocutore</strong>Dal primo confronto alla manutenzione, con tempi e passaggi chiari.</p>
-      <p><strong>Design e codice insieme</strong>UX/UI, sviluppo front-end e SEO tecnica nello stesso progetto.</p>
+      <p><strong>{t('Un solo interlocutore')}</strong>{t('Dal primo confronto alla manutenzione, con tempi e passaggi chiari.')}</p>
+      <p><strong>{t('Design e codice insieme')}</strong>{t('UX/UI, sviluppo front-end e SEO tecnica nello stesso progetto.')}</p>
       <p>
-        <strong>Cultura visiva</strong>La pratica artistica guida le scelte di composizione, colore e gerarchia visiva.
-        <a href="/portfolio/luca-sanna-artista-contemporaneo">Il lavoro artistico</a>
+        <strong>{t('Cultura visiva')}</strong>{t('La pratica artistica guida le scelte di composizione, colore e gerarchia visiva.')}
+        <a href={h('/portfolio/luca-sanna-artista-contemporaneo')}>{t('Il lavoro artistico')}</a>
       </p>
-      <p><strong>Sassari e tutta Italia</strong>In studio o da remoto. <a href="/chi-siamo">Il mio percorso</a></p>
+      <p><strong>{t('Sassari e tutta Italia')}</strong>{t('In studio o da remoto.')} <a href={h('/chi-siamo')}>{t('Il mio percorso')}</a></p>
     </div>
 
     <aside class="c3-award c3-full" aria-labelledby="c3-award-title">
-      <p class="c3-award-label">Riconoscimenti · 2026</p>
-      <h3 id="c3-award-title">Media Innovator Awards 2026</h3>
-      <p>LS Web Agency è tra i vincitori dell’edizione 2026 dei Media Innovator Awards di Corporate Vision Magazine.</p>
-      <a href="https://www.corporatevision-news.com/hall-of-fame/media-innovator-awards-2026/">Consulta l’elenco ufficiale dei vincitori</a>
+      <p class="c3-award-label">{t('Riconoscimenti · 2026')}</p>
+      <h3 id="c3-award-title">{t('Media Innovator Awards 2026')}</h3>
+      <p>{t('LS Web Agency è tra i vincitori dell’edizione 2026 dei Media Innovator Awards di Corporate Vision Magazine.')}</p>
+      <a href="https://www.corporatevision-news.com/hall-of-fame/media-innovator-awards-2026/">{t('Consulta l’elenco ufficiale dei vincitori')}</a>
     </aside>
 
     <div class="c3-fit">
       <div>
-        <h3>Per chi progetto</h3>
+        <h3>{t('Per chi progetto')}</h3>
         <ul>
-          <li>Hai un’attività locale o uno studio professionale e vuoi più clienti</li>
-          <li>Vuoi apparire su Google e su Google Maps quando cercano nella tua zona</li>
-          <li>Cerchi qualcuno che ti segua nel tempo</li>
+          <li>{t('Hai un’attività locale o uno studio professionale e vuoi più clienti')}</li>
+          <li>{t('Vuoi apparire su Google e su Google Maps quando cercano nella tua zona')}</li>
+          <li>{t('Cerchi qualcuno che ti segua nel tempo')}</li>
         </ul>
       </div>
       <div>
-        <h3>Cosa valorizzo in una collaborazione</h3>
+        <h3>{t('Cosa valorizzo in una collaborazione')}</h3>
         <ul>
-          <li>Obiettivi condivisi e un investimento proporzionato al progetto</li>
-          <li>Un confronto diretto e feedback durante il lavoro</li>
-          <li>Una prospettiva di crescita e miglioramento nel tempo</li>
+          <li>{t('Obiettivi condivisi e un investimento proporzionato al progetto')}</li>
+          <li>{t('Un confronto diretto e feedback durante il lavoro')}</li>
+          <li>{t('Una prospettiva di crescita e miglioramento nel tempo')}</li>
         </ul>
       </div>
     </div>
 
-    <ol class="c3-steps" id="metodo" aria-label="Metodo di lavoro">
+    <ol class="c3-steps" id="metodo" aria-label={t('Metodo di lavoro')}>
       <li class="c3-step c3-reveal">
-        <span class="c3-step-n">Primo passo</span>
-        <h3>Analisi e obiettivi</h3>
-        <p>Analizzo attività, pubblico e obiettivi. Se il sito esiste, individuo le priorità di miglioramento; prima di iniziare definisco il preventivo.</p>
+        <span class="c3-step-n">{t('Primo passo')}</span>
+        <h3>{t('Analisi e obiettivi')}</h3>
+        <p>{t('Analizzo attività, pubblico e obiettivi. Se il sito esiste, individuo le priorità di miglioramento; prima di iniziare definisco il preventivo.')}</p>
       </li>
       <li class="c3-step c3-reveal">
-        <span class="c3-step-n">Secondo passo</span>
-        <h3>Progetto e sviluppo</h3>
-        <p>Struttura, testi e interfaccia; poi un sito veloce, responsive, accessibile e facile da aggiornare.</p>
+        <span class="c3-step-n">{t('Secondo passo')}</span>
+        <h3>{t('Progetto e sviluppo')}</h3>
+        <p>{t('Struttura, testi e interfaccia; poi un sito veloce, responsive, accessibile e facile da aggiornare.')}</p>
       </li>
       <li class="c3-step c3-reveal">
-        <span class="c3-step-n">Terzo passo</span>
-        <h3>Lancio e cura</h3>
-        <p>Verifico tutto, pubblico e ti seguo dopo, con interventi misurabili quando servono.</p>
+        <span class="c3-step-n">{t('Terzo passo')}</span>
+        <h3>{t('Lancio e cura')}</h3>
+        <p>{t('Verifico tutto, pubblico e ti seguo dopo, con interventi misurabili quando servono.')}</p>
       </li>
     </ol>
   </div>

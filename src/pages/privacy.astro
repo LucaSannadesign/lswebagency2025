@@ -1,9 +1,12 @@
 ---
 import Layout from '@/layouts/PageLayout.astro';
+import { useT } from '@/i18n/t';
+
+const { t, h, tr } = useT(Astro.url, 'pages/privacy');
 
 export const prerender = true;
 
-const metadata = {
+const metadata = tr({
   title: 'Privacy Policy | LS Web Agency',
   description:
     'Informativa sul trattamento dei dati personali ai sensi del GDPR. Scopri come raccogliamo, utilizziamo e proteggiamo i tuoi dati.',
@@ -19,111 +22,102 @@ const metadata = {
     handle: '@lswebagency',
     site: '@lswebagency',
   },
-};
+});
 ---
 
 <Layout metadata={metadata}>
   <section class="container mx-auto px-6 py-12 text-lg text-gray-700 dark:text-gray-300">
     <h1 class="text-3xl font-bold text-center text-gray-900 dark:text-white mb-6">
-      Privacy Policy
+      {t('Privacy Policy')}
     </h1>
 
     <p class="text-center max-w-3xl mx-auto mb-8">
-      Ultimo aggiornamento: <strong>24 Dicembre 2026</strong>
+      {t('Ultimo aggiornamento:')} <strong>{t('24 Dicembre 2026')}</strong>
     </p>
 
     <div class="text-center mb-10">
       <a href="#cookie" class="inline-block rounded-md ring-1 ring-emerald-400 px-4 py-2 hover:bg-emerald-50 dark:hover:bg-emerald-900/20">
-        Vai alla sezione “Cookie”
+        {t('Vai alla sezione “Cookie”')}
       </a>
       <button
         type="button"
         class="ml-3 inline-block rounded-md ring-1 ring-neutral-300 px-4 py-2 hover:bg-neutral-50 dark:hover:bg-neutral-900/20"
         onclick="window.__openConsentBanner ? window.__openConsentBanner() : (location.href='/privacy#cookie')"
       >
-        Gestisci preferenze cookie
+        {t('Gestisci preferenze cookie')}
       </button>
     </div>
 
-    <h2 class="text-2xl font-semibold mt-8">1. Titolare del Trattamento</h2>
+    <h2 class="text-2xl font-semibold mt-8">{t('1. Titolare del Trattamento')}</h2>
     <p>
-      LS Web Agency di Luca Sanna – Via Alcide De Gasperi, 3, 07100 Sassari (Italia) – P. IVA 02929290902. Per
-      informazioni o richieste:
-      <a href="mailto:info@lswebagency.com" class="text-primary underline">info@lswebagency.com</a>.
+      {t('LS Web Agency di Luca Sanna – Via Alcide De Gasperi, 3, 07100 Sassari (Italia) – P. IVA 02929290902. Per informazioni o richieste:')}
+      <a href="mailto:info@lswebagency.com" class="text-primary underline">{t('info@lswebagency.com')}</a>.
     </p>
 
-    <h2 class="text-2xl font-semibold mt-8">2. Dati trattati e finalità</h2>
+    <h2 class="text-2xl font-semibold mt-8">{t('2. Dati trattati e finalità')}</h2>
     <ul class="list-disc list-inside">
-      <li><strong>Dati di navigazione</strong> (log tecnici, IP, user agent) per sicurezza e statistiche aggregate.</li>
-      <li><strong>Dati conferiti volontariamente</strong> via form o email per rispondere a richieste e fornire servizi.</li>
-      <li><strong>Cookie e strumenti simili</strong> per funzionalità del sito e, se accettati, per statistiche (Google Analytics) e marketing (Google Ads e Pixel Meta).</li>
+      <li><strong>{t('Dati di navigazione')}</strong> {t('(log tecnici, IP, user agent) per sicurezza e statistiche aggregate.')}</li>
+      <li><strong>{t('Dati conferiti volontariamente')}</strong> {t('via form o email per rispondere a richieste e fornire servizi.')}</li>
+      <li><strong>{t('Cookie e strumenti simili')}</strong> {t('per funzionalità del sito e, se accettati, per statistiche (Google Analytics) e marketing (Google Ads e Pixel Meta).')}</li>
     </ul>
 
-    <h2 class="text-2xl font-semibold mt-8">3. Base giuridica</h2>
+    <h2 class="text-2xl font-semibold mt-8">{t('3. Base giuridica')}</h2>
     <p>
-      Esecuzione di misure precontrattuali/contrattuali, obblighi di legge, legittimo interesse e, ove richiesto, consenso.
+      {t('Esecuzione di misure precontrattuali/contrattuali, obblighi di legge, legittimo interesse e, ove richiesto, consenso.')}
     </p>
 
-    <h2 class="text-2xl font-semibold mt-8">4. Conservazione</h2>
+    <h2 class="text-2xl font-semibold mt-8">{t('4. Conservazione')}</h2>
     <p>
-      I dati sono conservati per il tempo necessario alle finalità indicate o quanto previsto dalla normativa applicabile.
+      {t('I dati sono conservati per il tempo necessario alle finalità indicate o quanto previsto dalla normativa applicabile.')}
     </p>
 
-    <h2 class="text-2xl font-semibold mt-8">5. Diritti dell’interessato</h2>
+    <h2 class="text-2xl font-semibold mt-8">{t('5. Diritti dell’interessato')}</h2>
     <p>
-      Puoi esercitare i diritti di accesso, rettifica, cancellazione, limitazione, opposizione e portabilità scrivendo a
-      <a href="mailto:info@lswebagency.com" class="text-primary underline">info@lswebagency.com</a>.
+      {t('Puoi esercitare i diritti di accesso, rettifica, cancellazione, limitazione, opposizione e portabilità scrivendo a')}
+      <a href="mailto:info@lswebagency.com" class="text-primary underline">{t('info@lswebagency.com')}</a>.
     </p>
     <p class="mt-3">
-      Hai inoltre il diritto di proporre reclamo al <a
+      {t('Hai inoltre il diritto di proporre reclamo al')} <a
         href="https://www.garanteprivacy.it/"
         class="text-primary underline"
         rel="noopener noreferrer"
-        target="_blank">Garante per la protezione dei dati personali</a> (art. 77 del GDPR).
+        target="_blank">{t('Garante per la protezione dei dati personali')}</a> {t('(art. 77 del GDPR).')}
     </p>
 
-    <h2 class="text-2xl font-semibold mt-8">6. Trasferimenti e sicurezza</h2>
+    <h2 class="text-2xl font-semibold mt-8">{t('6. Trasferimenti e sicurezza')}</h2>
     <p>
-      Adottiamo misure tecniche e organizzative adeguate. Eventuali trasferimenti extra-UE avvengono con garanzie adeguate.
+      {t('Adottiamo misure tecniche e organizzative adeguate. Eventuali trasferimenti extra-UE avvengono con garanzie adeguate.')}
     </p>
 
-    <h2 id="meta" class="text-2xl font-semibold mt-8">7. Pixel Meta</h2>
+    <h2 id="meta" class="text-2xl font-semibold mt-8">{t('7. Pixel Meta')}</h2>
     <p class="mb-3">
-      Solo con il consenso Marketing usiamo il Pixel di Meta Platforms Ireland Limited per misurare i risultati dei
-      nostri annunci su Facebook e Instagram e per mostrare pubblicità pertinente. Vengono trasmessi la pagina visitata,
-      l’evento di richiesta registrata dopo una Mini-Analisi con un codice casuale, indirizzo IP, dati del browser e identificativi nei cookie.
-      Non trasmettiamo i dati inseriti nei moduli.
+      {t('Solo con il consenso Marketing usiamo il Pixel di Meta Platforms Ireland Limited per misurare i risultati dei nostri annunci su Facebook e Instagram e per mostrare pubblicità pertinente. Vengono trasmessi la pagina visitata, l’evento di richiesta registrata dopo una Mini-Analisi con un codice casuale, indirizzo IP, dati del browser e identificativi nei cookie. Non trasmettiamo i dati inseriti nei moduli.')}
     </p>
     <p class="mb-3">
-      Per la raccolta e la trasmissione di questi dati LS Web Agency e Meta sono contitolari del trattamento secondo
-      l’<a
+      {t('Per la raccolta e la trasmissione di questi dati LS Web Agency e Meta sono contitolari del trattamento secondo l’')}<a
         href="https://www.facebook.com/legal/controller_addendum"
         class="text-primary underline"
         rel="noopener noreferrer"
-        target="_blank">accordo di contitolarità di Meta</a>. Per i trattamenti successivi Meta opera come titolare
-      autonomo, secondo la propria <a
+        target="_blank">{t('accordo di contitolarità di Meta')}</a>{t('. Per i trattamenti successivi Meta opera come titolare autonomo, secondo la propria')} <a
         href="https://www.facebook.com/privacy/policy/"
         class="text-primary underline"
         rel="noopener noreferrer"
-        target="_blank">informativa</a>. I dati possono essere trasferiti negli Stati Uniti con le garanzie previste dal
-      GDPR.
+        target="_blank">{t('informativa')}</a>{t('. I dati possono essere trasferiti negli Stati Uniti con le garanzie previste dal GDPR.')}
     </p>
     <p class="mb-3">
-      La base giuridica è il tuo consenso (art. 6, par. 1, lett. a del GDPR). Puoi revocarlo in qualsiasi momento, senza
-      pregiudicare la liceità del trattamento effettuato prima della revoca.
+      {t('La base giuridica è il tuo consenso (art. 6, par. 1, lett. a del GDPR). Puoi revocarlo in qualsiasi momento, senza pregiudicare la liceità del trattamento effettuato prima della revoca.')}
     </p>
 
-    <h2 id="cookie" class="text-2xl font-semibold mt-8">8. Cookie</h2>
+    <h2 id="cookie" class="text-2xl font-semibold mt-8">{t('8. Cookie')}</h2>
     <p class="mb-3">
-      Per i dettagli consulta la nostra <a href="/cookie" class="text-primary underline">Cookie Policy</a>. Puoi
-      modificare in qualsiasi momento le preferenze tramite il pulsante seguente:
+      {t('Per i dettagli consulta la nostra')} <a href={h('/cookie')} class="text-primary underline">{t('Cookie Policy')}</a>{t('. Puoi modificare in qualsiasi momento le preferenze tramite il pulsante seguente:')}
     </p>
     <button
       type="button"
       class="inline-block rounded-md ring-1 ring-neutral-300 px-4 py-2 hover:bg-neutral-50 dark:hover:bg-neutral-900/20"
       onclick="window.__openConsentBanner ? window.__openConsentBanner() : alert('Apri il banner cookie dal footer o ricarica la pagina.')"
     >
-      Gestisci preferenze cookie
+      {t('Gestisci preferenze cookie')}
     </button>
   </section>
 

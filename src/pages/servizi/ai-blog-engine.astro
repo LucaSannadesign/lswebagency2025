@@ -1,9 +1,12 @@
 ---
 import Layout from '@/layouts/PageLayout.astro';
+import { useT } from '@/i18n/t';
+
+const { t, h, tr } = useT(Astro.url, 'pages/servizi/ai-blog-engine');
 
 export const prerender = true;
 
-const metadata = {
+const metadata = tr({
   title: 'AI Blog Engine — Contenuti SEO con Intelligenza Artificiale | LS Web Agency',
   description:
     'Piano editoriale, brief, stesura assistita dall’AI e revisione umana. Pubblicazioni costanti e ottimizzate per posizionarsi su Google.',
@@ -19,7 +22,7 @@ const metadata = {
     handle: '@lswebagency',
     site: '@lswebagency',
   },
-};
+});
 ---
 
 <Layout metadata={metadata}>
@@ -28,22 +31,22 @@ const metadata = {
     <div class="absolute inset-0 -z-10 bg-gradient-to-b from-violet-100 via-white to-white dark:from-violet-900/25 dark:via-transparent"></div>
     <div class="container mx-auto px-6 pt-16 pb-10">
       <span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold bg-violet-100 text-primary dark:bg-violet-900/40 dark:text-violet-200 ring-1 ring-violet-200/60 dark:ring-violet-700/50">
-        Contenuti • SEO • AI
+        {t('Contenuti • SEO • AI')}
       </span>
       <h1
         class="mt-4 text-3xl md:text-5xl font-extrabold leading-tight
                text-transparent bg-clip-text [-webkit-text-fill-color:transparent]
                bg-gradient-to-r from-black via-violet-700 to-violet-300
                dark:from-white dark:via-violet-400 dark:to-violet-200">
-        AI Blog Engine: più articoli, meglio posizionati
+        {t('AI Blog Engine: più articoli, meglio posizionati')}
       </h1>
       <p class="mt-3 max-w-3xl text-base md:text-lg text-neutral-700 dark:text-neutral-300">
-        Workflow che unisce <strong>ricerca keyword</strong>, <strong>brief</strong>, stesura assistita dall’AI e
-        <strong>revisione editoriale umana</strong>. Pubblicazioni costanti, qualità alta, SEO al centro.
+        {t('Workflow che unisce')} <strong>{t('ricerca keyword')}</strong>, <strong>{t('brief')}</strong>{t(', stesura assistita dall’AI e')}
+        <strong>{t('revisione editoriale umana')}</strong>{t('. Pubblicazioni costanti, qualità alta, SEO al centro.')}
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
-        <a href="/contatti" class="inline-flex items-center justify-center rounded-full px-5 py-3 bg-black text-white hover:opacity-90 transition">Richiedi una demo</a>
-        <a href="/servizi/ottimizzazione-seo-siti-web" class="inline-flex items-center justify-center rounded-full px-5 py-3 border border-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">SEO Services</a>
+        <a href={h('/contatti')} class="inline-flex items-center justify-center rounded-full px-5 py-3 bg-black text-white hover:opacity-90 transition">{t('Richiedi una demo')}</a>
+        <a href={h('/servizi/ottimizzazione-seo-siti-web')} class="inline-flex items-center justify-center rounded-full px-5 py-3 border border-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">{t('SEO Services')}</a>
       </div>
     </div>
   </section>
@@ -51,67 +54,67 @@ const metadata = {
   <!-- COSA INCLUDE -->
   <section class="container mx-auto px-6 py-12 grid gap-8 md:grid-cols-2">
     <div>
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">Cosa include</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Cosa include')}</h2>
       <ul class="space-y-4 text-neutral-700 dark:text-neutral-300">
         <li>
-          <span class="font-semibold text-primary dark:text-violet-300">Keyword & Topic Research</span><br />
-          Cluster tematici e priorità basate su intenti e difficoltà.
+          <span class="font-semibold text-primary dark:text-violet-300">{t('Keyword & Topic Research')}</span><br />
+          {t('Cluster tematici e priorità basate su intenti e difficoltà.')}
         </li>
         <li>
-          <span class="font-semibold text-primary dark:text-violet-300">Brief Editoriali</span><br />
-          Outline, heading, PAA, FAQ e schema markup suggerito.
+          <span class="font-semibold text-primary dark:text-violet-300">{t('Brief Editoriali')}</span><br />
+          {t('Outline, heading, PAA, FAQ e schema markup suggerito.')}
         </li>
         <li>
-          <span class="font-semibold text-primary dark:text-violet-300">Stesura con AI + Editor</span><br />
-          Bozza AI, fact-check, stile, esempi e call to action pertinenti.
+          <span class="font-semibold text-primary dark:text-violet-300">{t('Stesura con AI + Editor')}</span><br />
+          {t('Bozza AI, fact-check, stile, esempi e call to action pertinenti.')}
         </li>
         <li>
-          <span class="font-semibold text-primary dark:text-violet-300">Ottimizzazione & Pubblicazione</span><br />
-          Meta, internal linking, immagini e programmazione calendario.
+          <span class="font-semibold text-primary dark:text-violet-300">{t('Ottimizzazione & Pubblicazione')}</span><br />
+          {t('Meta, internal linking, immagini e programmazione calendario.')}
         </li>
       </ul>
     </div>
 
     <div>
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">Perché funziona</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Perché funziona')}</h2>
       <ul class="space-y-3 text-neutral-700 dark:text-neutral-300">
-        <li>✅ Costanza di pubblicazione con qualità editoriale</li>
-        <li>✅ Copertura del topic e segnali E-E-A-T più solidi</li>
-        <li>✅ Tempi ridotti e maggiore ROI dei contenuti</li>
-        <li>✅ Miglior allineamento con la strategia SEO</li>
+        <li>{t('✅ Costanza di pubblicazione con qualità editoriale')}</li>
+        <li>{t('✅ Copertura del topic e segnali E-E-A-T più solidi')}</li>
+        <li>{t('✅ Tempi ridotti e maggiore ROI dei contenuti')}</li>
+        <li>{t('✅ Miglior allineamento con la strategia SEO')}</li>
       </ul>
     </div>
   </section>
 
   <!-- PIANI ESEMPLIFICATIVI -->
   <section class="container mx-auto px-6 pb-6">
-    <h2 class="text-2xl md:text-3xl font-bold mb-6">Percorsi tipo</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Percorsi tipo')}</h2>
     <div class="grid gap-6 md:grid-cols-3">
       <div class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
-        <h3 class="text-xl font-semibold">Starter</h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">2–4 articoli/mese</p>
+        <h3 class="text-xl font-semibold">{t('Starter')}</h3>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">{t('2–4 articoli/mese')}</p>
         <ul class="mt-4 space-y-2 text-sm">
-          <li>• Keyword research essenziale</li>
-          <li>• Brief + stesura AI</li>
-          <li>• Revisione editoriale leggera</li>
+          <li>{t('• Keyword research essenziale')}</li>
+          <li>{t('• Brief + stesura AI')}</li>
+          <li>{t('• Revisione editoriale leggera')}</li>
         </ul>
       </div>
       <div class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
-        <h3 class="text-xl font-semibold">Growth</h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">4–8 articoli/mese</p>
+        <h3 class="text-xl font-semibold">{t('Growth')}</h3>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">{t('4–8 articoli/mese')}</p>
         <ul class="mt-4 space-y-2 text-sm">
-          <li>• Topic cluster</li>
-          <li>• Brief avanzati + schema</li>
-          <li>• Ottimizzazione on-page completa</li>
+          <li>{t('• Topic cluster')}</li>
+          <li>{t('• Brief avanzati + schema')}</li>
+          <li>{t('• Ottimizzazione on-page completa')}</li>
         </ul>
       </div>
       <div class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
-        <h3 class="text-xl font-semibold">Pro</h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">8–12 articoli/mese</p>
+        <h3 class="text-xl font-semibold">{t('Pro')}</h3>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">{t('8–12 articoli/mese')}</p>
         <ul class="mt-4 space-y-2 text-sm">
-          <li>• Copertura topic & aggiornamenti</li>
-          <li>• Revisione esperto + esempi</li>
-          <li>• Report e roadmap mensile</li>
+          <li>{t('• Copertura topic & aggiornamenti')}</li>
+          <li>{t('• Revisione esperto + esempi')}</li>
+          <li>{t('• Report e roadmap mensile')}</li>
         </ul>
       </div>
     </div>
@@ -119,13 +122,13 @@ const metadata = {
 
   <!-- PROCESSO -->
   <section class="container mx-auto px-6 py-10">
-    <h2 class="text-2xl md:text-3xl font-bold mb-6">Come lavoriamo</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Come lavoriamo')}</h2>
     <div class="grid md:grid-cols-4 gap-4">
       {[
-        ['1. Analisi', 'Audit contenuti + mappa topic.'],
-        ['2. Piano', 'Calendario editoriale e brief.'],
-        ['3. Produzione', 'AI assist + revisione editoriale.'],
-        ['4. Pubblicazione', 'Ottimizzazione on-page + report.'],
+        ['1. Analisi', t('Audit contenuti + mappa topic.')],
+        ['2. Piano', t('Calendario editoriale e brief.')],
+        ['3. Produzione', t('AI assist + revisione editoriale.')],
+        ['4. Pubblicazione', t('Ottimizzazione on-page + report.')],
       ].map(([t, d]) => (
         <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
           <h3 class="font-semibold">{t}</h3>
@@ -139,12 +142,12 @@ const metadata = {
   <section class="container mx-auto px-6 pb-12">
     <div class="rounded-3xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-gradient-to-br from-violet-600 to-violet-500 text-white flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div>
-        <h3 class="text-xl font-semibold">Vuoi vedere una demo basata sul tuo settore?</h3>
-        <p class="opacity-90">Scrivici: prepariamo un esempio di topic cluster e un articolo pilota.</p>
+        <h3 class="text-xl font-semibold">{t('Vuoi vedere una demo basata sul tuo settore?')}</h3>
+        <p class="opacity-90">{t('Scrivici: prepariamo un esempio di topic cluster e un articolo pilota.')}</p>
       </div>
       <div class="flex gap-2">
-        <a href="/contatti" class="inline-flex items-center justify-center rounded-full px-5 py-3 bg-black text-white hover:opacity-90 transition">Parla con Luca</a>
-        <a href="/servizi/ottimizzazione-seo-siti-web" class="inline-flex items-center justify-center rounded-full px-5 py-3 bg-white text-primary ring-1 ring-violet-200 hover:bg-violet-50">Servizi SEO</a>
+        <a href={h('/contatti')} class="inline-flex items-center justify-center rounded-full px-5 py-3 bg-black text-white hover:opacity-90 transition">{t('Parla con Luca')}</a>
+        <a href={h('/servizi/ottimizzazione-seo-siti-web')} class="inline-flex items-center justify-center rounded-full px-5 py-3 bg-white text-primary ring-1 ring-violet-200 hover:bg-violet-50">{t('Servizi SEO')}</a>
       </div>
     </div>
   </section>

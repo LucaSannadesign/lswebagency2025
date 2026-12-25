@@ -1,85 +1,74 @@
 ---
 import Layout from '@/layouts/PageLayout.astro';
+import { useT } from '@/i18n/t';
 
-const metadata = {
+const { t, tr } = useT(Astro.url, 'pages/cookie');
+
+const metadata = tr({
   title: 'Cookie Policy | LS Web Agency',
   description:
     'Informazioni sull’uso dei cookie e su come gestire le preferenze di consenso su lswebagency.com.',
   canonical: '/cookie',
   robots: { index: true, follow: true },
   ignoreTitleTemplate: true,
-};
+});
 ---
 
 <Layout metadata={metadata}>
   <section class="mx-auto max-w-screen-md px-6 md:px-8 py-10 md:py-14">
-    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-100">Cookie Policy</h1>
+    <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-100">{t('Cookie Policy')}</h1>
     <p class="mt-4 text-base md:text-lg text-slate-700 dark:text-slate-300">
-      Usiamo cookie e tecnologie simili per far funzionare il sito e, solo se autorizzati, per misurazione e marketing.
-      Puoi aggiornare le preferenze in qualunque momento.
+      {t('Usiamo cookie e tecnologie simili per far funzionare il sito e, solo se autorizzati, per misurazione e marketing. Puoi aggiornare le preferenze in qualunque momento.')}
     </p>
 
     <div class="mt-8 space-y-6">
       <div>
-        <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Tipologie di cookie</h2>
+        <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">{t('Tipologie di cookie')}</h2>
         <ul class="mt-3 space-y-2 text-base md:text-lg text-slate-700 dark:text-slate-300">
           <li>
-            <strong>Necessari (sempre attivi):</strong> funzioni base e sicurezza. Il cookie <code>ls_cookie_consent</code>
-            ricorda la tua scelta per 12 mesi.
+            <strong>{t('Necessari (sempre attivi):')}</strong> {t('funzioni base e sicurezza. Il cookie')} <code>ls_cookie_consent</code>
+            {t('ricorda la tua scelta per 12 mesi.')}
           </li>
           <li>
-            <strong>Statistiche (solo con consenso):</strong> Google Analytics misura visite e utilizzo del sito. Cookie
-            <code>_ga</code> e <code>_ga_*</code>, durata fino a 2 anni.
+            <strong>{t('Statistiche (solo con consenso):')}</strong> {t('Google Analytics misura visite e utilizzo del sito. Cookie')}
+            <code>_ga</code> e <code>_ga_*</code>{t(', durata fino a 2 anni.')}
           </li>
           <li>
-            <strong>Marketing (solo con consenso, disattivato per impostazione predefinita):</strong> Google Ads e il
-            Pixel Meta misurano i risultati dei nostri annunci e possono personalizzare la pubblicità. Cookie di Google
-            <code>_gcl_au</code> e <code>_gcl_aw</code>, cookie di Meta <code>_fbp</code> e <code>_fbc</code> (quest’ultimo
-            solo se arrivi da un annuncio o link Meta). Questi cookie durano fino a 90 giorni. Il Pixel salva nel browser
-            anche la provenienza della visita (<code>lastExternalReferrer</code>), senza scadenza: resta finché non revochi
-            il consenso o cancelli i dati del browser.
+            <strong>{t('Marketing (solo con consenso, disattivato per impostazione predefinita):')}</strong> {t('Google Ads e il Pixel Meta misurano i risultati dei nostri annunci e possono personalizzare la pubblicità. Cookie di Google')}
+            <code>_gcl_au</code> e <code>_gcl_aw</code>{t(', cookie di Meta')} <code>_fbp</code> e <code>_fbc</code> {t('(quest’ultimo solo se arrivi da un annuncio o link Meta). Questi cookie durano fino a 90 giorni. Il Pixel salva nel browser anche la provenienza della visita (')}<code>lastExternalReferrer</code>{t('), senza scadenza: resta finché non revochi il consenso o cancelli i dati del browser.')}
           </li>
         </ul>
       </div>
 
       <div>
-        <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Pixel Meta</h2>
+        <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">{t('Pixel Meta')}</h2>
         <p class="mt-3 text-base md:text-lg text-slate-700 dark:text-slate-300">
-          Il Pixel Meta viene caricato solo dopo il consenso Marketing. Comunica a Meta la pagina visitata e, quando una
-          Mini-Analisi viene inviata e registrata, l’avvenuta richiesta (evento “Lead” con un codice casuale), insieme a dati tecnici come
-          indirizzo IP, browser e identificativi nei cookie. Non riceve da noi i dati che scrivi nei moduli. Meta può
-          collegare queste informazioni al tuo account Facebook o Instagram: consulta l’<a
+          {t('Il Pixel Meta viene caricato solo dopo il consenso Marketing. Comunica a Meta la pagina visitata e, quando una Mini-Analisi viene inviata e registrata, l’avvenuta richiesta (evento “Lead” con un codice casuale), insieme a dati tecnici come indirizzo IP, browser e identificativi nei cookie. Non riceve da noi i dati che scrivi nei moduli. Meta può collegare queste informazioni al tuo account Facebook o Instagram: consulta l’')}<a
             class="underline underline-offset-4"
             href="https://www.facebook.com/privacy/policy/"
             rel="noopener noreferrer"
-            target="_blank">informativa di Meta</a>.
+            target="_blank">{t('informativa di Meta')}</a>.
         </p>
       </div>
 
       <div>
-        <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Se non dai il consenso</h2>
+        <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">{t('Se non dai il consenso')}</h2>
         <p class="mt-3 text-base md:text-lg text-slate-700 dark:text-slate-300">
-          Il Pixel Meta non viene caricato. Google Analytics e Google Ads non scrivono cookie, ma possono comunque ricevere segnali tecnici senza
-          cookie, ad esempio la pagina visitata, lo stato del consenso e l’avvenuto invio di un modulo. Questi segnali non
-          contengono i dati che scrivi nei moduli.
+          {t('Il Pixel Meta non viene caricato. Google Analytics e Google Ads non scrivono cookie, ma possono comunque ricevere segnali tecnici senza cookie, ad esempio la pagina visitata, lo stato del consenso e l’avvenuto invio di un modulo. Questi segnali non contengono i dati che scrivi nei moduli.')}
         </p>
       </div>
 
       <div>
-        <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Altri strumenti</h2>
+        <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">{t('Altri strumenti')}</h2>
         <p class="mt-3 text-base md:text-lg text-slate-700 dark:text-slate-300">
-          Ahrefs Analytics e Vercel Web Analytics raccolgono statistiche di visita senza scrivere cookie. La pagina Contatti
-          mostra una mappa di Google Maps: quando si carica, il tuo browser si collega ai server di Google. Il browser
-          conserva inoltre alcune preferenze locali, come il tema e l’ultimo servizio visitato, che non inviamo a terzi.
+          {t('Ahrefs Analytics e Vercel Web Analytics raccolgono statistiche di visita senza scrivere cookie. La pagina Contatti mostra una mappa di Google Maps: quando si carica, il tuo browser si collega ai server di Google. Il browser conserva inoltre alcune preferenze locali, come il tema e l’ultimo servizio visitato, che non inviamo a terzi.')}
         </p>
       </div>
 
       <div>
-        <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">Gestione preferenze</h2>
+        <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100">{t('Gestione preferenze')}</h2>
         <p class="mt-3 text-base md:text-lg text-slate-700 dark:text-slate-300">
-          Usa il pulsante “Gestisci preferenze cookie” (nel footer o nella Privacy) per modificare o revocare le scelte.
-          Quando revochi una categoria, il sito elimina i relativi cookie elencati sopra. La revoca del Marketing ferma
-          subito gli invii a Meta, ma non cancella le informazioni trasmesse in precedenza.
+          {t('Usa il pulsante “Gestisci preferenze cookie” (nel footer o nella Privacy) per modificare o revocare le scelte. Quando revochi una categoria, il sito elimina i relativi cookie elencati sopra. La revoca del Marketing ferma subito gli invii a Meta, ma non cancella le informazioni trasmesse in precedenza.')}
         </p>
       </div>
     </div>

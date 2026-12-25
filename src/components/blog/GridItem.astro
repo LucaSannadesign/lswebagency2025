@@ -8,6 +8,9 @@ import { Icon } from 'astro-icon/components';
 import { findImage } from '@/utils/images';
 import { getPostImageForComponent } from '@/utils/blog';
 import { getPermalink } from '@/utils/permalinks';
+import { useT } from '@/i18n/t';
+
+const { t } = useT(Astro.url, 'components/blog/GridItem');
 
 export interface Props {
   post: Post;
@@ -62,7 +65,7 @@ const excerpt = (post?.excerpt ?? '').trim();
         <div class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-700">
           <div class="text-center">
             <Icon name="tabler:photo-off" class="w-12 h-12 text-slate-400 dark:text-slate-500 mx-auto mb-2" />
-            <p class="text-sm text-slate-500 dark:text-slate-400">Immagine non disponibile</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">{t('Immagine non disponibile')}</p>
           </div>
         </div>
       )

@@ -4,6 +4,9 @@ import { blogTagRobots, getStaticPathsBlogTag } from '@/utils/blog';
 
 import Layout from '@/layouts/PageLayout.astro';
 import C3BlogList from '@/components/c3/page/C3BlogList.astro';
+import { useT } from '@/i18n/t';
+
+const { t, tr } = useT(Astro.url, 'pages/blog/tag/page');
 
 export const prerender = true;
 
@@ -17,20 +20,20 @@ const { page, tag } = Astro.props as Props;
 
 const currentPage = page.currentPage ?? 1;
 
-const metadata = {
+const metadata = tr({
   title: `Posts by tag '${tag.title}'${currentPage > 1 ? ` — Page ${currentPage} ` : ''}`,
   robots: {
     index: blogTagRobots?.index,
     follow: blogTagRobots?.follow,
   },
-};
+});
 ---
 
 <Layout metadata={metadata} headerTone="dark">
   <C3BlogList
-    title={`Tag: ${tag.title}`}
+    title={t(`Tag: ${tag.title}`)}
     accent={tag.title}
-    kicker="Argomento"
+    kicker={t('Argomento')}
     posts={page.data}
     prevUrl={page.url.prev}
     nextUrl={page.url.next}

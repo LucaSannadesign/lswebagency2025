@@ -7,6 +7,9 @@
  */
 
 import { Icon } from 'astro-icon/components';
+import { useT } from '@/i18n/t';
+
+const { t } = useT(Astro.url, 'components/widgets/Features2');
 
 export interface Item {
   title: string;
@@ -83,7 +86,7 @@ const iconClass  = classes.icon ?? 'text-2xl mb-2 opacity-80';
 
         {it.href && (
           <a href={it.href} class="mt-3 inline-flex items-center text-sm font-medium text-primary hover:text-secondary">
-            Scopri di più →
+            {t('Scopri di più →')}
           </a>
         )}
       </article>

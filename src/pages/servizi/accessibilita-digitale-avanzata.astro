@@ -1,7 +1,10 @@
 ---
 import Layout from '@/layouts/PageLayout.astro';
+import { useT } from '@/i18n/t';
 
-const metadata = {
+const { t, h, tr } = useT(Astro.url, 'pages/servizi/accessibilita-digitale-avanzata');
+
+const metadata = tr({
   title: 'Accessibilità Digitale Avanzata',
   description:
     'Verifica tecnica dell’accessibilità del tuo sito rispetto a criteri WCAG selezionati: evidenze, priorità e remediation. Nessuna certificazione né consulenza legale.',
@@ -33,7 +36,7 @@ const metadata = {
     description:
       'Verifica tecnica rispetto a criteri WCAG selezionati, remediation tecnica/visiva ed evidenze prioritizzate. Migliora UX e accessibilità.',
   },
-};
+});
 ---
 
 <Layout metadata={metadata}>
@@ -46,7 +49,7 @@ const metadata = {
         class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold
                bg-amber-100 text-amber-700 ring-1 ring-amber-200/60
                dark:bg-amber-900/40 dark:text-amber-200 dark:ring-amber-700/50"
-        >Accessibilità · criteri WCAG</span
+        >{t('Accessibilità · criteri WCAG')}</span
       >
 
       <h1
@@ -54,23 +57,21 @@ const metadata = {
                text-transparent bg-clip-text [-webkit-text-fill-color:transparent]
                bg-gradient-to-r from-black via-amber-700 to-amber-400
                dark:from-white dark:via-amber-400 dark:to-amber-200">
-        Accessibilità Digitale Avanzata
+        {t('Accessibilità Digitale Avanzata')}
       </h1>
 
       <p class="mt-3 max-w-3xl mx-auto text-base md:text-lg text-neutral-700 dark:text-neutral-300">
-        Rendi il tuo sito più fruibile da tutti, con verifica tecnica rispetto a criteri WCAG selezionati.
-        Miglioriamo usabilità e riduciamo le barriere per persone
-        con disabilità visive, uditive, motorie e cognitive.
+        {t('Rendi il tuo sito più fruibile da tutti, con verifica tecnica rispetto a criteri WCAG selezionati. Miglioriamo usabilità e riduciamo le barriere per persone con disabilità visive, uditive, motorie e cognitive.')}
       </p>
 
       <div class="mt-6 flex flex-wrap justify-center gap-3">
-        <a href="/mini-analisi"
+        <a href={h('/mini-analisi')}
            class="inline-flex items-center justify-center rounded-full px-5 py-3 text-white bg-amber-600 hover:bg-amber-700 transition">
-          Valutazione iniziale gratuita
+          {t('Valutazione iniziale gratuita')}
         </a>
         <a href="#pacchetti"
            class="inline-flex items-center justify-center rounded-full px-5 py-3 border border-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">
-          Vedi pacchetti
+          {t('Vedi pacchetti')}
         </a>
       </div>
     </div>
@@ -79,91 +80,91 @@ const metadata = {
   <!-- COSA OFFRIAMO / PERCHÉ È IMPORTANTE -->
   <section class="container mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
     <div>
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">Cosa offriamo</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Cosa offriamo')}</h2>
       <ul class="space-y-4 text-neutral-700 dark:text-neutral-300">
         <li>
-          <span class="font-semibold text-amber-700 dark:text-amber-300">Audit di accessibilità</span><br />
-          Analisi tecnica e funzionale con report WCAG 2.2 (A/AA), priorità e piano d’azione.
+          <span class="font-semibold text-amber-700 dark:text-amber-300">{t('Audit di accessibilità')}</span><br />
+          {t('Analisi tecnica e funzionale con report WCAG 2.2 (A/AA), priorità e piano d’azione.')}
         </li>
         <li>
-          <span class="font-semibold text-amber-700 dark:text-amber-300">Remediation visiva & tecnica</span><br />
-          Contrasti, struttura semantica, alt text, focus e navigazione da tastiera, ARIA, form accessibili.
+          <span class="font-semibold text-amber-700 dark:text-amber-300">{t('Remediation visiva & tecnica')}</span><br />
+          {t('Contrasti, struttura semantica, alt text, focus e navigazione da tastiera, ARIA, form accessibili.')}
         </li>
         <li>
-          <span class="font-semibold text-amber-700 dark:text-amber-300">Monitoraggio & test periodici</span><br />
-          Verifiche periodiche e materiale tecnico utile a chi redige la dichiarazione di accessibilità.
+          <span class="font-semibold text-amber-700 dark:text-amber-300">{t('Monitoraggio & test periodici')}</span><br />
+          {t('Verifiche periodiche e materiale tecnico utile a chi redige la dichiarazione di accessibilità.')}
         </li>
       </ul>
     </div>
 
     <div>
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">Perché è importante?</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Perché è importante?')}</h2>
       <ul class="space-y-3 text-neutral-700 dark:text-neutral-300">
-        <li>✅ Verifica rispetto a <strong>criteri WCAG selezionati</strong></li>
-        <li>✅ Più utenti raggiunti, meno barriere e abbandoni</li>
-        <li>✅ Migliorano <strong>UX</strong>, <strong>SEO</strong> e performance</li>
-        <li>✅ Evidenze e priorità chiare su cosa migliorare</li>
+        <li>{t('✅ Verifica rispetto a')} <strong>{t('criteri WCAG selezionati')}</strong></li>
+        <li>{t('✅ Più utenti raggiunti, meno barriere e abbandoni')}</li>
+        <li>{t('✅ Migliorano')} <strong>{t('UX')}</strong>, <strong>{t('SEO')}</strong> {t('e performance')}</li>
+        <li>{t('✅ Evidenze e priorità chiare su cosa migliorare')}</li>
       </ul>
     </div>
   </section>
 
   <!-- COME SI INSERISCE NEL PERCORSO -->
   <section id="pacchetti" class="container mx-auto px-6 pb-6">
-    <h2 class="text-2xl md:text-3xl font-bold mb-2">Come si inserisce nel percorso</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-2">{t('Come si inserisce nel percorso')}</h2>
     <p class="text-sm md:text-base text-neutral-600 dark:text-neutral-300 mb-6 max-w-3xl">
-      L’accessibilità non è un prodotto a parte: è una fase del percorso. La verifica fa parte dell’audit, le correzioni si realizzano nello Sprint tecnico e il monitoraggio è un servizio continuativo opzionale.
+      {t('L’accessibilità non è un prodotto a parte: è una fase del percorso. La verifica fa parte dell’audit, le correzioni si realizzano nello Sprint tecnico e il monitoraggio è un servizio continuativo opzionale.')}
     </p>
     <div class="grid md:grid-cols-3 gap-6">
       <!-- Fase 1 — Verifica (audit) -->
       <div class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
-        <span class="inline-flex text-xs font-semibold px-2 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-200">Fase 1 · Verifica</span>
-        <h3 class="mt-2 text-xl font-semibold">Verifica accessibilità</h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">È la componente accessibilità dell’Audit del sito, che copre UX, SEO tecnica, performance e accessibilità.</p>
+        <span class="inline-flex text-xs font-semibold px-2 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-200">{t('Fase 1 · Verifica')}</span>
+        <h3 class="mt-2 text-xl font-semibold">{t('Verifica accessibilità')}</h3>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">{t('È la componente accessibilità dell’Audit del sito, che copre UX, SEO tecnica, performance e accessibilità.')}</p>
         <ul class="mt-4 space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-          <li>• Screening WCAG A/AA su pagine campione</li>
-          <li>• Evidenze, priorità e quick wins</li>
-          <li>• Restituzione con raccomandazione</li>
+          <li>{t('• Screening WCAG A/AA su pagine campione')}</li>
+          <li>{t('• Evidenze, priorità e quick wins')}</li>
+          <li>{t('• Restituzione con raccomandazione')}</li>
         </ul>
-        <a href="/servizi/audit-rapido" class="mt-5 inline-flex w-full justify-center rounded-full px-5 py-3 bg-amber-600 text-white hover:bg-amber-700 transition">Vai all’audit</a>
+        <a href={h('/servizi/audit-rapido')} class="mt-5 inline-flex w-full justify-center rounded-full px-5 py-3 bg-amber-600 text-white hover:bg-amber-700 transition">{t('Vai all’audit')}</a>
       </div>
 
       <!-- Fase 2 — Correzioni (Sprint) -->
       <div class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
-        <span class="inline-flex text-xs font-semibold px-2 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-200">Fase 2 · Correzioni</span>
-        <h3 class="mt-2 text-xl font-semibold">Correzioni (Sprint tecnico)</h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">Le correzioni si realizzano nello Sprint tecnico.</p>
+        <span class="inline-flex text-xs font-semibold px-2 py-1 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-200">{t('Fase 2 · Correzioni')}</span>
+        <h3 class="mt-2 text-xl font-semibold">{t('Correzioni (Sprint tecnico)')}</h3>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">{t('Le correzioni si realizzano nello Sprint tecnico.')}</p>
         <ul class="mt-4 space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-          <li>• Remediation front-end (contrasti, focus, ARIA)</li>
-          <li>• Test con screen reader e tastiera</li>
-          <li>• Verifica prima/dopo degli interventi</li>
+          <li>{t('• Remediation front-end (contrasti, focus, ARIA)')}</li>
+          <li>{t('• Test con screen reader e tastiera')}</li>
+          <li>{t('• Verifica prima/dopo degli interventi')}</li>
         </ul>
-        <a href="/servizi/sprint-ottimizzazione" class="mt-5 inline-flex w-full justify-center rounded-full px-5 py-3 bg-amber-600 text-white hover:bg-amber-700 transition">Vai allo Sprint</a>
+        <a href={h('/servizi/sprint-ottimizzazione')} class="mt-5 inline-flex w-full justify-center rounded-full px-5 py-3 bg-amber-600 text-white hover:bg-amber-700 transition">{t('Vai allo Sprint')}</a>
       </div>
 
       <!-- Fase 3 — Monitoraggio (opzionale) -->
       <div class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
-        <span class="inline-flex text-xs font-semibold px-2 py-1 rounded-full bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">Fase 3 · Opzionale</span>
-        <h3 class="mt-2 text-xl font-semibold">Monitoraggio (opzionale)</h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">Servizio continuativo opzionale per mantenere l’accessibilità nel tempo.</p>
+        <span class="inline-flex text-xs font-semibold px-2 py-1 rounded-full bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">{t('Fase 3 · Opzionale')}</span>
+        <h3 class="mt-2 text-xl font-semibold">{t('Monitoraggio (opzionale)')}</h3>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">{t('Servizio continuativo opzionale per mantenere l’accessibilità nel tempo.')}</p>
         <ul class="mt-4 space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-          <li>• Verifiche periodiche</li>
-          <li>• Materiale tecnico per la dichiarazione di accessibilità</li>
-          <li>• Segnalazione di regressioni</li>
+          <li>{t('• Verifiche periodiche')}</li>
+          <li>{t('• Materiale tecnico per la dichiarazione di accessibilità')}</li>
+          <li>{t('• Segnalazione di regressioni')}</li>
         </ul>
-        <a href="/contatti" class="mt-5 inline-flex w-full justify-center rounded-full px-5 py-3 bg-amber-600 text-white hover:bg-amber-700 transition">Richiedi informazioni</a>
+        <a href={h('/contatti')} class="mt-5 inline-flex w-full justify-center rounded-full px-5 py-3 bg-amber-600 text-white hover:bg-amber-700 transition">{t('Richiedi informazioni')}</a>
       </div>
     </div>
   </section>
 
   <!-- COME LAVORIAMO -->
   <section class="container mx-auto px-6 py-10">
-    <h2 class="text-2xl md:text-3xl font-bold mb-6">Come lavoriamo</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Come lavoriamo')}</h2>
     <div class="grid md:grid-cols-4 gap-4">
       {[
-        ['1. Onboarding', 'Obiettivi, utenti e tecnologie. Raccolta accessi e pagine critiche.'],
-        ['2. Verifica', 'Verifica rispetto a criteri WCAG 2.2 (A/AA), evidenze prioritizzate e roadmap.'],
-        ['3. Remediation', 'Correzioni visive/semantiche, test con SR e tastiera.'],
-        ['4. Monitoraggio', 'Test periodici e materiale tecnico per la dichiarazione di accessibilità.'],
+        ['1. Onboarding', t('Obiettivi, utenti e tecnologie. Raccolta accessi e pagine critiche.')],
+        ['2. Verifica', t('Verifica rispetto a criteri WCAG 2.2 (A/AA), evidenze prioritizzate e roadmap.')],
+        ['3. Remediation', t('Correzioni visive/semantiche, test con SR e tastiera.')],
+        ['4. Monitoraggio', t('Test periodici e materiale tecnico per la dichiarazione di accessibilità.')],
       ].map(([t,d]) => (
         <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
           <h3 class="font-semibold">{t}</h3>
@@ -175,17 +176,17 @@ const metadata = {
 
   <!-- FAQ -->
   <section class="container mx-auto px-6 pb-12">
-    <h2 class="text-2xl md:text-3xl font-bold mb-6">FAQ</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('FAQ')}</h2>
     <div class="space-y-3">
       {[
         ['Serve intervenire subito su tutto?',
-         'No: molte realtà iniziano con gli errori ad alto impatto (contrasti, focus, label, alt) e pianificano il resto.'],
+         t('No: molte realtà iniziano con gli errori ad alto impatto (contrasti, focus, label, alt) e pianificano il resto.')],
         ['Quanto dura la verifica?',
-         'Per siti piccoli 5–10 giorni lavorativi. Per portali/PA dipende da numero di template e complessità.'],
+         t('Per siti piccoli 5–10 giorni lavorativi. Per portali/PA dipende da numero di template e complessità.')],
         ['Rilasciate una certificazione o una dichiarazione di conformità?',
-         'No. Non rilasciamo certificazioni né dichiarazioni legali di conformità. Possiamo fornire materiale tecnico utile a chi redige la dichiarazione di accessibilità.'],
+         t('No. Non rilasciamo certificazioni né dichiarazioni legali di conformità. Possiamo fornire materiale tecnico utile a chi redige la dichiarazione di accessibilità.')],
         ['La SEO migliora davvero?',
-         'Sì: struttura semantica, testi alternativi e performance migliorano l’indicizzazione e l’esperienza utente.'],
+         t('Sì: struttura semantica, testi alternativi e performance migliorano l’indicizzazione e l’esperienza utente.')],
       ].map(([q,a]) => (
         <details class="rounded-2xl p-4 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
           <summary class="font-semibold cursor-pointer">{q}</summary>
@@ -199,12 +200,12 @@ const metadata = {
   <section class="relative overflow-hidden">
     <div class="absolute inset-0 -z-10 bg-gradient-to-b from-white via-amber-50 to-white dark:from-transparent"></div>
     <div class="container mx-auto px-6 py-12 text-center">
-      <h2 class="text-2xl md:text-3xl font-bold mb-3">Vuoi sapere se il tuo sito è accessibile?</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-3">{t('Vuoi sapere se il tuo sito è accessibile?')}</h2>
       <p class="text-neutral-700 dark:text-neutral-300 mb-6">
-        Parti dalla valutazione iniziale gratuita per indicarci il sito e ricevere un primo orientamento sulle priorità. Non sostituisce l’audit tecnico completo.
+        {t('Parti dalla valutazione iniziale gratuita per indicarci il sito e ricevere un primo orientamento sulle priorità. Non sostituisce l’audit tecnico completo.')}
       </p>
-      <a href="/mini-analisi" class="inline-flex items-center justify-center rounded-full px-6 py-3 bg-amber-600 text-white hover:bg-amber-700 transition">
-        Valutazione iniziale gratuita
+      <a href={h('/mini-analisi')} class="inline-flex items-center justify-center rounded-full px-6 py-3 bg-amber-600 text-white hover:bg-amber-700 transition">
+        {t('Valutazione iniziale gratuita')}
       </a>
     </div>
   </section>

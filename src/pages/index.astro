@@ -16,18 +16,22 @@ import C3About from '@/components/c3/C3About.astro';
 import C3Reviews from '@/components/c3/C3Reviews.astro';
 import C3Blog from '@/components/c3/C3Blog.astro';
 import C3Faq from '@/components/c3/C3Faq.astro';
-import { FAQS } from '@/data/c3/home';
+import { FAQS as FAQS_IT } from '@/data/c3/home';
 import { findLatestPosts } from '@/utils/blog';
 import { APP_BLOG } from 'astrowind:config';
 import '@/styles/c3/home.css';
 import '@/styles/c3/skills.css';
+import { useT } from '@/i18n/t';
+
+const { t, h, tr } = useT(Astro.url, 'pages/index');
+const FAQS = tr(FAQS_IT);
 
 const latestPosts = APP_BLOG.isEnabled ? await findLatestPosts({ count: 4 }) : [];
 
 /* ─────────────────────────────────────────────
    META + SEO
 ───────────────────────────────────────────── */
-const metadata = {
+const metadata = tr({
   title: 'Web agency per aziende e professionisti | LS Web Agency',
   description:
     'Progetto siti web, landing page e ottimizzo la presenza digitale di aziende e professionisti in tutta Italia. Studio indipendente con sede a Sassari.',
@@ -51,12 +55,12 @@ const metadata = {
     site: '@lswebagency',
   },
   ignoreTitleTemplate: true,
-};
+});
 
 /* ─────────────────────────────────────────────
    SCHEMA — LocalBusiness
 ───────────────────────────────────────────── */
-const localBusinessSchema = {
+const localBusinessSchema = tr({
   '@context': 'https://schema.org',
   '@type': ['ProfessionalService', 'LocalBusiness'],
   '@id': 'https://www.lswebagency.com/#organization',
@@ -139,7 +143,7 @@ const localBusinessSchema = {
       },
     ],
   },
-};
+});
 
 /* ─────────────────────────────────────────────
    SCHEMA — FAQPage (stessa fonte delle FAQ visibili)
@@ -166,7 +170,7 @@ const WHATSAPP =
 
   <C3Hero />
   <div class="c3-marquee" data-c3-chapter="dark" data-c3-marquee aria-hidden="true">
-    <div class="c3-marquee-track"><span>UX/UI</span><i>✦</i><span class="o">Sviluppo front-end</span><i>✦</i><span class="g">Creative development</span><i>✦</i><span>SEO locale</span><i>✦</i><span class="o">WebGL</span><i>✦</i><span class="g">Accessibilità</span><i>✦</i><span>Performance</span><i>✦</i><span>UX/UI</span><i>✦</i><span class="o">Sviluppo front-end</span><i>✦</i><span class="g">Creative development</span><i>✦</i><span>SEO locale</span><i>✦</i><span class="o">WebGL</span><i>✦</i><span class="g">Accessibilità</span><i>✦</i><span>Performance</span><i>✦</i></div>
+    <div class="c3-marquee-track"><span>{t('UX/UI')}</span><i>✦</i><span class="o">{t('Sviluppo front-end')}</span><i>✦</i><span class="g">{t('Creative development')}</span><i>✦</i><span>{t('SEO locale')}</span><i>✦</i><span class="o">{t('WebGL')}</span><i>✦</i><span class="g">{t('Accessibilità')}</span><i>✦</i><span>{t('Performance')}</span><i>✦</i><span>{t('UX/UI')}</span><i>✦</i><span class="o">{t('Sviluppo front-end')}</span><i>✦</i><span class="g">{t('Creative development')}</span><i>✦</i><span>{t('SEO locale')}</span><i>✦</i><span class="o">{t('WebGL')}</span><i>✦</i><span class="g">{t('Accessibilità')}</span><i>✦</i><span>{t('Performance')}</span><i>✦</i></div>
   </div>
   <C3Portfolio />
   <C3Skills />
@@ -183,79 +187,79 @@ const WHATSAPP =
        binding, inizializzazione su astro:page-load.
   ════════════════════════════════════════ -->
   <section class="c3-band c3-contact" id="contatti" data-c3-chapter="dark" aria-labelledby="c3-h-con">
-    <p class="c3-kicker"><span class="c3-idx" aria-hidden="true">08</span>Contatti</p>
-    <h2 id="c3-h-con" style="margin:0"><a class="c3-big-cta" href="#contact-form">Parliamo del tuo <span class="c3-grad">progetto.</span></a></h2>
+    <p class="c3-kicker"><span class="c3-idx" aria-hidden="true">08</span>{t('Contatti')}</p>
+    <h2 id="c3-h-con" style="margin:0"><a class="c3-big-cta" href="#contact-form">{t('Parliamo del tuo')} <span class="c3-grad">{t('progetto.')}</span></a></h2>
     <div class="c3-c-grid">
       <ul class="c3-direct">
-        <li><span>Email</span><a href="mailto:info@lswebagency.com">info@lswebagency.com</a></li>
-        <li><span>Telefono</span><a href="tel:+393403223494">+39 340 322 3494</a></li>
+        <li><span>{t('Email')}</span><a href="mailto:info@lswebagency.com">{t('info@lswebagency.com')}</a></li>
+        <li><span>{t('Telefono')}</span><a href="tel:+393403223494">+39 340 322 3494</a></li>
         <li>
-          <span>WhatsApp</span><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">Scrivimi su WhatsApp</a>
+          <span>{t('WhatsApp')}</span><a href={WHATSAPP} target="_blank" rel="noopener noreferrer">{t('Scrivimi su WhatsApp')}</a>
         </li>
-        <li><span>Studio</span><div>Via Alcide De Gasperi 3<br />07100 Sassari (SS)</div></li>
-        <li><span>Tempi</span><div>Risposta entro 24–48 ore</div></li>
+        <li><span>{t('Studio')}</span><div>{t('Via Alcide De Gasperi 3')}<br />{t('07100 Sassari (SS)')}</div></li>
+        <li><span>{t('Tempi')}</span><div>{t('Risposta entro 24–48 ore')}</div></li>
       </ul>
 
       <div>
         <form id="contact-form" data-lead-form="home" class="c3-form">
           <!-- Honeypot anti-spam -->
           <input type="text" name="ref_note" tabindex="-1" autocomplete="off" class="c3-hp" aria-hidden="true" />
-          <label for="name">Nome e cognome
-            <input type="text" name="name" id="name" autocomplete="name" placeholder="Il tuo nome" required />
+          <label for="name">{t('Nome e cognome')}
+            <input type="text" name="name" id="name" autocomplete="name" placeholder={t('Il tuo nome')} required />
           </label>
-          <label for="email">Email
-            <input type="email" name="email" id="email" autocomplete="email" placeholder="nome@esempio.it" required />
+          <label for="email">{t('Email')}
+            <input type="email" name="email" id="email" autocomplete="email" placeholder={t('nome@esempio.it')} required />
           </label>
-          <label for="phone" class="c3-form-full">Telefono (opzionale)
+          <label for="phone" class="c3-form-full">{t('Telefono (opzionale)')}
             <input type="tel" name="phone" id="phone" autocomplete="tel" />
           </label>
-          <label for="need">Di cosa hai bisogno?
+          <label for="need">{t('Di cosa hai bisogno?')}
             <select id="need" name="need">
-              <option value="">Seleziona una voce</option>
-              <option value="Ho già un sito da migliorare">Ho già un sito da migliorare</option>
-              <option value="Devo creare un sito da zero">Devo creare un sito da zero</option>
-              <option value="Voglio più visibilità locale">Voglio più visibilità locale</option>
-              <option value="Social Media Marketing e Meta Ads">Social Media Marketing e Meta Ads</option>
-              <option value="Vorrei un audit o una valutazione iniziale">Vorrei un audit o una valutazione iniziale</option>
-              <option value="Altro">Altro</option>
+              <option value="">{t('Seleziona una voce')}</option>
+              <option value="Ho già un sito da migliorare">{t('Ho già un sito da migliorare')}</option>
+              <option value="Devo creare un sito da zero">{t('Devo creare un sito da zero')}</option>
+              <option value="Voglio più visibilità locale">{t('Voglio più visibilità locale')}</option>
+              <option value="Social Media Marketing e Meta Ads">{t('Social Media Marketing e Meta Ads')}</option>
+              <option value="Vorrei un audit o una valutazione iniziale">{t('Vorrei un audit o una valutazione iniziale')}</option>
+              <option value="Altro">{t('Altro')}</option>
             </select>
           </label>
-          <label for="budget">Budget indicativo
+          <label for="budget">{t('Budget indicativo')}
             <select id="budget" name="budget" aria-describedby="budget-help">
-              <option value="Preferisco indicarlo dopo">Preferisco indicarlo dopo</option>
-              <option value="Meno di 500 €">Meno di 500 €</option>
+              <option value="Preferisco indicarlo dopo">{t('Preferisco indicarlo dopo')}</option>
+              <option value="Meno di 500 €">{t('Meno di 500 €')}</option>
               <option value="500–1.000 €">500–1.000 €</option>
               <option value="1.000–2.000 €">1.000–2.000 €</option>
-              <option value="Oltre 2.000 €">Oltre 2.000 €</option>
-              <option value="Non lo so ancora">Non lo so ancora</option>
+              <option value="Oltre 2.000 €">{t('Oltre 2.000 €')}</option>
+              <option value="Non lo so ancora">{t('Non lo so ancora')}</option>
             </select>
-            <span class="c3-help" id="budget-help">Serve solo a capire quale percorso proporti, non è un vincolo.</span>
+            <span class="c3-help" id="budget-help">{t('Serve solo a capire quale percorso proporti, non è un vincolo.')}</span>
           </label>
-          <label for="textarea" class="c3-form-full">Messaggio
+          <label for="textarea" class="c3-form-full">{t('Messaggio')}
             <textarea
               id="textarea"
               name="message"
               rows={5}
-              placeholder="Raccontami del tuo progetto o della tua attività…"
+              placeholder={t('Raccontami del tuo progetto o della tua attività…')}
               minlength="10"
               required
               aria-describedby="message-help"></textarea>
-            <span class="c3-help" id="message-help">Scrivi almeno 10 caratteri.</span>
+            <span class="c3-help" id="message-help">{t('Scrivi almeno 10 caratteri.')}</span>
           </label>
           <label for="disclaimer" class="c3-form-full c3-chk">
             <input id="disclaimer" name="disclaimer" type="checkbox" required />
-            <span>Ho letto e accetto la <a href="/privacy">Privacy Policy</a> (obbligatorio).</span>
+            <span>{t('Ho letto e accetto la')} <a href={h('/privacy')}>{t('Privacy Policy')}</a> {t('(obbligatorio).')}</span>
           </label>
           <div class="c3-form-full">
             <p id="contact-form-status" role="status" aria-live="polite"></p>
             <button class="c3-btn c3-btn--p" type="submit">
-              Invia la richiesta
+              {t('Invia la richiesta')}
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
             </button>
           </div>
         </form>
         <p class="c3-alt">
-          Preferisci partire da qualche domanda guidata? <a class="c3-link" href="/mini-analisi">Avvia la valutazione iniziale gratuita</a>
+          {t('Preferisci partire da qualche domanda guidata?')} <a class="c3-link" href={h('/mini-analisi')}>{t('Avvia la valutazione iniziale gratuita')}</a>
         </p>
       </div>
     </div>

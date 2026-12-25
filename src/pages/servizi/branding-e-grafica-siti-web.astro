@@ -1,7 +1,10 @@
 ---
 import Layout from '@/layouts/PageLayout.astro';
+import { useT } from '@/i18n/t';
 
-const metadata = {
+const { t, h, tr } = useT(Astro.url, 'pages/servizi/branding-e-grafica-siti-web');
+
+const metadata = tr({
   title: 'Branding & Grafica — Loghi, Brand Kit e UX | LS Web Agency',
   description:
     'Branding e identità visiva per freelance e piccole imprese: loghi, sistemi visivi e UX coerente. Metodo chiaro, esempi reali e consulenza personalizzata, senza listini aggressivi.',
@@ -17,7 +20,7 @@ const metadata = {
     handle: '@lswebagency',
     site: '@lswebagency',
   },
-};
+});
 ---
 
 <Layout metadata={metadata}>
@@ -37,7 +40,7 @@ const metadata = {
                dark:bg-fuchsia-900/40 dark:text-fuchsia-200
                ring-1 ring-fuchsia-200/60 dark:ring-fuchsia-700/50"
       >
-        Design & Identità Visiva
+        {t('Design & Identità Visiva')}
       </span>
 
       <h1
@@ -46,8 +49,7 @@ const metadata = {
                bg-gradient-to-r from-black via-fuchsia-700 to-fuchsia-400
                dark:from-white dark:via-fuchsia-400 dark:to-fuchsia-200"
       >
-        Branding e Grafica per farti
-        scegliere, non solo vedere
+        {t('Branding e Grafica per farti scegliere, non solo vedere')}
       </h1>
 
       <p
@@ -55,28 +57,26 @@ const metadata = {
                text-base md:text-xl leading-relaxed
                text-neutral-800 dark:text-neutral-100"
       >
-        Se il tuo logo sembra “messo lì per caso”, anche il tuo lavoro verrà percepito così.
-        Progetto con te logo, colori e immagini per costruire un’identità chiara, riconoscibile
-        e facile da usare su sito, social e materiali stampati.
+        {t('Se il tuo logo sembra “messo lì per caso”, anche il tuo lavoro verrà percepito così. Progetto con te logo, colori e immagini per costruire un’identità chiara, riconoscibile e facile da usare su sito, social e materiali stampati.')}
       </p>
 
       <!-- CTA hero -->
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <!-- Primario: blu brand -->
         <a
-          href="/contatti"
+          href={h('/contatti')}
           class="inline-flex items-center justify-center rounded-full px-6 py-3
                  text-base font-medium
                  bg-primary text-white
                  shadow-md hover:bg-secondary hover:shadow-lg
                  transition"
         >
-          Raccontami il tuo brand
+          {t('Raccontami il tuo brand')}
         </a>
 
         <!-- Secondario: bianco con bordo grigio -->
         <a
-          href="/portfolio"
+          href={h('/portfolio')}
           class="inline-flex items-center justify-center rounded-full px-6 py-3
                  text-base font-medium
                  border border-slate-300 text-slate-900
@@ -86,7 +86,7 @@ const metadata = {
                  dark:bg-transparent dark:hover:bg-slate-900/60
                  transition"
         >
-          Vedi alcuni progetti
+          {t('Vedi alcuni progetti')}
         </a>
       </div>
     </div>
@@ -99,28 +99,25 @@ const metadata = {
         <!-- Colonna sinistra: problema + beneficio -->
         <div>
           <h2 class="text-2xl md:text-3xl font-bold mb-4">
-            Partire dal sito senza branding è come arredare una casa senza fondamenta
+            {t('Partire dal sito senza branding è come arredare una casa senza fondamenta')}
           </h2>
 
           <p class="text-base md:text-lg text-neutral-700 dark:text-neutral-200 mb-3">
-            Magari ti riconosci qui: hai un logo fatto in fretta, una grafica social improvvisata,
-            un biglietto da visita vecchio di anni. Ogni pezzo racconta una storia diversa e
-            nessuno capisce davvero chi sei.
+            {t('Magari ti riconosci qui: hai un logo fatto in fretta, una grafica social improvvisata, un biglietto da visita vecchio di anni. Ogni pezzo racconta una storia diversa e nessuno capisce davvero chi sei.')}
           </p>
 
           <p class="text-base md:text-lg text-neutral-700 dark:text-neutral-200 mb-3">
-            Un lavoro di branding fatto bene ti aiuta a mettere ordine:
+            {t('Un lavoro di branding fatto bene ti aiuta a mettere ordine:')}
           </p>
 
           <ul class="space-y-2 text-base md:text-lg text-neutral-700 dark:text-neutral-200">
-            <li>• dai subito un’impressione professionale, anche con un budget contenuto;</li>
-            <li>• ti fai riconoscere a colpo d’occhio, online e offline;</li>
-            <li>• smetti di rifare tutto ogni sei mesi perché “non ti rappresenta più”.</li>
+            <li>{t('• dai subito un’impressione professionale, anche con un budget contenuto;')}</li>
+            <li>{t('• ti fai riconoscere a colpo d’occhio, online e offline;')}</li>
+            <li>{t('• smetti di rifare tutto ogni sei mesi perché “non ti rappresenta più”.')}</li>
           </ul>
 
           <p class="mt-4 text-base md:text-lg text-neutral-700 dark:text-neutral-200">
-            Prima di investire nel sito, ha senso chiedersi: la mia immagine è davvero
-            all’altezza di ciò che faccio?
+            {t('Prima di investire nel sito, ha senso chiedersi: la mia immagine è davvero all’altezza di ciò che faccio?')}
           </p>
         </div>
 
@@ -135,21 +132,21 @@ const metadata = {
                    bg-white/90 dark:bg-neutral-900/70 shadow-sm"
           >
             <h3 class="text-xl font-semibold mb-3">
-              Per chi è questo servizio
+              {t('Per chi è questo servizio')}
             </h3>
             <ul class="space-y-2 text-base text-neutral-700 dark:text-neutral-200 mb-6">
-              <li>• freelance, negozi locali e piccole attività che vogliono smettere di sembrare “improvvisati”;</li>
-              <li>• chi ha già un logo, ma senza regole, palette o tipografia coerente;</li>
-              <li>• chi sta per fare (o rifare) il sito e vuole una base visiva chiara prima di investire nel resto.</li>
+              <li>{t('• freelance, negozi locali e piccole attività che vogliono smettere di sembrare “improvvisati”;')}</li>
+              <li>{t('• chi ha già un logo, ma senza regole, palette o tipografia coerente;')}</li>
+              <li>{t('• chi sta per fare (o rifare) il sito e vuole una base visiva chiara prima di investire nel resto.')}</li>
             </ul>
 
             <h3 class="text-xl font-semibold mb-2">
-              Per chi non è
+              {t('Per chi non è')}
             </h3>
             <ul class="space-y-2 text-base text-neutral-700 dark:text-neutral-200">
-              <li>• chi cerca solo un logo a 20–50 € “tanto per avere qualcosa”;</li>
-              <li>• chi vuole copiare l’identità visiva di un altro brand;</li>
-              <li>• chi non vuole dedicare nemmeno un’ora per raccontare il proprio progetto.</li>
+              <li>{t('• chi cerca solo un logo a 20–50 € “tanto per avere qualcosa”;')}</li>
+              <li>{t('• chi vuole copiare l’identità visiva di un altro brand;')}</li>
+              <li>{t('• chi non vuole dedicare nemmeno un’ora per raccontare il proprio progetto.')}</li>
             </ul>
           </div>
         </div>
@@ -162,11 +159,10 @@ const metadata = {
   <section>
     <div class="container mx-auto px-6 py-12 md:py-16">
       <h2 class="text-2xl md:text-3xl font-bold mb-4">
-        Cosa ricevi, in concreto
+        {t('Cosa ricevi, in concreto')}
       </h2>
       <p class="text-base md:text-lg text-neutral-700 dark:text-neutral-200 max-w-3xl mb-8">
-        Niente cartelle caotiche e file “misteriosi”. L’obiettivo è che tu possa usare il tuo brand
-        anche da solo o con chi ti aiuta per social, sito e stampa, senza dover chiedere ogni volta al grafico.
+        {t('Niente cartelle caotiche e file “misteriosi”. L’obiettivo è che tu possa usare il tuo brand anche da solo o con chi ti aiuta per social, sito e stampa, senza dover chiedere ogni volta al grafico.')}
       </p>
 
       <div class="grid gap-6 md:grid-cols-3">
@@ -182,14 +178,13 @@ const metadata = {
                    bg-fuchsia-100 text-fuchsia-700
                    dark:bg-fuchsia-900/70 dark:text-fuchsia-100"
           >
-            Logo & varianti
+            {t('Logo & varianti')}
           </span>
           <h3 class="font-semibold text-lg mb-2 text-neutral-900 dark:text-neutral-50">
-            Logo e varianti
+            {t('Logo e varianti')}
           </h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            Logo principale, versione orizzontale/compatta e icona per favicon e social.
-            File ottimizzati per schermo, stampa e utilizzo quotidiano.
+            {t('Logo principale, versione orizzontale/compatta e icona per favicon e social. File ottimizzati per schermo, stampa e utilizzo quotidiano.')}
           </p>
         </div>
 
@@ -205,14 +200,13 @@ const metadata = {
                    bg-purple-100 text-purple-700
                    dark:bg-purple-900/70 dark:text-purple-100"
           >
-            Colori & font
+            {t('Colori & font')}
           </span>
           <h3 class="font-semibold text-lg mb-2 text-neutral-900 dark:text-neutral-50">
-            Palette colori & tipografia
+            {t('Palette colori & tipografia')}
           </h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            Palette studiata e set di caratteri coordinati: titoli, testi, call to action.
-            Con esempi pratici di uso su sito, social e materiali promozionali.
+            {t('Palette studiata e set di caratteri coordinati: titoli, testi, call to action. Con esempi pratici di uso su sito, social e materiali promozionali.')}
           </p>
         </div>
 
@@ -228,22 +222,19 @@ const metadata = {
                    bg-rose-100 text-rose-700
                    dark:bg-rose-900/70 dark:text-rose-100"
           >
-            Linee guida
+            {t('Linee guida')}
           </span>
           <h3 class="font-semibold text-lg mb-2 text-neutral-900 dark:text-neutral-50">
-            Mini brand book
+            {t('Mini brand book')}
           </h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            Una guida sintetica che spiega come usare logo, colori e font.
-            Così chiunque collabori con te parte da regole chiare, non da intuizioni.
+            {t('Una guida sintetica che spiega come usare logo, colori e font. Così chiunque collabori con te parte da regole chiare, non da intuizioni.')}
           </p>
         </div>
       </div>
 
       <p class="mt-8 text-sm md:text-base text-neutral-600 dark:text-neutral-300 max-w-3xl">
-        Se ti serve qualcosa in più (kit social, materiali stampati, brand book esteso)
-        possiamo aggiungerlo al progetto. Ne parliamo nella call iniziale e definiamo
-        un perimetro chiaro.
+        {t('Se ti serve qualcosa in più (kit social, materiali stampati, brand book esteso) possiamo aggiungerlo al progetto. Ne parliamo nella call iniziale e definiamo un perimetro chiaro.')}
       </p>
     </div>
   </section>
@@ -251,14 +242,14 @@ const metadata = {
   <!-- SEZIONE: Come lavoriamo (processo) -->
   <section class="bg-neutral-50 dark:bg-neutral-950/40">
     <div class="container mx-auto px-6 py-12 md:py-16">
-      <h2 class="text-2xl md:text-3xl font-bold mb-6">Come lavoriamo, passo dopo passo</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Come lavoriamo, passo dopo passo')}</h2>
       <div class="grid md:grid-cols-5 gap-4 md:gap-5">
         {[
-          ['Brief', 'Capire obiettivi, target, tono e cosa oggi non funziona nella tua immagine.'],
-          ['Moodboard', 'Tradurre la tua idea in palette, stile tipografico e riferimenti condivisi.'],
-          ['Proposte', 'Presentare alcune direzioni grafiche solide, non bozze casuali.'],
-          ['Iterazioni', 'Raffinare insieme la proposta scelta, con revisioni guidate e motivate.'],
-          ['Consegna', 'Organizzare file, formati e guida d’uso, così non resti “bloccato” dopo il progetto.'],
+          ['Brief', t('Capire obiettivi, target, tono e cosa oggi non funziona nella tua immagine.')],
+          ['Moodboard', t('Tradurre la tua idea in palette, stile tipografico e riferimenti condivisi.')],
+          ['Proposte', t('Presentare alcune direzioni grafiche solide, non bozze casuali.')],
+          ['Iterazioni', t('Raffinare insieme la proposta scelta, con revisioni guidate e motivate.')],
+          ['Consegna', t('Organizzare file, formati e guida d’uso, così non resti “bloccato” dopo il progetto.')],
         ].map(([t, d], i) => (
           <div
             class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800
@@ -277,8 +268,7 @@ const metadata = {
       </div>
 
       <p class="mt-8 text-sm md:text-base text-neutral-600 dark:text-neutral-300 max-w-3xl">
-        Prima di partire, facciamo sempre un breve confronto gratuito: mi racconti il tuo progetto,
-        ti restituisco una strada possibile e, solo se ha senso, un preventivo su misura.
+        {t('Prima di partire, facciamo sempre un breve confronto gratuito: mi racconti il tuo progetto, ti restituisco una strada possibile e, solo se ha senso, un preventivo su misura.')}
       </p>
     </div>
   </section>
@@ -302,35 +292,31 @@ const metadata = {
           <!-- Testo -->
           <div class="max-w-2xl">
             <h2 class="text-xl md:text-2xl font-bold mb-2">
-              Budget realistici, senza promesse da volantino
+              {t('Budget realistici, senza promesse da volantino')}
             </h2>
             <p class="text-base md:text-lg text-neutral-700 dark:text-neutral-200 mb-2">
-              Lavoro spesso con freelance, piccole attività e realtà locali: so che il budget non
-              è infinito. Per questo preferisco costruire il progetto in step, invece di spingerti
-              su un pacchetto standard che non ti serve.
+              {t('Lavoro spesso con freelance, piccole attività e realtà locali: so che il budget non è infinito. Per questo preferisco costruire il progetto in step, invece di spingerti su un pacchetto standard che non ti serve.')}
             </p>
             <p class="text-base md:text-lg text-neutral-700 dark:text-neutral-200">
-              In generale, i progetti di branding partono da qualche centinaio di euro e crescono
-              in base a complessità e materiali coinvolti. La cosa importante: hai sempre un
-              preventivo chiaro prima di decidere.
+              {t('In generale, i progetti di branding partono da qualche centinaio di euro e crescono in base a complessità e materiali coinvolti. La cosa importante: hai sempre un preventivo chiaro prima di decidere.')}
             </p>
           </div>
 
           <!-- CTA -->
           <div class="flex flex-col gap-2 min-w-[230px]">
             <a
-              href="/mini-analisi"
+              href={h('/mini-analisi')}
               class="inline-flex items-center justify-center rounded-full px-6 py-3
                      text-base font-medium
                      bg-primary text-white
                      shadow-md hover:bg-secondary hover:shadow-lg
                      transition"
             >
-              Richiedi la valutazione iniziale
+              {t('Richiedi la valutazione iniziale')}
             </a>
 
             <a
-              href="/portfolio"
+              href={h('/portfolio')}
               class="inline-flex items-center justify-center rounded-full px-6 py-3
                      text-base font-medium
                      border border-slate-300 text-slate-900
@@ -340,7 +326,7 @@ const metadata = {
                      dark:bg-neutral-900/70 dark:hover:bg-slate-900/60
                      transition"
             >
-              Guarda esempi prima/dopo
+              {t('Guarda esempi prima/dopo')}
             </a>
           </div>
         </div>
@@ -360,26 +346,25 @@ const metadata = {
       >
         <div class="max-w-2xl">
           <h3 class="text-xl md:text-2xl font-semibold mb-2">
-            Non sei sicuro che sia il momento giusto per investire nel brand?
+            {t('Non sei sicuro che sia il momento giusto per investire nel brand?')}
           </h3>
           <p class="text-base md:text-lg text-neutral-700 dark:text-neutral-300">
-            Mandami qualche riga su cosa fai e su come ti presenti oggi.
-            Ti rispondo con un feedback onesto e una proposta di priorità, senza obbligo di acquisto.
+            {t('Mandami qualche riga su cosa fai e su come ti presenti oggi. Ti rispondo con un feedback onesto e una proposta di priorità, senza obbligo di acquisto.')}
           </p>
         </div>
         <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
           <a
-            href="/contatti"
+            href={h('/contatti')}
             class="inline-flex items-center justify-center rounded-full px-6 py-3
                    text-base font-medium
                    bg-primary text-white
                    shadow-md hover:bg-secondary hover:shadow-lg
                    transition"
           >
-            Raccontami il tuo progetto
+            {t('Raccontami il tuo progetto')}
           </a>
           <a
-            href="/portfolio"
+            href={h('/portfolio')}
             class="inline-flex items-center justify-center rounded-full px-6 py-3
                    text-base font-medium
                    border border-slate-300 text-slate-900
@@ -389,7 +374,7 @@ const metadata = {
                    dark:bg-neutral-900/70 dark:hover:bg-slate-900/60
                    transition"
           >
-            Vedi portfolio
+            {t('Vedi portfolio')}
           </a>
         </div>
       </div>
@@ -399,28 +384,28 @@ const metadata = {
   <!-- FAQ orientate alle paure “da budget basso” -->
   <section>
     <div class="container mx-auto px-6 pb-14 md:pb-20 pt-4">
-      <h2 class="text-2xl md:text-3xl font-bold mb-6">Domande frequenti</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Domande frequenti')}</h2>
       <div class="space-y-3">
         {[
           [
             'E se ho un budget piccolo?',
-            'Lo diciamo subito e costruiamo un intervento proporzionato: possiamo partire da una base minima (logo + palette + regole essenziali) e crescere per step. Dopo il primo confronto ricevi un preventivo chiaro, senza sorprese.',
+            t('Lo diciamo subito e costruiamo un intervento proporzionato: possiamo partire da una base minima (logo + palette + regole essenziali) e crescere per step. Dopo il primo confronto ricevi un preventivo chiaro, senza sorprese.'),
           ],
           [
             'Devo per forza rifare tutto da zero?',
-            'No. Spesso lavoriamo in restyling: salviamo ciò che funziona del tuo logo attuale e sistemiamo coerenza, colori e tipografia. Valutiamo insieme cosa tenere e cosa cambiare, con calma.',
+            t('No. Spesso lavoriamo in restyling: salviamo ciò che funziona del tuo logo attuale e sistemiamo coerenza, colori e tipografia. Valutiamo insieme cosa tenere e cosa cambiare, con calma.'),
           ],
           [
             'Ricevo i file sorgente?',
-            'Sì. Ti consegno i file nei formati utili per web e stampa (SVG/AI/PDF + PNG) e ti spiego come passarli a sviluppatori, tipografia o social media manager.',
+            t('Sì. Ti consegno i file nei formati utili per web e stampa (SVG/AI/PDF + PNG) e ti spiego come passarli a sviluppatori, tipografia o social media manager.'),
           ],
           [
             'Quanto tempo serve?',
-            'Dipende dalla complessità: per una base di identità servono in genere 1–2 settimane, per un brand kit più articolato qualche settimana in più. Ti do sempre una stima realistica prima di iniziare.',
+            t('Dipende dalla complessità: per una base di identità servono in genere 1–2 settimane, per un brand kit più articolato qualche settimana in più. Ti do sempre una stima realistica prima di iniziare.'),
           ],
           [
             'Posso vedere qualche caso simile al mio?',
-            'Certo. Nel portfolio trovi alcuni esempi e, se serve, durante la call possiamo concentrarci sui lavori più vicini al tuo settore o alla tua situazione di partenza.',
+            t('Certo. Nel portfolio trovi alcuni esempi e, se serve, durante la call possiamo concentrarci sui lavori più vicini al tuo settore o alla tua situazione di partenza.'),
           ],
         ].map(([q, a]) => (
           <details

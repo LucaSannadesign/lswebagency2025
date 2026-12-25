@@ -2,6 +2,9 @@
 // src/pages/local/index.astro
 import Layout from "@/layouts/PageLayout.astro";
 import { getCollection } from "astro:content";
+import { useT } from '@/i18n/t';
+
+const { t, h, tr } = useT(Astro.url, 'pages/local/index');
 
 export const prerender = true;
 
@@ -72,7 +75,7 @@ const cities = mapped
 
 /* --------------------------- Metadata --------------------------- */
 
-const metadata = {
+const metadata = tr({
   title: "Pagine Local in Sardegna: Siti Web & Local SEO | LS Web Agency",
   description:
     "Scopri le pagine Local di LS Web Agency dedicate a Sassari e alle principali città della Sardegna: siti web performanti, Local SEO e strategie digitali mirate.",
@@ -82,7 +85,7 @@ const metadata = {
     url: "https://www.lswebagency.com/local",
     type: "website",
   },
-};
+});
 ---
 
 <Layout metadata={metadata}>
@@ -101,7 +104,7 @@ const metadata = {
                bg-violet-100 text-violet-700 ring-1 ring-violet-200/60
                dark:bg-violet-900/40 dark:text-violet-200 dark:ring-violet-700/50"
       >
-        Servizi Local
+        {t('Servizi Local')}
       </span>
 
       <h1
@@ -110,27 +113,26 @@ const metadata = {
                bg-gradient-to-r from-black via-fuchsia-700 to-pink-400
                dark:from-white dark:via-fuchsia-400 dark:to-pink-300"
       >
-        Pagine Local (Città)
+        {t('Pagine Local (Città)')}
       </h1>
 
       <p
         class="mt-3 max-w-3xl mx-auto text-base md:text-lg
                text-neutral-600 dark:text-neutral-300"
       >
-        Trova la pagina dedicata alla tua città e scopri i nostri servizi locali:
-        siti web, SEO e Local SEO ottimizzati per il tuo territorio.
+        {t('Trova la pagina dedicata alla tua città e scopri i nostri servizi locali: siti web, SEO e Local SEO ottimizzati per il tuo territorio.')}
       </p>
 
       <div class="mt-6 max-w-xl mx-auto">
-        <label class="sr-only" for="citySearch">Cerca una città</label>
+        <label class="sr-only" for="citySearch">{t('Cerca una città')}</label>
         <input
           id="citySearch"
           type="search"
-          placeholder="Cerca una città…"
+          placeholder={t('Cerca una città…')}
           class="w-full rounded-full px-5 py-3 ring-1 ring-neutral-300
                  focus:outline-none focus:ring-2 focus:ring-violet-500
                  dark:bg-neutral-900 dark:text-neutral-100"
-          aria-label="Cerca città"
+          aria-label={t('Cerca città')}
           aria-describedby="cityResults"
         />
         <p id="cityResults" class="sr-only" aria-live="polite"></p>
@@ -142,7 +144,7 @@ const metadata = {
   <section class="container mx-auto px-6 pb-12">
     {cities.length === 0 ? (
       <p class="text-center text-neutral-600 dark:text-neutral-300">
-        Nessuna pagina Local pubblicata al momento.
+        {t('Nessuna pagina Local pubblicata al momento.')}
       </p>
     ) : (
       <div
@@ -153,7 +155,7 @@ const metadata = {
           const subtitle = [c.region, c.province].filter(Boolean).join(" · ");
           return (
             <a
-              href={`/local/${c.slug}`}
+              href={h(`/local/${c.slug}`)}
               class="group block rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800
                      bg-white/70 dark:bg-neutral-900/50 hover:bg-violet-50 dark:hover:bg-violet-900/20 transition"
               data-q={`${c.name} ${subtitle}`.toLowerCase()}
@@ -165,7 +167,7 @@ const metadata = {
                 </div>
               )}
               <div class="mt-2 text-sm text-violet-700 group-hover:underline">
-                Apri →
+                {t('Apri →')}
               </div>
             </a>
           );

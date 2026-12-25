@@ -11,6 +11,9 @@ import C3Paths from '@/components/c3/page/C3Paths.astro';
 import type { Post } from '@/types';
 import { fetchPosts } from '@/utils/blog';
 import { getBlogPermalink, getPermalink } from '@/utils/permalinks';
+import { useT } from '@/i18n/t';
+
+const { t } = useT(Astro.url, 'components/c3/page/C3BlogList');
 
 export interface Props {
   title: string;
@@ -61,16 +64,16 @@ const grid = lead1 ? rest : posts;
 <div class="c3 c3p">
   <C3PageHero kicker={kicker} title={title} accent={accent} size="l" lead={lead} visual="field">
     <dl class="c3-meta" slot="aside">
-      <div><dt>Articoli</dt><dd>{all.length} pubblicati</dd></div>
-      <div><dt>Temi</dt><dd>siti web, SEO locale, velocità, conversione, AI</dd></div>
-      {lastPage > 1 && (<div><dt>Pagina</dt><dd>{currentPage} di {lastPage}</dd></div>)}
+      <div><dt>{t('Articoli')}</dt><dd>{all.length} {t('pubblicati')}</dd></div>
+      <div><dt>{t('Temi')}</dt><dd>{t('siti web, SEO locale, velocità, conversione, AI')}</dd></div>
+      {lastPage > 1 && (<div><dt>{t('Pagina')}</dt><dd>{currentPage} {t('di')} {lastPage}</dd></div>)}
     </dl>
   </C3PageHero>
 
-  <section class="c3-sec c3-sec--read c3-sec--tight" aria-label="Articoli">
+  <section class="c3-sec c3-sec--read c3-sec--tight" aria-label={t('Articoli')}>
     <div class="c3-sec-in">
-      <nav class="c3-cats" aria-label="Categorie del blog">
-        <a href={getBlogPermalink()} aria-current={!activeCategory && feature ? 'page' : undefined}>Tutti</a>
+      <nav class="c3-cats" aria-label={t('Categorie del blog')}>
+        <a href={getBlogPermalink()} aria-current={!activeCategory && feature ? 'page' : undefined}>{t('Tutti')}</a>
         {
           cats.map((c) => (
             <a href={getPermalink(c.slug, 'category')} aria-current={activeCategory === c.slug ? 'page' : undefined}>
@@ -90,21 +93,21 @@ const grid = lead1 ? rest : posts;
             ))}
           </div>
         ) : (
-          !lead1 && <p class="c3-lead">Nessun articolo disponibile.</p>
+          !lead1 && <p class="c3-lead">{t('Nessun articolo disponibile.')}</p>
         )
       }
 
       {
         (prevUrl || nextUrl) && (
-          <ul class="c3-pager" aria-label="Paginazione">
+          <ul class="c3-pager" aria-label={t('Paginazione')}>
             <li>
               {prevUrl ? (
                 <a href={getPermalink(prevUrl)} rel="prev">
-                  ← Articoli più recenti
+                  {t('← Articoli più recenti')}
                 </a>
               ) : (
                 <span class="is-off" aria-hidden="true">
-                  ← Articoli più recenti
+                  {t('← Articoli più recenti')}
                 </span>
               )}
             </li>
@@ -114,11 +117,11 @@ const grid = lead1 ? rest : posts;
             <li>
               {nextUrl ? (
                 <a href={getPermalink(nextUrl)} rel="next">
-                  Articoli meno recenti →
+                  {t('Articoli meno recenti →')}
                 </a>
               ) : (
                 <span class="is-off" aria-hidden="true">
-                  Articoli meno recenti →
+                  {t('Articoli meno recenti →')}
                 </span>
               )}
             </li>
@@ -128,5 +131,5 @@ const grid = lead1 ? rest : posts;
     </div>
   </section>
 
-  <C3Paths title="Trasforma queste idee in un progetto." />
+  <C3Paths title={t('Trasforma queste idee in un progetto.')} />
 </div>

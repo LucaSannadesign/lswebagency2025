@@ -6,6 +6,9 @@ import C3BlogList from '@/components/c3/page/C3BlogList.astro';
 
 import { blogListRobots, getStaticPathsBlogList } from '@/utils/blog';
 import { getCollection } from 'astro:content';
+import { useT } from '@/i18n/t';
+
+const { t, tr } = useT(Astro.url, 'pages/blog/page');
 
 export const prerender = true;
 
@@ -27,7 +30,7 @@ const page: any = (Astro as any).props?.page ?? {};
 const currentPage = page?.currentPage ?? 1;
 
 // Metadata per SEO e OpenGraph
-const metadata = {
+const metadata = tr({
   title: `Blog${currentPage > 1 ? ` — Pagina ${currentPage}` : ''}`,
   description:
     'Articoli su siti web, SEO locale, velocità e conversione: cosa controllo davvero nei progetti di professionisti e piccole attività.',
@@ -38,15 +41,15 @@ const metadata = {
   openGraph: {
     type: 'blog',
   },
-};
+});
 ---
 
 <Layout metadata={metadata} headerTone="dark">
   <C3BlogList
-    title="Il Blog"
-    accent="Blog"
-    kicker="Guide e approfondimenti"
-    lead="Il Blog di LS Web Agency: Guide su Web Design, SEO e Sviluppo Web"
+    title={t('Il Blog')}
+    accent={t('Blog')}
+    kicker={t('Guide e approfondimenti')}
+    lead={t('Il Blog di LS Web Agency: Guide su Web Design, SEO e Sviluppo Web')}
     posts={page?.data ?? []}
     prevUrl={page?.url?.prev}
     nextUrl={page?.url?.next}

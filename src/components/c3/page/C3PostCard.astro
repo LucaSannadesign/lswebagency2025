@@ -12,6 +12,9 @@ import { getPermalink } from '@/utils/permalinks';
 import { findImage } from '@/utils/images';
 import { getPostImageForComponent } from '@/utils/blog';
 import { getFormattedDate } from '@/utils/utils';
+import { useT } from '@/i18n/t';
+
+const { t } = useT(Astro.url, 'components/c3/page/C3PostCard');
 
 export interface Props {
   post: Post;
@@ -48,11 +51,11 @@ const Tag = featured ? 'h2' : 'h3';
       <span class="c3-post-meta">
         {post.category && <span class="c3-post-cat">{post.category.title}</span>}
         <time datetime={new Date(post.publishDate).toISOString()}>{getFormattedDate(post.publishDate)}</time>
-        {post.readingTime && <span>{post.readingTime} min</span>}
+        {post.readingTime && <span>{post.readingTime} {t('min')}</span>}
       </span>
       <Tag class="c3-post-title">{post.title}</Tag>
       {post.excerpt && <span class="c3-post-ex">{post.excerpt}</span>}
-      <span class="c3-post-go" aria-hidden="true">Leggi l’articolo →</span>
+      <span class="c3-post-go" aria-hidden="true">{t('Leggi l’articolo →')}</span>
     </span>
   </a>
 </article>

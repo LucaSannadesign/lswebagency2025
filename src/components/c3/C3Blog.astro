@@ -5,6 +5,9 @@
  */
 import type { Post } from '@/types';
 import { getPermalink, getBlogPermalink } from '@/utils/permalinks';
+import { useT } from '@/i18n/t';
+
+const { t } = useT(Astro.url, 'components/c3/C3Blog');
 
 export interface Props {
   posts: Post[];
@@ -18,13 +21,13 @@ const fmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', ye
     <section class="c3-band c3-blog-band" id="blog" data-c3-chapter="anthracite" aria-labelledby="c3-h-blog">
       <div class="c3-blog-head">
         <div>
-          <p class="c3-kicker"><span class="c3-idx" aria-hidden="true">07</span>Dal blog</p>
+          <p class="c3-kicker"><span class="c3-idx" aria-hidden="true">07</span>{t('Dal blog')}</p>
           <h2 class="c3-h2 c3-h2--sm" id="c3-h-blog">
-            Guide su web design, SEO e AI.
+            {t('Guide su web design, SEO e AI.')}
           </h2>
         </div>
         <a class="c3-btn c3-btn--s" href={getBlogPermalink()} data-astro-reload>
-          Vedi tutti gli articoli
+          {t('Vedi tutti gli articoli')}
         </a>
       </div>
       <ul class="c3-blog-list">

@@ -8,7 +8,11 @@
  * Stato, descrizione e tecnologie arrivano dalla collection `portfolio`.
  */
 import { getCollection } from 'astro:content';
-import { PORTFOLIO, shotSrcset } from '@/data/c3/home';
+import { PORTFOLIO as PORTFOLIO_IT, shotSrcset } from '@/data/c3/home';
+import { useT } from '@/i18n/t';
+
+const { t, h, tr } = useT(Astro.url, 'components/c3/C3Portfolio');
+const PORTFOLIO = tr(PORTFOLIO_IT);
 
 const entries = await getCollection('portfolio');
 const byId = new Map(entries.map((e) => [e.id, e.data]));
@@ -21,7 +25,7 @@ const items = PORTFOLIO.map((p) => {
     stage: data?.stageLabel ?? p.fallbackStage ?? '',
     statusNote: data?.statusNote ?? '',
     tech: (data?.technologies ?? []).join(' · '),
-    caseHref: `/portfolio/${p.id}`,
+    caseHref: h(`/portfolio/${p.id}`),
   };
 });
 ---
@@ -30,13 +34,13 @@ const items = PORTFOLIO.map((p) => {
   <div class="c3-pf-stage">
     <div class="c3-pf-head">
       <div>
-        <p class="c3-kicker"><span class="c3-idx" aria-hidden="true">01</span>Progetti in evidenza</p>
-        <h2 class="c3-h2" id="c3-h-prog">Dall’identità al <span class="c3-grad">codice.</span></h2>
+        <p class="c3-kicker"><span class="c3-idx" aria-hidden="true">01</span>{t('Progetti in evidenza')}</p>
+        <h2 class="c3-h2" id="c3-h-prog">{t('Dall’identità al')} <span class="c3-grad">{t('codice.')}</span></h2>
       </div>
-      <a class="c3-btn c3-btn--s c3-pf-all-top" href="/portfolio">Tutti i progetti</a>
+      <a class="c3-btn c3-btn--s c3-pf-all-top" href={h('/portfolio')}>{t('Tutti i progetti')}</a>
     </div>
 
-    <nav class="c3-pf-nav" aria-label="Elenco progetti">
+    <nav class="c3-pf-nav" aria-label={t('Elenco progetti')}>
       <ol>
         {
           items.map((p, i) => (
@@ -66,13 +70,13 @@ const items = PORTFOLIO.map((p) => {
             style={`--pacc:${p.accent};--project-tint:${p.tint}`}
           >
             <figure class="c3-pf-fig">
-              <button class="c3-pf-open" type="button" data-open={i} aria-label={`Apri la scheda di ${p.name}`}>
+              <button class="c3-pf-open" type="button" data-open={i} aria-label={t(`Apri la scheda di ${p.name}`)}>
                 <span class="c3-pf-frame">
                   <img
                     src={p.shot}
                     srcset={shotSrcset(p.shot)}
                     sizes="(min-width: 1024px) 68vw, 106vw"
-                    alt={`Homepage del sito ${p.domain}`}
+                    alt={t(`Homepage del sito ${p.domain}`)}
                     width="800"
                     height="500"
                     loading="lazy"
@@ -86,40 +90,40 @@ const items = PORTFOLIO.map((p) => {
                 {String(i + 1).padStart(2, '0')}
               </span>
               <span class="c3-pf-logo" style={p.logoBg ? `background:${p.logoBg}` : undefined}>
-                <img src={p.logo} alt={`Logo ${p.name}`} height="28" loading="lazy" />
+                <img src={p.logo} alt={t(`Logo ${p.name}`)} height="28" loading="lazy" />
               </span>
               <h3 id={`c3-pf-t-${i}`}>{p.name}</h3>
               <p>{p.description}</p>
               <dl>
-                <dt>Stato</dt>
+                <dt>{t('Stato')}</dt>
                 <dd>
                   <span class="c3-kind" style={`--k:${p.accent}`}>
                     {p.stage || p.kind}
                   </span>
                 </dd>
-                <dt class="c3-opt">Ruolo</dt>
+                <dt class="c3-opt">{t('Ruolo')}</dt>
                 <dd class="c3-opt">{p.role}</dd>
               </dl>
               <div class="c3-pf-more">
                 <button class="c3-btn c3-btn--s" type="button" data-open={i}>
-                  Apri la scheda
+                  {t('Apri la scheda')}
                 </button>
                 <a class="c3-link" href={p.caseHref}>
-                  Case study
+                  {t('Case study')}
                 </a>
               </div>
             </div>
 
             <div hidden data-case>
-              <img class="c3-case-img" src={p.shot} srcset={shotSrcset(p.shot)} sizes="(min-width: 1024px) 60vw, 100vw" alt={`Homepage del sito ${p.domain}`} width="800" height="500" loading="lazy" />
+              <img class="c3-case-img" src={p.shot} srcset={shotSrcset(p.shot)} sizes="(min-width: 1024px) 60vw, 100vw" alt={t(`Homepage del sito ${p.domain}`)} width="800" height="500" loading="lazy" />
               <div class="c3-case-body">
                 <div>
                   <span class="c3-case-logo" style={p.logoBg ? `background:${p.logoBg}` : undefined}>
-                    <img src={p.logo} alt={`Logo ${p.name}`} height="34" loading="lazy" />
+                    <img src={p.logo} alt={t(`Logo ${p.name}`)} height="34" loading="lazy" />
                   </span>
                   <h2 class="c3-case-title">{p.name}</h2>
                   <p class="c3-case-d">{p.description}</p>
-                  <h3 class="c3-case-h">Cosa è stato realizzato</h3>
+                  <h3 class="c3-case-h">{t('Cosa è stato realizzato')}</h3>
                   <ul class="c3-case-f">
                     {p.features.map((f) => (
                       <li>{f}</li>
@@ -129,17 +133,17 @@ const items = PORTFOLIO.map((p) => {
                 </div>
                 <div>
                   <dl>
-                    <dt>Stato</dt>
+                    <dt>{t('Stato')}</dt>
                     <dd>
                       <span class="c3-kind" style={`--k:${p.accent}`}>
                         {p.stage || p.kind}
                       </span>
                     </dd>
-                    <dt>Ruolo</dt>
+                    <dt>{t('Ruolo')}</dt>
                     <dd>{p.role}</dd>
                     {p.tech && (
                       <>
-                        <dt>Tecnologie</dt>
+                        <dt>{t('Tecnologie')}</dt>
                         <dd>{p.tech}</dd>
                       </>
                     )}
@@ -147,10 +151,10 @@ const items = PORTFOLIO.map((p) => {
                   {p.statusNote && <p class="c3-case-note">{p.statusNote}</p>}
                   <p class="c3-case-acts">
                     <a class="c3-btn c3-btn--case" href={p.url} target="_blank" rel="noopener">
-                      Visita {p.domain}
+                      {t('Visita')} {p.domain}
                     </a>
                     <a class="c3-btn c3-btn--s" href={p.caseHref}>
-                      Leggi il case study
+                      {t('Leggi il case study')}
                     </a>
                   </p>
                 </div>
@@ -162,11 +166,11 @@ const items = PORTFOLIO.map((p) => {
     </div>
   </div>
   <div class="c3-pf-all">
-    <a class="c3-btn c3-btn--s" href="/portfolio">Tutti i progetti</a>
+    <a class="c3-btn c3-btn--s" href={h('/portfolio')}>{t('Tutti i progetti')}</a>
   </div>
 
   <dialog class="c3-case" aria-labelledby="c3-case-title" data-c3-case>
-    <button class="c3-case-x" type="button" aria-label="Chiudi la scheda" data-c3-case-x>×</button>
+    <button class="c3-case-x" type="button" aria-label={t('Chiudi la scheda')} data-c3-case-x>×</button>
     <div data-c3-case-body></div>
   </dialog>
 </section>

@@ -1,14 +1,17 @@
 ---
 import Layout from '@/layouts/PageLayout.astro';
+import { useT } from '@/i18n/t';
+
+const { t, h, tr } = useT(Astro.url, 'pages/servizi/local-seo-booster');
 
 // === SEO ===
-const metadata = {
+const metadata = tr({
   title: 'Local SEO Booster — Google Business Profile & Local Pack',
   description:
     'Ottimizzazione completa del profilo Google Business Profile, miglioramento posizionamenti nel Local Pack e gestione recensioni. Setup una tantum + piani mensili.',
   canonical: '/servizi/local-seo-booster',
   robots: { index: true, follow: true },
-};
+});
 ---
 
 <Layout metadata={metadata}>
@@ -20,7 +23,7 @@ const metadata = {
         <!-- Colonna sinistra: testo + CTA -->
         <div class="text-center lg:text-left">
           <span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-200 ring-1 ring-emerald-200/60 dark:ring-emerald-700/50">
-            Local SEO · Google Business Profile
+            {t('Local SEO · Google Business Profile')}
           </span>
 
           <!-- H1 con gradiente nero → verde (dark: bianco → verde chiaro) -->
@@ -29,27 +32,26 @@ const metadata = {
                    text-transparent bg-clip-text [-webkit-text-fill-color:transparent]
                    bg-gradient-to-r from-black via-emerald-700 to-emerald-300
                    dark:from-white dark:via-emerald-400 dark:to-emerald-200">
-            Local SEO Booster
+            {t('Local SEO Booster')}
           </h1>
 
           <p class="mt-3 max-w-3xl mx-auto lg:mx-0 text-base md:text-lg text-neutral-600 dark:text-neutral-300">
-            Più visite local, più chiamate e richieste via Google. Setup completo del
-            profilo, ottimizzazioni on-page locali e crescita costante nel Local Pack.
+            {t('Più visite local, più chiamate e richieste via Google. Setup completo del profilo, ottimizzazioni on-page locali e crescita costante nel Local Pack.')}
           </p>
 
           <div class="mt-6 flex flex-wrap justify-center lg:justify-start gap-3">
             <a href="#prezzi" class="inline-flex items-center justify-center rounded-full px-5 py-3 text-white bg-emerald-600 hover:bg-emerald-700 transition">
-              Vedi prezzi
+              {t('Vedi prezzi')}
             </a>
-            <a href="/contatti" class="inline-flex items-center justify-center rounded-full px-5 py-3 border border-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">
-              Parla con Luca
+            <a href={h('/contatti')} class="inline-flex items-center justify-center rounded-full px-5 py-3 border border-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+              {t('Parla con Luca')}
             </a>
           </div>
 
           <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-neutral-600 dark:text-neutral-300">
-            <div class="rounded-2xl px-4 py-2 ring-1 ring-neutral-200 dark:ring-neutral-700">Per attività locali &amp; multi-sede</div>
-            <div class="rounded-2xl px-4 py-2 ring-1 ring-neutral-200 dark:ring-neutral-700">Focus su GBP + Local Pack</div>
-            <div class="rounded-2xl px-4 py-2 ring-1 ring-neutral-200 dark:ring-neutral-700">Risultati misurabili</div>
+            <div class="rounded-2xl px-4 py-2 ring-1 ring-neutral-200 dark:ring-neutral-700">{t('Per attività locali & multi-sede')}</div>
+            <div class="rounded-2xl px-4 py-2 ring-1 ring-neutral-200 dark:ring-neutral-700">{t('Focus su GBP + Local Pack')}</div>
+            <div class="rounded-2xl px-4 py-2 ring-1 ring-neutral-200 dark:ring-neutral-700">{t('Risultati misurabili')}</div>
           </div>
         </div>
 
@@ -58,7 +60,7 @@ const metadata = {
           <div class="relative w-full max-w-xl aspect-video">
             <img
               src="/images/seo-locale-dashboard-transparent.webp"
-              alt="Dashboard SEO locale con Google Business Profile, ranking locali, click al sito e chiamate"
+              alt={t('Dashboard SEO locale con Google Business Profile, ranking locali, click al sito e chiamate')}
               width="1536"
               height="1024"
               class="w-full h-full object-contain"
@@ -75,22 +77,22 @@ const metadata = {
   <section class="container mx-auto px-6 py-4">
     <div class="max-w-4xl mx-auto">
       <div class="rounded-xl px-4 py-2 bg-neutral-50 dark:bg-neutral-900/40 ring-1 ring-neutral-200 dark:ring-neutral-800 text-sm text-neutral-600 dark:text-neutral-400">
-        <strong>Pacchetto operativo</strong> · Parte di: <a href="/servizi#seo" class="underline hover:text-neutral-900 dark:hover:text-white">SEO (Tecnica + Locale)</a> — approfondimento: <a href="/servizi/seo-locale" class="underline hover:text-neutral-900 dark:hover:text-white">SEO Locale (hub)</a>
+        <strong>{t('Pacchetto operativo')}</strong> {t('· Parte di:')} <a href={h('/servizi#seo')} class="underline hover:text-neutral-900 dark:hover:text-white">{t('SEO (Tecnica + Locale)')}</a> {t('— approfondimento:')} <a href={h('/servizi/seo-locale')} class="underline hover:text-neutral-900 dark:hover:text-white">{t('SEO Locale (hub)')}</a>
       </div>
     </div>
   </section>
 
   <!-- COSA INCLUDE -->
   <section class="container mx-auto px-6 py-10">
-    <h2 class="text-2xl md:text-3xl font-bold mb-6">Cosa include</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Cosa include')}</h2>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {[
-        ['Audit & setup GBP','Verifica categorie, NAP, servizi, foto, attributi e policy. Correzione incongruenze.'],
-        ['Ottimizzazioni locale on-page','Titoli/H1 locali, schema LocalBusiness, NAP coerente, map embed, pagine sede/servizio.'],
-        ['Strategia contenuti locali','Piano post mensili GBP e FAQ locali per catturare ricerche “vicino a me”.'],
-        ['Recensioni & reputazione','Template richiesta, risposta e gestione criticità secondo linee guida Google.'],
-        ['Citazioni & directory','Short-list directory locali / settoriali ad alto trust.'],
-        ['Tracking & KPI','Setup tracciamento click chiamata, indicazioni stradali, UTM e report baseline.'],
+        ['Audit & setup GBP',t('Verifica categorie, NAP, servizi, foto, attributi e policy. Correzione incongruenze.')],
+        ['Ottimizzazioni locale on-page',t('Titoli/H1 locali, schema LocalBusiness, NAP coerente, map embed, pagine sede/servizio.')],
+        ['Strategia contenuti locali',t('Piano post mensili GBP e FAQ locali per catturare ricerche “vicino a me”.')],
+        ['Recensioni & reputazione',t('Template richiesta, risposta e gestione criticità secondo linee guida Google.')],
+        ['Citazioni & directory',t('Short-list directory locali / settoriali ad alto trust.')],
+        ['Tracking & KPI',t('Setup tracciamento click chiamata, indicazioni stradali, UTM e report baseline.')],
       ].map(([t,d]) => (
         <div class="rounded-2xl p-6 bg-gradient-to-b from-neutral-50 to-white dark:from-neutral-900/40 dark:to-neutral-900 ring-1 ring-neutral-200 dark:ring-neutral-800 shadow-sm">
           <div class="mb-2 font-semibold">{t}</div>
@@ -102,13 +104,13 @@ const metadata = {
 
   <!-- FASI -->
   <section class="container mx-auto px-6 py-6">
-    <h2 class="text-2xl md:text-3xl font-bold mb-6">Come lavoriamo</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Come lavoriamo')}</h2>
     <div class="grid md:grid-cols-4 gap-4">
       {[
-        ['Onboarding','Raccolta accessi GBP, siti e materiali. Obiettivi e zone di interesse.'],
-        ['Setup & correzioni','Fix NAP, categorie, servizi, foto, schema. Allineamento directory principali.'],
-        ['Boost contenuti locali','Linee guida per pagine/sedi, calendario post GBP, recensioni.'],
-        ['Report & next steps','Baseline KPI locali e roadmap 90 giorni.'],
+        ['Onboarding',t('Raccolta accessi GBP, siti e materiali. Obiettivi e zone di interesse.')],
+        ['Setup & correzioni',t('Fix NAP, categorie, servizi, foto, schema. Allineamento directory principali.')],
+        ['Boost contenuti locali',t('Linee guida per pagine/sedi, calendario post GBP, recensioni.')],
+        ['Report & next steps',t('Baseline KPI locali e roadmap 90 giorni.')],
       ].map(([title,desc],i)=>(
         <div class="relative rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 shadow-sm">
           <div class="flex items-center gap-2 mb-2">
@@ -123,109 +125,109 @@ const metadata = {
 
   <!-- PREZZI -->
   <section id="prezzi" class="container mx-auto px-6 py-10">
-    <h2 class="text-2xl md:text-3xl font-bold mb-6">Prezzi</h2>
-    <p class="text-neutral-600 dark:text-neutral-300 mb-6"><em>Prezzi indicativi, IVA non applicata (regime forfettario).</em></p>
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Prezzi')}</h2>
+    <p class="text-neutral-600 dark:text-neutral-300 mb-6"><em>{t('Prezzi indicativi, IVA non applicata (regime forfettario).')}</em></p>
 
     <div class="grid md:grid-cols-3 gap-6">
       <!-- Recensioni Booster -->
       <div class="relative rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 shadow-sm flex flex-col">
-        <span class="absolute -top-3 left-4 text-xs font-semibold px-2 py-1 rounded-full bg-emerald-600 text-white">Nuovo</span>
-        <h3 class="text-xl font-semibold mb-2">Recensioni Booster</h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-300 mb-3">Focalizzato su GBP + richieste recensioni.</p>
-        <div class="text-3xl font-extrabold mb-1">39 € / mese</div>
+        <span class="absolute -top-3 left-4 text-xs font-semibold px-2 py-1 rounded-full bg-emerald-600 text-white">{t('Nuovo')}</span>
+        <h3 class="text-xl font-semibold mb-2">{t('Recensioni Booster')}</h3>
+        <p class="text-sm text-neutral-600 dark:text-neutral-300 mb-3">{t('Focalizzato su GBP + richieste recensioni.')}</p>
+        <div class="text-3xl font-extrabold mb-1">{t('39 € / mese')}</div>
         <ul class="text-sm space-y-2 mt-4 mb-6 text-neutral-700 dark:text-neutral-300">
-          <li>• Link &amp; QR diretti alla recensione (shortlink brandizzato)</li>
-          <li>• Template messaggi (WhatsApp / email) pronti</li>
-          <li>• Alert nuove recensioni + risposte guidate</li>
-          <li>• KPI recensioni: volume, rating medio, % risposta</li>
+          <li>{t('• Link & QR diretti alla recensione (shortlink brandizzato)')}</li>
+          <li>{t('• Template messaggi (WhatsApp / email) pronti')}</li>
+          <li>{t('• Alert nuove recensioni + risposte guidate')}</li>
+          <li>{t('• KPI recensioni: volume, rating medio, % risposta')}</li>
         </ul>
         <a
-          href="/contatti?servizio=local-seo-booster&pacchetto=recensioni-booster"
+          href={h('/contatti?servizio=local-seo-booster&pacchetto=recensioni-booster')}
           class="inline-flex w-full items-center justify-center rounded-full px-5 py-3 bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800 transition"
         >
-          Richiedi una valutazione
+          {t('Richiedi una valutazione')}
         </a>
         <p class="mt-3 text-sm text-neutral-500 dark:text-neutral-400">
-          Proposta iniziale. <strong>Non necessario se concordi anche la manutenzione</strong>.
+          {t('Proposta iniziale.')} <strong>{t('Non necessario se concordi anche la manutenzione')}</strong>.
         </p>
       </div>
 
       <!-- Setup una tantum -->
       <div class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 shadow-sm flex flex-col">
-        <h3 class="text-xl font-semibold mb-2">Setup (una tantum)</h3>
+        <h3 class="text-xl font-semibold mb-2">{t('Setup (una tantum)')}</h3>
         <div class="text-3xl font-extrabold mb-1">490 €</div>
         <ul class="text-sm space-y-2 mt-4 mb-6 text-neutral-700 dark:text-neutral-300">
-          <li>• Audit &amp; setup GBP + correzioni NAP</li>
-          <li>• Ottimizzazioni locali on-page &amp; schema</li>
-          <li>• Linee guida contenuti locali e recensioni</li>
-          <li>• Report baseline KPI locali</li>
+          <li>{t('• Audit & setup GBP + correzioni NAP')}</li>
+          <li>{t('• Ottimizzazioni locali on-page & schema')}</li>
+          <li>{t('• Linee guida contenuti locali e recensioni')}</li>
+          <li>{t('• Report baseline KPI locali')}</li>
         </ul>
         <a
-          href="/contatti?servizio=local-seo-booster&pacchetto=setup"
+          href={h('/contatti?servizio=local-seo-booster&pacchetto=setup')}
           class="inline-flex w-full items-center justify-center rounded-full px-5 py-3 bg-black text-white hover:opacity-90 transition"
         >
-          Richiedi SEO locale
+          {t('Richiedi SEO locale')}
         </a>
         <p class="mt-3 text-sm text-neutral-500 dark:text-neutral-400">
-          Proposta iniziale. Consigliato prima dei piani mensili.
+          {t('Proposta iniziale. Consigliato prima dei piani mensili.')}
         </p>
       </div>
 
       <!-- Manutenzione -->
       <div class="relative rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 shadow-sm flex flex-col">
-        <span class="absolute -top-3 right-4 text-xs font-semibold px-2 py-1 rounded-full bg-emerald-600 text-white">Più scelto</span>
-        <h3 class="text-xl font-semibold mb-2">Manutenzione (opzionale)</h3>
-        <div class="text-3xl font-extrabold mb-1">49 € / mese</div>
+        <span class="absolute -top-3 right-4 text-xs font-semibold px-2 py-1 rounded-full bg-emerald-600 text-white">{t('Più scelto')}</span>
+        <h3 class="text-xl font-semibold mb-2">{t('Manutenzione (opzionale)')}</h3>
+        <div class="text-3xl font-extrabold mb-1">{t('49 € / mese')}</div>
         <ul class="text-sm space-y-2 mt-4 mb-6 text-neutral-700 dark:text-neutral-300">
-          <li>• Monitor Local Pack &amp; query principali</li>
-          <li>• 1 post/mese su GBP (promo, novità)</li>
-          <li>• Mini-report mensile (azioni consigliate)</li>
-          <li>• Richieste aggiornamenti prioritarie</li>
-          <li>• Supporto su policy e ottimizzazioni GBP</li>
+          <li>{t('• Monitor Local Pack & query principali')}</li>
+          <li>{t('• 1 post/mese su GBP (promo, novità)')}</li>
+          <li>{t('• Mini-report mensile (azioni consigliate)')}</li>
+          <li>{t('• Richieste aggiornamenti prioritarie')}</li>
+          <li>{t('• Supporto su policy e ottimizzazioni GBP')}</li>
         </ul>
         <a
-          href="/contatti?servizio=local-seo-booster&pacchetto=manutenzione"
+          href={h('/contatti?servizio=local-seo-booster&pacchetto=manutenzione')}
           class="inline-flex w-full items-center justify-center rounded-full px-5 py-3 bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800 transition"
         >
-          Richiedi disponibilità
+          {t('Richiedi disponibilità')}
         </a>
         <p class="mt-3 text-sm text-neutral-500 dark:text-neutral-400">
-          Proposta iniziale. <strong>Comprende Recensioni Booster</strong>.
+          {t('Proposta iniziale.')} <strong>{t('Comprende Recensioni Booster')}</strong>.
         </p>
       </div>
     </div>
 
     <p class="mt-6 max-w-5xl text-sm text-neutral-600 dark:text-neutral-400">
-      Il pagamento viene concordato dopo la conferma del servizio e l'accettazione del preventivo.
+      {t("Il pagamento viene concordato dopo la conferma del servizio e l'accettazione del preventivo.")}
     </p>
     <p class="mt-2 max-w-5xl text-sm text-neutral-600 dark:text-neutral-400">
-      Eventuali attività ricorrenti vengono concordate nel preventivo e possono essere interrotte secondo gli accordi stabiliti.
+      {t('Eventuali attività ricorrenti vengono concordate nel preventivo e possono essere interrotte secondo gli accordi stabiliti.')}
     </p>
   </section>
 
   <!-- FAQ -->
   <section id="faq" class="container mx-auto px-6 py-10">
-    <h2 class="text-2xl md:text-3xl font-bold mb-6">FAQ</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('FAQ')}</h2>
     <div class="space-y-3">
       {[
         ['Quando vedrò i primi risultati?',
-         'Per la maggior parte delle realtà locali si notano segnali entro 2–6 settimane (più chiamate, richieste indicazioni, crescita delle impressions su Maps). I tempi dipendono da concorrenza e qualità dei materiali.'],
+         t('Per la maggior parte delle realtà locali si notano segnali entro 2–6 settimane (più chiamate, richieste indicazioni, crescita delle impressions su Maps). I tempi dipendono da concorrenza e qualità dei materiali.')],
         ['Cosa vi serve per iniziare?',
-         'Accesso “Manager” al Google Business Profile, accesso al sito (o al CMS), logo/foto aggiornate, elenco servizi e aree servite. Per multi-sede, un foglio con NAP e categorie per ogni sede.'],
+         t('Accesso “Manager” al Google Business Profile, accesso al sito (o al CMS), logo/foto aggiornate, elenco servizi e aree servite. Per multi-sede, un foglio con NAP e categorie per ogni sede.')],
         ['Non ho una sede aperta al pubblico: posso farlo?',
-         'Sì, per attività “service-area” è possibile verificare il profilo e mostrare solo le aree servite nascondendo l’indirizzo (se le policy lo consentono).'],
+         t('Sì, per attività “service-area” è possibile verificare il profilo e mostrare solo le aree servite nascondendo l’indirizzo (se le policy lo consentono).')],
         ['Local SEO è diverso dalla SEO organica?',
-         'Sì: il Local SEO lavora su Mappe/Local Pack e segnali di prossimità; la SEO organica lavora sui risultati “classici”. Sono attività complementari.'],
+         t('Sì: il Local SEO lavora su Mappe/Local Pack e segnali di prossimità; la SEO organica lavora sui risultati “classici”. Sono attività complementari.')],
         ['Quante sedi sono incluse?',
-         'Il prezzo di setup si riferisce a 1 sede. Sedi aggiuntive vengono preventivate a parte in base a complessità e volumi.'],
+         t('Il prezzo di setup si riferisce a 1 sede. Sedi aggiuntive vengono preventivate a parte in base a complessità e volumi.')],
         ['Cosa include la manutenzione mensile e come si disdice?',
-         'Include 1 post/mese su GBP, monitor Local Pack & query principali, mini-report e richieste prioritarie. Le condizioni di disdetta vengono concordate in fase di preventivo.'],
+         t('Include 1 post/mese su GBP, monitor Local Pack & query principali, mini-report e richieste prioritarie. Le condizioni di disdetta vengono concordate in fase di preventivo.')],
         ['Serve un contratto lungo?',
-         'No. Eventuali piani ricorrenti vengono concordati nel preventivo e possono essere interrotti secondo gli accordi stabiliti.'],
+         t('No. Eventuali piani ricorrenti vengono concordati nel preventivo e possono essere interrotti secondo gli accordi stabiliti.')],
         ['Booster recensioni è compreso nella manutenzione?',
-         'Sì. Se concordi anche la manutenzione non serve valutare a parte il piano Recensioni Booster.'],
+         t('Sì. Se concordi anche la manutenzione non serve valutare a parte il piano Recensioni Booster.')],
         ['Emettete fattura?',
-         'Certo. Dopo la conferma del servizio ricevi i dati per la fatturazione; in alternativa puoi indicarli nel form di contatto o di onboarding.'],
+         t('Certo. Dopo la conferma del servizio ricevi i dati per la fatturazione; in alternativa puoi indicarli nel form di contatto o di onboarding.')],
       ].map(([q,a]) => (
         <details class="rounded-2xl p-4 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
           <summary class="font-semibold cursor-pointer">{q}</summary>
@@ -238,13 +240,13 @@ const metadata = {
   <!-- Sticky CTA mobile -->
   <div class="fixed bottom-4 inset-x-0 px-4 md:hidden z-40">
     <div class="rounded-full bg-white/90 dark:bg-neutral-900/90 shadow-lg backdrop-blur flex gap-2 p-2 ring-1 ring-neutral-200 dark:ring-neutral-800">
-      <a href="/contatti?servizio=local-seo-booster&pacchetto=setup"
+      <a href={h('/contatti?servizio=local-seo-booster&pacchetto=setup')}
          class="flex-1 inline-flex items-center justify-center rounded-full px-4 py-2 bg-black text-white hover:opacity-90 text-sm font-semibold">
-        SEO locale
+        {t('SEO locale')}
       </a>
-      <a href="/contatti?servizio=local-seo-booster"
+      <a href={h('/contatti?servizio=local-seo-booster')}
          class="flex-1 inline-flex items-center justify-center rounded-full px-4 py-2 bg-emerald-600 text-white hover:bg-emerald-700 text-sm font-semibold">
-        Contatti
+        {t('Contatti')}
       </a>
     </div>
   </div>
@@ -254,7 +256,7 @@ const metadata = {
     <div class="max-w-3xl mx-auto">
       <div class="rounded-2xl p-6 bg-neutral-50 dark:bg-neutral-900/40 ring-1 ring-neutral-200 dark:ring-neutral-800">
         <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-          LS Web Agency è uno studio guidato da Luca Sanna. Lavoro in prima persona su analisi, UX e implementazione tecnica. Quando serve, attivo una rete di collaboratori specializzati, mantenendo un unico referente e un processo chiaro.
+          {t('LS Web Agency è uno studio guidato da Luca Sanna. Lavoro in prima persona su analisi, UX e implementazione tecnica. Quando serve, attivo una rete di collaboratori specializzati, mantenendo un unico referente e un processo chiaro.')}
         </p>
       </div>
     </div>

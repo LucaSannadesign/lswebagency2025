@@ -4,14 +4,18 @@
  * prezzi dichiarati invariati. La CTA personalizzata (localStorage) resta qui.
  */
 import PersonalizedCta from '@/components/ux/PersonalizedCta.astro';
-import { SERVICES } from '@/data/c3/home';
+import { SERVICES as SERVICES_IT } from '@/data/c3/home';
+import { useT } from '@/i18n/t';
+
+const { t, h, tr } = useT(Astro.url, 'components/c3/C3Services');
+const SERVICES = tr(SERVICES_IT);
 ---
 
 <section class="c3-band c3-svc-band" id="servizi" data-c3-chapter="anthracite" aria-labelledby="c3-h-serv">
-  <p class="c3-kicker"><span class="c3-idx" aria-hidden="true">03</span>Da dove partire</p>
-  <h2 class="c3-h2" id="c3-h-serv">Il percorso giusto per il tuo progetto.</h2>
+  <p class="c3-kicker"><span class="c3-idx" aria-hidden="true">03</span>{t('Da dove partire')}</p>
+  <h2 class="c3-h2" id="c3-h-serv">{t('Il percorso giusto per il tuo progetto.')}</h2>
   <p class="c3-lead">
-    Ogni attività ha esigenze diverse. Puoi partire da una valutazione gratuita, approfondire con un audit o progettare un nuovo sito, ovunque abbia sede la tua attività. I costi e il perimetro sono chiari prima di iniziare.
+    {t('Ogni attività ha esigenze diverse. Puoi partire da una valutazione gratuita, approfondire con un audit o progettare un nuovo sito, ovunque abbia sede la tua attività. I costi e il perimetro sono chiari prima di iniziare.')}
   </p>
   <div class="c3-svc-list">
     {
@@ -38,18 +42,16 @@ import { SERVICES } from '@/data/c3/home';
     }
   </div>
   <p class="c3-svc-more">
-    Devi promuovere un servizio specifico? Scopri le <a href="/servizi/landing-page-professionale">landing page professionali</a>.
-    I tuoi clienti ti cercano in zona? La <a href="/servizi/seo-locale">verifica SEO locale</a> analizza la presenza nelle ricerche locali e su Google Maps.
-    Per le attività della nostra città è disponibile anche il servizio di <a href="/servizi/creazione-siti-web-sassari">realizzazione siti web a Sassari</a>.
+    {t('Devi promuovere un servizio specifico? Scopri le')} <a href={h('/servizi/landing-page-professionale')}>{t('landing page professionali')}</a>{t('. I tuoi clienti ti cercano in zona? La')} <a href={h('/servizi/seo-locale')}>{t('verifica SEO locale')}</a> {t('analizza la presenza nelle ricerche locali e su Google Maps. Per le attività della nostra città è disponibile anche il servizio di')} <a href={h('/servizi/creazione-siti-web-sassari')}>{t('realizzazione siti web a Sassari')}</a>.
   </p>
   <p class="c3-svc-more">
-    Vuoi rendere più efficace la tua presenza su Facebook e Instagram? Scopri il servizio di
-    <a href="/servizi/social-media-marketing">Social Media Marketing e Meta Ads</a>: contenuti, strategia e campagne con un piano mensile.
+    {t('Vuoi rendere più efficace la tua presenza su Facebook e Instagram? Scopri il servizio di')}
+    <a href={h('/servizi/social-media-marketing')}>{t('Social Media Marketing e Meta Ads')}</a>{t(': contenuti, strategia e campagne con un piano mensile.')}
   </p>
   <p class="c3-svc-more">
-    Lavori in un settore specifico? <a href="/servizi/pre-accoglienza-digitale">Studi dentistici e cliniche</a> ·
-    <a href="/servizi/sviluppo-web-white-label">Agenzie (white label)</a> ·
-    <a href="/servizi/ai-operations-pmi">Automazione e AI per PMI</a> · <a href="/servizi">Tutti i servizi</a>
+    {t('Lavori in un settore specifico?')} <a href={h('/servizi/pre-accoglienza-digitale')}>{t('Studi dentistici e cliniche')}</a> ·
+    <a href={h('/servizi/sviluppo-web-white-label')}>{t('Agenzie (white label)')}</a> ·
+    <a href={h('/servizi/ai-operations-pmi')}>{t('Automazione e AI per PMI')}</a> · <a href={h('/servizi')}>{t('Tutti i servizi')}</a>
   </p>
   <div class="c3-pcta">
     <PersonalizedCta />

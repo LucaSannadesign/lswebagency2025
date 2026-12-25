@@ -3,6 +3,9 @@ import { Icon } from 'astro-icon/components';
 import { getBlogPermalink } from '@/utils/permalinks';
 import { I18N } from 'astrowind:config';
 import Button from '@/components/ui/Button.astro';
+import { useT } from '@/i18n/t';
+
+const { t } = useT(Astro.url, 'components/blog/ToBlogLink');
 
 const { textDirection } = I18N;
 ---
@@ -15,6 +18,6 @@ const { textDirection } = I18N;
       ) : (
         <Icon name="tabler:chevron-left" class="w-5 h-5 mr-1 -ml-1.5 rtl:-mr-1.5 rtl:ml-1" />
       )
-    } Ritorna all'indice
+    } {t("Ritorna all'indice")}
   </Button>
 </div>

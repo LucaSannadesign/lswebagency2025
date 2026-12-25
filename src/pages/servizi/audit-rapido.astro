@@ -1,19 +1,22 @@
 ---
 import Layout from "@/layouts/PageLayout.astro";
 import { Icon } from "astro-icon/components";
+import { useT } from '@/i18n/t';
 
-const CTA_HREF = "/contatti?servizio=audit-rapido";
+const { t, h, tr } = useT(Astro.url, 'pages/servizi/audit-rapido');
 
-const situations = [
+const CTA_HREF = h("/contatti?servizio=audit-rapido");
+
+const situations = tr([
   "Il sito è lento a caricare.",
   "Da telefono si usa male.",
   "Ci sono errori o pagine che non funzionano.",
   "Non si capisce subito cosa offri.",
   "Su Google alcune pagine non si trovano.",
   "Arrivano visite, ma non richieste.",
-];
+]);
 
-const auditAreas = [
+const auditAreas = tr([
   {
     icon: "tabler:gauge",
     title: "Prestazioni",
@@ -58,9 +61,9 @@ const auditAreas = [
     checks:
       "Certificato HTTPS · avvisi del browser · componenti visibilmente non aggiornati",
   },
-];
+]);
 
-const deliverables = [
+const deliverables = tr([
   {
     title: "Un report comprensibile",
     description:
@@ -81,9 +84,9 @@ const deliverables = [
     description:
       "Tre livelli dichiarati, così decidi con ordine e senza sorprese.",
   },
-];
+]);
 
-const processSteps = [
+const processSteps = tr([
   {
     title: "Mi invii il sito",
     description: "L’indirizzo e due righe sul problema che noti.",
@@ -103,9 +106,9 @@ const processSteps = [
     description:
       "Entro 7 giorni lavorativi dalla conferma. Le correzioni, se le vuoi, sono un lavoro separato.",
   },
-];
+]);
 
-const reportExamples = [
+const reportExamples = tr([
   {
     number: "01",
     priority: "Urgente",
@@ -137,25 +140,25 @@ const reportExamples = [
     why: "Dà un’impressione di sito abbandonato, anche se il resto funziona.",
     action: "Aggiornare i due indirizzi. Pochi minuti di lavoro.",
   },
-];
+]);
 
-const included = [
+const included = tr([
   "Analisi delle sei aree, tecnica e manuale",
   "Report PDF con evidenze e screenshot",
   "Problemi ordinati per priorità",
   "Indicazioni operative su cosa correggere",
   "Indicazione su cosa conviene correggere e cosa rifare",
-];
+]);
 
-const excluded = [
+const excluded = tr([
   "L’esecuzione delle correzioni",
   "Restyling o rifacimento del sito",
   "La call finale di presentazione",
   "Garanzie su posizionamento, traffico o vendite",
   "Aree riservate, gestionali e pagine protette",
-];
+]);
 
-const faqItems = [
+const faqItems = tr([
   {
     question: "Devo rifare il sito?",
     answer:
@@ -184,9 +187,9 @@ const faqItems = [
     answer:
       "No, e chi lo garantisce sta semplificando. Ti dico cosa non funziona, perché conta e cosa conviene fare: la decisione resta tua.",
   },
-];
+]);
 
-const serviceJsonLd = {
+const serviceJsonLd = tr({
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Audit del sito",
@@ -206,7 +209,7 @@ const serviceJsonLd = {
     availability: "https://schema.org/InStock",
     url: "https://www.lswebagency.com/contatti?servizio=audit-rapido",
   },
-};
+});
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -221,7 +224,7 @@ const faqJsonLd = {
   })),
 };
 
-const metadata = {
+const metadata = tr({
   title: "Audit del sito: UX, SEO tecnica, performance e accessibilità | LS Web Agency",
   description:
     "Scopri perché il tuo sito non porta richieste. Audit del sito fino a 10 pagine su UX, SEO tecnica, performance e accessibilità, report PDF con priorità e indicazioni operative a 349 €.",
@@ -232,7 +235,7 @@ const metadata = {
     type: "website",
   },
   jsonLd: [serviceJsonLd, faqJsonLd],
-};
+});
 ---
 
 <Layout metadata={metadata}>
@@ -256,23 +259,21 @@ const metadata = {
             >
               <span class="h-2 w-2 bg-gradient-to-br from-primary to-[#5FB8AB]"
               ></span>
-              Audit del sito
+              {t('Audit del sito')}
             </span>
-            <span>UX, SEO tecnica, performance e accessibilità</span>
+            <span>{t('UX, SEO tecnica, performance e accessibilità')}</span>
           </div>
 
           <h1
             class="mt-7 max-w-3xl text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl lg:text-6xl"
           >
-            Il tuo sito non porta richieste? Scopriamo perché.
+            {t('Il tuo sito non porta richieste? Scopriamo perché.')}
           </h1>
 
           <p
             class="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-600 dark:text-slate-300"
           >
-            Analizzo il sito, individuo i problemi reali e li metto in ordine di
-            priorità. Spesso non serve rifarlo da zero: serve sapere da dove
-            partire.
+            {t('Analizzo il sito, individuo i problemi reali e li metto in ordine di priorità. Spesso non serve rifarlo da zero: serve sapere da dove partire.')}
           </p>
 
           <dl
@@ -282,33 +283,33 @@ const metadata = {
               <dt
                 class="text-xs uppercase tracking-wide text-neutral-500 dark:text-slate-400"
               >
-                Prezzo
+                {t('Prezzo')}
               </dt>
               <dd class="mt-1 text-2xl font-extrabold">349 €</dd>
               <dd class="text-sm text-neutral-500 dark:text-slate-400">
-                IVA non applicata
+                {t('IVA non applicata')}
               </dd>
             </div>
             <div>
               <dt
                 class="text-xs uppercase tracking-wide text-neutral-500 dark:text-slate-400"
               >
-                Perimetro
+                {t('Perimetro')}
               </dt>
-              <dd class="mt-1 font-bold">Fino a 10 pagine</dd>
+              <dd class="mt-1 font-bold">{t('Fino a 10 pagine')}</dd>
               <dd class="text-sm text-neutral-500 dark:text-slate-400">
-                Sito pubblico
+                {t('Sito pubblico')}
               </dd>
             </div>
             <div>
               <dt
                 class="text-xs uppercase tracking-wide text-neutral-500 dark:text-slate-400"
               >
-                Consegna
+                {t('Consegna')}
               </dt>
-              <dd class="mt-1 font-bold">7 giorni lavorativi</dd>
+              <dd class="mt-1 font-bold">{t('7 giorni lavorativi')}</dd>
               <dd class="text-sm text-neutral-500 dark:text-slate-400">
-                Dalla conferma
+                {t('Dalla conferma')}
               </dd>
             </div>
           </dl>
@@ -317,7 +318,7 @@ const metadata = {
             class="mt-8 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center"
           >
             <a href={CTA_HREF} class="btn-primary w-full px-7 sm:w-auto">
-              Richiedi l’audit del sito
+              {t('Richiedi l’audit del sito')}
               <Icon
                 name="tabler:arrow-right"
                 class="h-5 w-5"
@@ -328,19 +329,19 @@ const metadata = {
               href="#esempio-report"
               class="btn btn-tertiary self-start text-violet-700 dark:text-violet-200"
             >
-              Vedi un esempio di report
+              {t('Vedi un esempio di report')}
             </a>
           </div>
 
           <p class="mt-5 text-sm text-neutral-500 dark:text-slate-400">
-            Prima verifico il perimetro. Nessun pagamento immediato.
+            {t('Prima verifico il perimetro. Nessun pagamento immediato.')}
           </p>
         </div>
 
         <div
           class="ls-diagnostic-panel relative border border-white/20 bg-[#15181B] p-5 text-white shadow-2xl shadow-fuchsia-950/20 sm:p-7"
           role="img"
-          aria-label="Esempio dimostrativo di analisi con problemi di prestazioni, mobile e SEO ordinati per priorità"
+          aria-label={t('Esempio dimostrativo di analisi con problemi di prestazioni, mobile e SEO ordinati per priorità')}
         >
           <div
             class="flex items-center justify-between gap-4 border-b border-white/15 pb-4"
@@ -350,12 +351,12 @@ const metadata = {
                 <span class="h-2 w-2 bg-slate-500"></span>
                 <span class="h-2 w-2 bg-slate-600"></span>
               </span>
-              <span class="truncate">https://iltuosito.it</span>
+              <span class="truncate">{t('https://iltuosito.it')}</span>
             </div>
             <span
               class="shrink-0 border border-fuchsia-500/60 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-fuchsia-200"
             >
-              In analisi
+              {t('In analisi')}
             </span>
           </div>
 
@@ -366,15 +367,15 @@ const metadata = {
                   <p
                     class="text-xs font-bold uppercase tracking-[0.15em] text-white"
                   >
-                    Prestazioni
+                    {t('Prestazioni')}
                   </p>
                   <p class="mt-2 text-sm text-slate-400">
-                    Immagini pesanti, caricamento lento
+                    {t('Immagini pesanti, caricamento lento')}
                   </p>
                   <p
                     class="mt-2 text-xs font-bold uppercase tracking-wide text-red-300"
                   >
-                    ▲ Urgente
+                    {t('▲ Urgente')}
                   </p>
                 </div>
                 <span
@@ -388,15 +389,15 @@ const metadata = {
                   <p
                     class="text-xs font-bold uppercase tracking-[0.15em] text-white"
                   >
-                    Mobile
+                    {t('Mobile')}
                   </p>
                   <p class="mt-2 text-sm text-slate-400">
-                    CTA poco riconoscibile
+                    {t('CTA poco riconoscibile')}
                   </p>
                   <p
                     class="mt-2 text-xs font-bold uppercase tracking-wide text-red-300"
                   >
-                    ▲ Urgente
+                    {t('▲ Urgente')}
                   </p>
                 </div>
                 <span
@@ -410,15 +411,15 @@ const metadata = {
                   <p
                     class="text-xs font-bold uppercase tracking-[0.15em] text-white"
                   >
-                    SEO
+                    {t('SEO')}
                   </p>
                   <p class="mt-2 text-sm text-slate-400">
-                    Titoli duplicati su tre pagine
+                    {t('Titoli duplicati su tre pagine')}
                   </p>
                   <p
                     class="mt-2 text-xs font-bold uppercase tracking-wide text-amber-300"
                   >
-                    ◆ Importante
+                    {t('◆ Importante')}
                   </p>
                 </div>
                 <span
@@ -432,9 +433,9 @@ const metadata = {
             class="flex flex-col gap-2 border-t border-white/15 pt-4 text-xs text-slate-400 sm:flex-row sm:justify-between"
           >
             <span
-              >Le barre indicano il livello di priorità, non un punteggio.</span
+              >{t('Le barre indicano il livello di priorità, non un punteggio.')}</span
             >
-            <span class="shrink-0">Esempio dimostrativo</span>
+            <span class="shrink-0">{t('Esempio dimostrativo')}</span>
           </div>
         </div>
       </div>
@@ -445,13 +446,12 @@ const metadata = {
   <section class="container mx-auto px-6 py-16 md:py-20">
     <div class="grid gap-7 lg:grid-cols-2 lg:items-end">
       <h2 class="text-3xl font-extrabold tracking-tight md:text-4xl">
-        Quando serve un audit
+        {t('Quando serve un audit')}
       </h2>
       <p
         class="max-w-xl text-lg leading-relaxed text-neutral-600 dark:text-neutral-300"
       >
-        Se riconosci una di queste situazioni, l’analisi ti fa risparmiare tempo
-        e soldi: eviti di rifare parti che funzionano.
+        {t('Se riconosci una di queste situazioni, l’analisi ti fa risparmiare tempo e soldi: eviti di rifare parti che funzionano.')}
       </p>
     </div>
 
@@ -477,13 +477,12 @@ const metadata = {
     <div class="container mx-auto px-6 py-16 md:py-20">
       <div class="max-w-3xl">
         <h2 class="text-3xl font-extrabold tracking-tight md:text-4xl">
-          Cosa analizzo
+          {t('Cosa analizzo')}
         </h2>
         <p
           class="mt-4 text-lg leading-relaxed text-neutral-600 dark:text-neutral-300"
         >
-          Sei aree, con controlli concreti su ciascuna. Analisi del sito
-          pubblico fino a 10 pagine: aree riservate e gestionali sono escluse.
+          {t('Sei aree, con controlli concreti su ciascuna. Analisi del sito pubblico fino a 10 pagine: aree riservate e gestionali sono escluse.')}
         </p>
       </div>
 
@@ -516,20 +515,19 @@ const metadata = {
       <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <h2 class="text-3xl font-extrabold tracking-tight md:text-4xl">
-            Cosa ricevi
+            {t('Cosa ricevi')}
           </h2>
           <p
             class="mt-4 max-w-lg text-lg leading-relaxed text-neutral-600 dark:text-neutral-300"
           >
-            Un documento che puoi leggere tu e usare con chi farà le correzioni,
-            anche se non sono io.
+            {t('Un documento che puoi leggere tu e usare con chi farà le correzioni, anche se non sono io.')}
           </p>
           <div class="mt-8 flex flex-wrap gap-2">
             {
               [
                 "PDF via email",
-                "Entro 7 giorni lavorativi",
-                "Il report è tuo",
+                t("Entro 7 giorni lavorativi"),
+                t("Il report è tuo"),
               ].map((item) => (
                 <span class="border border-violet-200 bg-brand-surface px-3 py-2 text-sm font-semibold text-neutral-700 dark:border-violet-500/30 dark:bg-violet-950/30 dark:text-violet-200">
                   {item}
@@ -567,11 +565,10 @@ const metadata = {
     <div class="container mx-auto px-6 py-16 md:py-20">
       <div class="grid gap-5 lg:grid-cols-2 lg:items-end">
         <h2 class="text-3xl font-extrabold tracking-tight md:text-4xl">
-          Come funziona
+          {t('Come funziona')}
         </h2>
         <p class="text-lg text-neutral-600 dark:text-neutral-300">
-          Quattro passi. Il prezzo e i tempi vengono confermati prima di
-          iniziare.
+          {t('Quattro passi. Il prezzo e i tempi vengono confermati prima di iniziare.')}
         </p>
       </div>
 
@@ -586,7 +583,7 @@ const metadata = {
                 aria-hidden="true"
               />
               <span class="text-sm font-bold text-primary dark:text-violet-300">
-                Passo {index + 1}
+                {t('Passo')} {index + 1}
               </span>
               <h3 class="mt-2 text-lg font-bold">{step.title}</h3>
               <p class="mt-2 leading-relaxed text-neutral-600 dark:text-neutral-300">
@@ -608,15 +605,14 @@ const metadata = {
       <div class="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
           <h2 class="text-3xl font-extrabold tracking-tight md:text-4xl">
-            Un esempio di report
+            {t('Un esempio di report')}
           </h2>
           <p class="mt-4 max-w-3xl text-lg leading-relaxed text-slate-300">
-            Ogni problema è una scheda: cosa succede, perché conta per te, cosa
-            farei. Niente punteggi, niente grafici inutili.
+            {t('Ogni problema è una scheda: cosa succede, perché conta per te, cosa farei. Niente punteggi, niente grafici inutili.')}
           </p>
         </div>
         <p class="text-sm font-semibold text-slate-400">
-          Esempio dimostrativo. I valori non rappresentano dati reali.
+          {t('Esempio dimostrativo. I valori non rappresentano dati reali.')}
         </p>
       </div>
 
@@ -626,7 +622,7 @@ const metadata = {
             <article class="flex h-full flex-col bg-white p-6 text-neutral-900 dark:bg-slate-100">
               <div class="flex items-center justify-between gap-4">
                 <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-[#5FB8AB]">
-                  Problema {item.number}
+                  {t('Problema')} {item.number}
                 </span>
                 <span
                   class:list={[
@@ -640,11 +636,11 @@ const metadata = {
               <h3 class="mt-6 text-xl font-bold leading-snug">{item.title}</h3>
               <div class="mt-6 border-t border-neutral-200 pt-5 text-neutral-600">
                 <p class="leading-relaxed">
-                  <strong class="text-neutral-900">Perché conta:</strong>{" "}
+                  <strong class="text-neutral-900">{t('Perché conta:')}</strong>{" "}
                   {item.why}
                 </p>
                 <p class="mt-4 leading-relaxed">
-                  <strong class="text-neutral-900">Cosa farei:</strong>{" "}
+                  <strong class="text-neutral-900">{t('Cosa farei:')}</strong>{" "}
                   {item.action}
                 </p>
               </div>
@@ -659,7 +655,7 @@ const metadata = {
   <section id="prezzi" class="scroll-mt-24">
     <div class="container mx-auto px-6 py-16 md:py-20">
       <h2 class="text-3xl font-extrabold tracking-tight md:text-4xl">
-        Quanto costa
+        {t('Quanto costa')}
       </h2>
 
       <div
@@ -671,15 +667,14 @@ const metadata = {
           >
             349 <span class="text-2xl">€</span>
           </p>
-          <p class="mt-1 font-bold">IVA non applicata</p>
+          <p class="mt-1 font-bold">{t('IVA non applicata')}</p>
           <p
             class="mt-5 leading-relaxed text-neutral-600 dark:text-neutral-300"
           >
-            Prezzo complessivo per un sito pubblico fino a 10 pagine. Report
-            entro 7 giorni lavorativi dalla conferma del perimetro.
+            {t('Prezzo complessivo per un sito pubblico fino a 10 pagine. Report entro 7 giorni lavorativi dalla conferma del perimetro.')}
           </p>
           <a href={CTA_HREF} class="btn-primary mt-8 w-full px-7 lg:mt-auto">
-            Richiedi l’audit del sito
+            {t('Richiedi l’audit del sito')}
             <Icon
               name="tabler:arrow-right"
               class="h-5 w-5"
@@ -687,8 +682,7 @@ const metadata = {
             />
           </a>
           <p class="mt-4 text-sm text-neutral-500 dark:text-neutral-400">
-            Il pagamento si concorda dopo la conferma. Nessun acquisto
-            immediato.
+            {t('Il pagamento si concorda dopo la conferma. Nessun acquisto immediato.')}
           </p>
         </div>
 
@@ -698,7 +692,7 @@ const metadata = {
           <h3
             class="text-sm font-extrabold uppercase tracking-[0.14em] text-primary dark:text-violet-300"
           >
-            Incluso
+            {t('Incluso')}
           </h3>
           <ul class="mt-5 space-y-3">
             {
@@ -722,7 +716,7 @@ const metadata = {
           <h3
             class="text-sm font-extrabold uppercase tracking-[0.14em] text-red-500"
           >
-            Non incluso
+            {t('Non incluso')}
           </h3>
           <ul class="mt-5 space-y-3">
             {
@@ -741,9 +735,7 @@ const metadata = {
           <p
             class="mt-8 border-t border-neutral-200 pt-5 text-sm leading-relaxed text-neutral-500 dark:border-neutral-800 dark:text-neutral-400"
           >
-            E-commerce, siti multilingua e portali con aree riservate richiedono
-            una valutazione separata: definiamo il perimetro e il costo prima di
-            iniziare.
+            {t('E-commerce, siti multilingua e portali con aree riservate richiedono una valutazione separata: definiamo il perimetro e il costo prima di iniziare.')}
           </p>
         </div>
       </div>
@@ -756,11 +748,10 @@ const metadata = {
       <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <h2 class="text-3xl font-extrabold tracking-tight md:text-4xl">
-            Domande frequenti
+            {t('Domande frequenti')}
           </h2>
           <p class="mt-4 max-w-md text-neutral-600 dark:text-neutral-300">
-            Se manca qualcosa, scrivimelo nella richiesta: rispondo prima di
-            iniziare.
+            {t('Se manca qualcosa, scrivimelo nella richiesta: rispondo prima di iniziare.')}
           </p>
         </div>
 
@@ -795,16 +786,15 @@ const metadata = {
           <h2
             class="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight md:text-5xl"
           >
-            Correggere o rifare? Prima capiamo cosa serve.
+            {t('Correggere o rifare? Prima capiamo cosa serve.')}
           </h2>
           <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
-            Mandami il sito e due righe sul problema. Ti dico cosa non funziona
-            e da dove partire.
+            {t('Mandami il sito e due righe sul problema. Ti dico cosa non funziona e da dove partire.')}
           </p>
         </div>
         <div>
           <a href={CTA_HREF} class="btn-primary w-full px-7">
-            Richiedi l’audit del sito
+            {t('Richiedi l’audit del sito')}
             <Icon
               name="tabler:arrow-right"
               class="h-5 w-5"
@@ -812,8 +802,7 @@ const metadata = {
             />
           </a>
           <p class="mt-4 text-sm text-slate-400">
-            349 € · IVA non applicata · fino a 10 pagine. Verifico il perimetro
-            prima di procedere.
+            {t('349 € · IVA non applicata · fino a 10 pagine. Verifico il perimetro prima di procedere.')}
           </p>
         </div>
       </div>
