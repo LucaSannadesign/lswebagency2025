@@ -87,12 +87,12 @@ const metadata = tr({
     <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Cosa include')}</h2>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {[
-        ['Audit & setup GBP',t('Verifica categorie, NAP, servizi, foto, attributi e policy. Correzione incongruenze.')],
-        ['Ottimizzazioni locale on-page',t('Titoli/H1 locali, schema LocalBusiness, NAP coerente, map embed, pagine sede/servizio.')],
-        ['Strategia contenuti locali',t('Piano post mensili GBP e FAQ locali per catturare ricerche “vicino a me”.')],
-        ['Recensioni & reputazione',t('Template richiesta, risposta e gestione criticità secondo linee guida Google.')],
-        ['Citazioni & directory',t('Short-list directory locali / settoriali ad alto trust.')],
-        ['Tracking & KPI',t('Setup tracciamento click chiamata, indicazioni stradali, UTM e report baseline.')],
+        [t('Audit & setup GBP'),t('Verifica categorie, NAP, servizi, foto, attributi e policy. Correzione incongruenze.')],
+        [t('Ottimizzazioni locale on-page'),t('Titoli/H1 locali, schema LocalBusiness, NAP coerente, map embed, pagine sede/servizio.')],
+        [t('Strategia contenuti locali'),t('Piano post mensili GBP e FAQ locali per catturare ricerche “vicino a me”.')],
+        [t('Recensioni & reputazione'),t('Template richiesta, risposta e gestione criticità secondo linee guida Google.')],
+        [t('Citazioni & directory'),t('Short-list directory locali / settoriali ad alto trust.')],
+        [t('Tracking & KPI'),t('Setup tracciamento click chiamata, indicazioni stradali, UTM e report baseline.')],
       ].map(([t,d]) => (
         <div class="rounded-2xl p-6 bg-gradient-to-b from-neutral-50 to-white dark:from-neutral-900/40 dark:to-neutral-900 ring-1 ring-neutral-200 dark:ring-neutral-800 shadow-sm">
           <div class="mb-2 font-semibold">{t}</div>
@@ -107,10 +107,10 @@ const metadata = tr({
     <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Come lavoriamo')}</h2>
     <div class="grid md:grid-cols-4 gap-4">
       {[
-        ['Onboarding',t('Raccolta accessi GBP, siti e materiali. Obiettivi e zone di interesse.')],
-        ['Setup & correzioni',t('Fix NAP, categorie, servizi, foto, schema. Allineamento directory principali.')],
-        ['Boost contenuti locali',t('Linee guida per pagine/sedi, calendario post GBP, recensioni.')],
-        ['Report & next steps',t('Baseline KPI locali e roadmap 90 giorni.')],
+        [t('Onboarding'),t('Raccolta accessi GBP, siti e materiali. Obiettivi e zone di interesse.')],
+        [t('Setup & correzioni'),t('Fix NAP, categorie, servizi, foto, schema. Allineamento directory principali.')],
+        [t('Boost contenuti locali'),t('Linee guida per pagine/sedi, calendario post GBP, recensioni.')],
+        [t('Report & next steps'),t('Baseline KPI locali e roadmap 90 giorni.')],
       ].map(([title,desc],i)=>(
         <div class="relative rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 shadow-sm">
           <div class="flex items-center gap-2 mb-2">
@@ -210,23 +210,23 @@ const metadata = tr({
     <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('FAQ')}</h2>
     <div class="space-y-3">
       {[
-        ['Quando vedrò i primi risultati?',
+        [t('Quando vedrò i primi risultati?'),
          t('Per la maggior parte delle realtà locali si notano segnali entro 2–6 settimane (più chiamate, richieste indicazioni, crescita delle impressions su Maps). I tempi dipendono da concorrenza e qualità dei materiali.')],
-        ['Cosa vi serve per iniziare?',
+        [t('Cosa vi serve per iniziare?'),
          t('Accesso “Manager” al Google Business Profile, accesso al sito (o al CMS), logo/foto aggiornate, elenco servizi e aree servite. Per multi-sede, un foglio con NAP e categorie per ogni sede.')],
-        ['Non ho una sede aperta al pubblico: posso farlo?',
+        [t('Non ho una sede aperta al pubblico: posso farlo?'),
          t('Sì, per attività “service-area” è possibile verificare il profilo e mostrare solo le aree servite nascondendo l’indirizzo (se le policy lo consentono).')],
-        ['Local SEO è diverso dalla SEO organica?',
+        [t('Local SEO è diverso dalla SEO organica?'),
          t('Sì: il Local SEO lavora su Mappe/Local Pack e segnali di prossimità; la SEO organica lavora sui risultati “classici”. Sono attività complementari.')],
-        ['Quante sedi sono incluse?',
+        [t('Quante sedi sono incluse?'),
          t('Il prezzo di setup si riferisce a 1 sede. Sedi aggiuntive vengono preventivate a parte in base a complessità e volumi.')],
-        ['Cosa include la manutenzione mensile e come si disdice?',
+        [t('Cosa include la manutenzione mensile e come si disdice?'),
          t('Include 1 post/mese su GBP, monitor Local Pack & query principali, mini-report e richieste prioritarie. Le condizioni di disdetta vengono concordate in fase di preventivo.')],
-        ['Serve un contratto lungo?',
+        [t('Serve un contratto lungo?'),
          t('No. Eventuali piani ricorrenti vengono concordati nel preventivo e possono essere interrotti secondo gli accordi stabiliti.')],
-        ['Booster recensioni è compreso nella manutenzione?',
+        [t('Booster recensioni è compreso nella manutenzione?'),
          t('Sì. Se concordi anche la manutenzione non serve valutare a parte il piano Recensioni Booster.')],
-        ['Emettete fattura?',
+        [t('Emettete fattura?'),
          t('Certo. Dopo la conferma del servizio ricevi i dati per la fatturazione; in alternativa puoi indicarli nel form di contatto o di onboarding.')],
       ].map(([q,a]) => (
         <details class="rounded-2xl p-4 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
@@ -263,8 +263,7 @@ const metadata = tr({
   </section>
 
   <!-- JSON-LD: Service + OfferCatalog -->
-  <script type="application/ld+json" is:inline>
-  {
+  <script type="application/ld+json" set:html={JSON.stringify(tr({
     "@context":"https://schema.org",
     "@type":"Service",
     "name":"Local SEO Booster",
@@ -304,6 +303,5 @@ const metadata = tr({
         }
       ]
     }
-  }
-  </script>
+  }))} />
 </Layout>

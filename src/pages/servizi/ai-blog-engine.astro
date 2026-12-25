@@ -125,10 +125,10 @@ const metadata = tr({
     <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Come lavoriamo')}</h2>
     <div class="grid md:grid-cols-4 gap-4">
       {[
-        ['1. Analisi', t('Audit contenuti + mappa topic.')],
-        ['2. Piano', t('Calendario editoriale e brief.')],
-        ['3. Produzione', t('AI assist + revisione editoriale.')],
-        ['4. Pubblicazione', t('Ottimizzazione on-page + report.')],
+        [t('1. Analisi'), t('Audit contenuti + mappa topic.')],
+        [t('2. Piano'), t('Calendario editoriale e brief.')],
+        [t('3. Produzione'), t('AI assist + revisione editoriale.')],
+        [t('4. Pubblicazione'), t('Ottimizzazione on-page + report.')],
       ].map(([t, d]) => (
         <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
           <h3 class="font-semibold">{t}</h3>
@@ -155,13 +155,13 @@ const metadata = tr({
   <!-- JSON-LD -->
   <script
     type="application/ld+json"
-    set:html={JSON.stringify({
+    set:html={JSON.stringify(tr({
       "@context": "https://schema.org",
       "@type": "Service",
       "name": "AI Blog Engine",
       "provider": { "@type": "Organization", "name": "LS Web Agency" },
       "areaServed": "IT",
       "description": "Piano editoriale, brief, stesura assistita dall’AI e revisione umana per contenuti SEO di qualità."
-    })}
+    }))}
   />
 </Layout>

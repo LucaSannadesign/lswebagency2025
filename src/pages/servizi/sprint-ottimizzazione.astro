@@ -132,7 +132,7 @@ const heroImage = tr({
             icon: 'tabler:chart-line',
             title: t('Report performance'),
             items: [
-              'Metriche prima/dopo (Core Web Vitals, velocità)',
+              t('Metriche prima/dopo (Core Web Vitals, velocità)'),
               t('Analisi conversioni e funnel'),
               t('Raccomandazioni prioritarie'),
             ],
@@ -141,7 +141,7 @@ const heroImage = tr({
             icon: 'tabler:settings',
             title: t('Ottimizzazioni implementate'),
             items: [
-              'Fix tecnici e miglioramenti UX',
+              t('Fix tecnici e miglioramenti UX'),
               t('Configurazione tracking e analytics'),
               t('Documentazione interventi'),
             ],
@@ -150,7 +150,7 @@ const heroImage = tr({
             icon: 'tabler:file-text',
             title: t('Piano di miglioramento'),
             items: [
-              'Roadmap priorità future',
+              t('Roadmap priorità future'),
               t('Quick wins identificati'),
               t('Linee guida per il team interno'),
             ],
@@ -289,7 +289,7 @@ const heroImage = tr({
   </section>
 
   <!-- JSON-LD -->
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" set:html={JSON.stringify(tr({
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Sprint di Ottimizzazione',
@@ -305,5 +305,5 @@ const heroImage = tr({
       '@type': 'Offer',
       priceCurrency: 'EUR',
     },
-  })} />
+  }))} />
 </Layout>

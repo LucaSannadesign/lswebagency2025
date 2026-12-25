@@ -141,5 +141,15 @@
   "No. Applichiamo misure tecniche di trasparenza, minimizzazione, accesso e tracciabilità nel perimetro del progetto; le valutazioni legali e privacy specialistiche restano di competenza dei professionisti incaricati dal cliente.": "No. Technical measures for transparency, minimisation, access and traceability are applied within the scope of the project; specialist legal and privacy assessments remain the responsibility of the professionals appointed by the client.",
   "Prima di costruire qualcosa, verifichiamo se vale davvero la pena automatizzarlo.": "Before building anything, let’s check whether it is really worth automating.",
   "Il Fit Score gratuito ti dà una prima risposta. Se il caso regge, il Process Fit Check da 290 € trasforma quella risposta in una decisione operativa.": "The free Fit Score gives you a first answer. If the case holds up, the €290 Process Fit Check turns that answer into an operational decision.",
-  "Calcola l’Automation Fit Score": "Calculate the Automation Fit Score"
+  "Calcola l’Automation Fit Score": "Calculate the Automation Fit Score",
+  "tracciabile": "traceable",
+  "osservabile": "observable",
+  "controllato": "controlled",
+  "Quando non conviene automatizzare?": "When isn’t it worth automating?",
+  "Serve già un CRM?": "Do I already need a CRM?",
+  "L’AI può agire senza approvazione?": "Can AI act without approval?",
+  "Cosa succede se cambia un’API o un modulo del sito?": "What happens if an API or a form on the website changes?",
+  "Resto dipendente da LS Web Agency?": "Will I stay dependent on LS Web Agency?",
+  "È un servizio di compliance AI?": "Is this an AI compliance service?",
+  "/mese": "/month"
 }

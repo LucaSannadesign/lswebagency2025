@@ -24,9 +24,9 @@ const { h } = useT(Astro.url, 'components/ux/PersonalizedCta');
 <script is:inline>
   (function () {
     // Sulle pagine inglesi __lsT traduce testi e link; altrove li restituisce invariati.
-    var translate = function (text) {
+    function translate(text) {
       return window.__lsT ? window.__lsT(text) : text;
-    };
+    }
     var STORAGE_KEY = 'lswa_last_service_interest';
 
     var CTA_BY_SERVICE = {

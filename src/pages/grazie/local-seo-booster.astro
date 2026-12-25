@@ -61,12 +61,10 @@ const wa = import.meta.env.PUBLIC_WHATSAPP_SALES || 'https://wa.me/393403223494?
   </section>
 
   <!-- JSON-LD minimale -->
-  <script type="application/ld+json" is:inline>
-  {
+  <script type="application/ld+json" set:html={JSON.stringify(tr({
     "@context":"https://schema.org",
     "@type":"WebPage",
     "name":"Grazie — Local SEO Booster",
     "description":"Pagina di conferma ordine per Local SEO Booster."
-  }
-  </script>
+  }))} />
 </Layout>

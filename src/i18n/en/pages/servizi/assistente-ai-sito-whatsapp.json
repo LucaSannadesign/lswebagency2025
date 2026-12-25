@@ -62,5 +62,18 @@
   "Vuoi valutare un assistente su sito e WhatsApp?": "Would you like to consider an assistant for your website and WhatsApp?",
   "Raccontaci come gestisci oggi le richieste: dopo la valutazione ricevi una proposta con il perimetro e i prossimi passi.": "Tell me how you handle requests today: after the assessment you receive a proposal with the scope and next steps.",
   "Demo": "Demo",
-  "Valutazione": "Assessment"
+  "Valutazione": "Assessment",
+  "Configurazione": "Configuration",
+  "Integrazione & test": "Integration and testing",
+  "Go-live & tuning": "Go-live and tuning",
+  "L’assistente è multilingua?": "Is the assistant multilingual?",
+  "Come vengono trattati i dati?": "How is data handled?",
+  "Serve WhatsApp Business API?": "Is the WhatsApp Business API needed?",
+  "Quando passa a un umano?": "When does it hand over to a person?",
+  "Cosa include la gestione opzionale?": "What does the optional management include?",
+  "Cosa non fa l’assistente?": "What doesn’t the assistant do?",
+  "Serve un CRM?": "Is a CRM needed?",
+  "Quanto dura l’attivazione?": "How long does activation take?",
+  "Assistente configurato sui contenuti dell’attività: risponde alle domande frequenti, raccoglie le richieste e facilita il passaggio a una persona quando serve. Le risposte automatiche possono essere disponibili in qualsiasi momento; il passaggio e la risposta umana avvengono negli orari concordati.": "An assistant configured on your business’s content: it answers frequently asked questions, collects enquiries and makes it easy to hand over to a person when needed. Automatic replies can be available at any time; handover and human replies take place during the agreed hours.",
+  "In base a regole configurabili: parole chiave, argomenti sensibili o richiesta esplicita dell’utente. La risposta umana avviene negli orari concordati.": "According to configurable rules: keywords, sensitive topics or an explicit request from the user. Human replies take place during the agreed hours."
 }

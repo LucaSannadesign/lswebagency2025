@@ -8,6 +8,8 @@ const { t, h, tr } = useT(Astro.url, 'pages/local/slug');
 
 export const prerender = true;
 
+type Props = Record<string, never>;
+
 /* 1) Pre-generazione rotte statiche */
 export async function getStaticPaths() {
   const entries = await getCollection("cities").catch((): CollectionEntry<"cities">[] => []);
@@ -22,7 +24,7 @@ const all = await getCollection("cities").catch((): CollectionEntry<"cities">[] 
 const entry = all.find((e) => e?.data?.slug === slug);
 const notFound = !entry || entry.data?.published !== true;
 
-const d = entry?.data;
+const d = tr(entry?.data);
 const name = d?.name ?? slug;
 
 /* 3) Metadati */

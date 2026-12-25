@@ -166,9 +166,9 @@ const faqs = tr([
     <h2 class="text-2xl md:text-3xl font-bold mb-6 text-center">{t('Come funziona, in 3 passaggi')}</h2>
     <div class="grid md:grid-cols-3 gap-4">
       {[
-        ['Il paziente fa la sua richiesta', t('Può seguire un breve percorso guidato (poche domande chiare) oppure scrivere un messaggio libero. Nessun modulo lungo o complicato.')],
-        ['Il sistema organizza le informazioni essenziali', t('Le risposte del paziente vengono raccolte in una scheda ordinata, con solo le informazioni utili a capire la richiesta. Niente diagnosi, niente valutazioni cliniche.')],
-        ['La segreteria consulta una scheda protetta e decide come proseguire', t('Lo studio riceve una notifica e accede alla scheda in un ambiente riservato. La decisione su come e quando rispondere resta sempre alle persone dello studio.')],
+        [t('Il paziente fa la sua richiesta'), t('Può seguire un breve percorso guidato (poche domande chiare) oppure scrivere un messaggio libero. Nessun modulo lungo o complicato.')],
+        [t('Il sistema organizza le informazioni essenziali'), t('Le risposte del paziente vengono raccolte in una scheda ordinata, con solo le informazioni utili a capire la richiesta. Niente diagnosi, niente valutazioni cliniche.')],
+        [t('La segreteria consulta una scheda protetta e decide come proseguire'), t('Lo studio riceve una notifica e accede alla scheda in un ambiente riservato. La decisione su come e quando rispondere resta sempre alle persone dello studio.')],
       ].map(([title, desc], i) => (
         <div class="relative rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 shadow-sm">
           <span class="inline-flex w-8 h-8 items-center justify-center rounded-full bg-violet-600 text-white font-bold mb-3">{i + 1}</span>
@@ -350,7 +350,7 @@ const faqs = tr([
   </div>
 
   <!-- JSON-LD: Service + FAQPage + BreadcrumbList -->
-  <script type="application/ld+json" is:inline set:html={JSON.stringify([
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(tr([
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
@@ -379,5 +379,5 @@ const faqs = tr([
         { '@type': 'ListItem', position: 2, name: 'Pre-Accoglienza Digitale', item: 'https://www.lswebagency.com/servizi/pre-accoglienza-digitale' },
       ],
     },
-  ])} />
+  ]))} />
 </Layout>

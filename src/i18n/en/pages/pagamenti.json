@@ -36,5 +36,11 @@
   "Dopo analisi del progetto, preventivo e conferma del servizio. Ti indicheremo il metodo più adatto (bonifico o, se concordato, PayPal/link di pagamento).": "After the project analysis, quote and service confirmation. We will tell you the most suitable method (bank transfer or, if agreed, PayPal/payment link).",
   "Sì. Puoi pagare con bonifico bancario oppure, se concordato, usare la tua carta tramite PayPal come ospite.": "Yes. You can pay by bank transfer or, if agreed, use your card through PayPal as a guest.",
   "Certo. La fattura elettronica viene emessa dopo il pagamento; puoi inviarci i dati in onboarding o via e-mail.": "Of course. The electronic invoice is issued after payment; you can send us your details during onboarding or by email.",
-  "Se attivi un piano con pagamento ricorrente, le condizioni di disdetta vengono concordate in fase di preventivo.": "If you activate a plan with recurring payments, cancellation terms are agreed at the quote stage."
+  "Se attivi un piano con pagamento ricorrente, le condizioni di disdetta vengono concordate in fase di preventivo.": "If you activate a plan with recurring payments, cancellation terms are agreed at the quote stage.",
+  "Quando posso pagare?": "When can I pay?",
+  "Posso pagare senza un conto PayPal?": "Can I pay without a PayPal account?",
+  "Ricevo fattura?": "Do I receive an invoice?",
+  "Come funziona la disdetta dei piani ricorrenti?": "How do I cancel recurring plans?",
+  "Opzioni di pagamento per servizi web": "Payment options for web services",
+  "Bonifico bancario (SEPA)": "Bank transfer (SEPA)"
 }

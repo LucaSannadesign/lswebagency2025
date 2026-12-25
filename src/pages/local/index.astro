@@ -152,7 +152,7 @@ const metadata = tr({
         class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
       >
         {cities.map((c) => {
-          const subtitle = [c.region, c.province].filter(Boolean).join(" · ");
+          const subtitle = [t(c.region), c.province].filter(Boolean).join(" · ");
           return (
             <a
               href={h(`/local/${c.slug}`)}
@@ -180,7 +180,7 @@ const metadata = tr({
   {cities.length > 0 && (
     <script
       type="application/ld+json"
-      set:html={JSON.stringify({
+      set:html={JSON.stringify(tr({
         "@context": "https://schema.org",
         "@type": "ItemList",
         name: "Pagine Local LS Web Agency",
@@ -190,7 +190,7 @@ const metadata = tr({
           url: `/local/${c.slug}`,
           name: c.name,
         })),
-      })}
+      }))}
     />
   )}
 

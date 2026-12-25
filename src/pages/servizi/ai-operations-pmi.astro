@@ -360,12 +360,12 @@ const phases = tr([
     <h2 class="mt-3 text-3xl font-bold tracking-tight md:text-4xl">{t('Le domande che vale la pena chiarire prima.')}</h2>
     <div class="mt-7 space-y-3">
       {[
-        ['Quando non conviene automatizzare?', t('Quando il processo è raro, instabile, privo di dati affidabili o richiede decisioni sensibili difficili da circoscrivere. In questi casi il Fit Check può concludersi con PREPARARE o NO-GO.')],
-        ['Serve già un CRM?', t('No, ma deve esistere una destinazione affidabile per i dati. Se oggi tutto vive in email e fogli incoerenti, può essere necessario sistemare prima la base operativa.')],
-        ['L’AI può agire senza approvazione?', t('Solo sui passaggi a basso rischio, reversibili e già testati. Per il resto usiamo modalità read-only, bozza o approvazione esplicita.')],
-        ['Cosa succede se cambia un’API o un modulo del sito?', t('È uno dei motivi per cui esiste Operations Care: monitoraggio e alert servono a intercettare rotture prima che diventino giorni di lead o dati persi.')],
-        ['Resto dipendente da LS Web Agency?', t('L’obiettivo è il contrario: documentiamo integrazioni, flussi e requisiti operativi. Dove possibile, credenziali e account restano intestati al cliente e definiamo una procedura di handover.')],
-        ['È un servizio di compliance AI?', t('No. Applichiamo misure tecniche di trasparenza, minimizzazione, accesso e tracciabilità nel perimetro del progetto; le valutazioni legali e privacy specialistiche restano di competenza dei professionisti incaricati dal cliente.')],
+        [t('Quando non conviene automatizzare?'), t('Quando il processo è raro, instabile, privo di dati affidabili o richiede decisioni sensibili difficili da circoscrivere. In questi casi il Fit Check può concludersi con PREPARARE o NO-GO.')],
+        [t('Serve già un CRM?'), t('No, ma deve esistere una destinazione affidabile per i dati. Se oggi tutto vive in email e fogli incoerenti, può essere necessario sistemare prima la base operativa.')],
+        [t('L’AI può agire senza approvazione?'), t('Solo sui passaggi a basso rischio, reversibili e già testati. Per il resto usiamo modalità read-only, bozza o approvazione esplicita.')],
+        [t('Cosa succede se cambia un’API o un modulo del sito?'), t('È uno dei motivi per cui esiste Operations Care: monitoraggio e alert servono a intercettare rotture prima che diventino giorni di lead o dati persi.')],
+        [t('Resto dipendente da LS Web Agency?'), t('L’obiettivo è il contrario: documentiamo integrazioni, flussi e requisiti operativi. Dove possibile, credenziali e account restano intestati al cliente e definiamo una procedura di handover.')],
+        [t('È un servizio di compliance AI?'), t('No. Applichiamo misure tecniche di trasparenza, minimizzazione, accesso e tracciabilità nel perimetro del progetto; le valutazioni legali e privacy specialistiche restano di competenza dei professionisti incaricati dal cliente.')],
       ].map(([q, a]) => (
         <details class="group rounded-2xl border border-neutral-200 bg-white p-5 transition open:border-violet-200 open:bg-violet-50/30 dark:border-neutral-800 dark:bg-neutral-900/60 dark:open:border-violet-900 dark:open:bg-violet-950/10">
           <summary class="cursor-pointer list-none font-semibold marker:hidden">{q}<span class="float-right text-violet-500 transition group-open:rotate-45">+</span></summary>

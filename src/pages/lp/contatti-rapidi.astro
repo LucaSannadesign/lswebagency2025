@@ -23,7 +23,7 @@ const metadata = tr({
 });
 
 const PRICE_FROM = '690€';
-const DELIVERY = '7–10 giorni';
+const DELIVERY = t('7–10 giorni');
 
 const CTA_BASE = h('/contatti?servizio=contatti-rapidi');
 const CTA_CALL = `${CTA_BASE}&azione=call`;
@@ -203,7 +203,7 @@ const schema = tr({
 
       <div class="mt-8 grid gap-5 md:grid-cols-4">
         {[
-          { n: '1', t: t('Call di allineamento'), d: '15–20 min: obiettivo, offerta, pubblico, CTA.' },
+          { n: '1', t: t('Call di allineamento'), d: t('15–20 min: obiettivo, offerta, pubblico, CTA.') },
           { n: '2', t: t('Bozza struttura + copy'), d: t('Hero, benefici, prove, obiezioni, CTA.') },
           { n: '3', t: t('Design + sviluppo'), d: t('Layout, componenti, performance e accessibilità base.') },
           { n: '4', t: t('Pubblicazione + tracking'), d: t('Eventi principali e controlli finali.') },

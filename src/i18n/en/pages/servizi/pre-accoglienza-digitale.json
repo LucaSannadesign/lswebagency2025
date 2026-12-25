@@ -120,5 +120,10 @@
   "Vuoi capire dove si perdono o si confondono le richieste dei pazienti?": "Want to know where patient requests get lost or confused?",
   "Partiamo da una valutazione del modo in cui oggi arrivano e vengono gestite le richieste nel tuo studio. Senza impegno: ti restituiamo una lettura chiara e i possibili passi successivi.": "We start with an assessment of how requests arrive and are handled in your practice today. No obligation: you receive a clear reading and the possible next steps.",
   "Parla con una persona": "Talk to a person",
-  "Valuta il flusso": "Assess your flow"
+  "Valuta il flusso": "Assess your flow",
+  "Il paziente fa la sua richiesta": "The patient makes their request",
+  "Il sistema organizza le informazioni essenziali": "The system organises the essential information",
+  "La segreteria consulta una scheda protetta e decide come proseguire": "The front desk opens a protected record and decides how to proceed",
+  "Sistema di pre-accoglienza digitale per il primo contatto paziente": "Digital patient intake system for the first contact",
+  "Sistema di pre-accoglienza digitale che raccoglie le richieste dai canali online dello studio e le organizza in schede protette utili alla segreteria, con supervisione umana e attenzione alla privacy.": "A digital patient intake system that collects requests from the practice’s online channels and organises them into protected records for the front desk, with human supervision and attention to privacy."
 }

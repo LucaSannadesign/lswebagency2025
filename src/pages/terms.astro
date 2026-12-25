@@ -31,7 +31,7 @@ const metadata = tr({
   <!-- JSON-LD -->
   <script
     type="application/ld+json"
-    set:html={JSON.stringify({
+    set:html={JSON.stringify(tr({
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "Termini e Condizioni - LS Web Agency",
@@ -42,7 +42,7 @@ const metadata = tr({
         "name": "LS Web Agency",
         "logo": "https://lswebagency.com/images/logo.png"
       }
-    })}
+    }))}
   />
 
   <section class="container mx-auto px-6 py-12 text-lg text-gray-700 dark:text-gray-300">

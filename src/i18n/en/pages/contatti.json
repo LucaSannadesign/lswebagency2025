@@ -11,7 +11,6 @@
   "Fix Performance & SEO": "Fix Performance & SEO",
   "Social media e advertising": "Social media and advertising",
   "AI e automazioni": "AI and automation",
-  "Pre-Accoglienza Digitale": "Digital Patient Intake",
   "Brand e supporto": "Brand and support",
   "Parliamo del tuo sito | LS Web Agency": "Let’s talk about your website | LS Web Agency",
   "Contattami per capire come rendere il tuo sito più chiaro, più credibile e più utile per ricevere contatti. Lavoro da Sassari e anche da remoto in tutta Italia.": "Get in touch to find out how to make your website clearer, more credible and better at bringing in enquiries. Based in Sassari, Italy, and working remotely.",
@@ -59,5 +58,15 @@
   "Mappa — LS Web Agency, Sassari": "Map — LS Web Agency, Sassari",
   "Apri su Google Maps": "Open in Google Maps",
   "Stai richiedendo informazioni su:": "You are requesting information about:",
-  ". Compila il modulo e ti ricontatterò con disponibilità, tempi e preventivo.": ". Fill in the form and I will contact you with availability, timings and a quote."
+  ". Compila il modulo e ti ricontatterò con disponibilità, tempi e preventivo.": ". Fill in the form and I will contact you with availability, timings and a quote.",
+  "Richiedi disponibilità per l’audit del sito": "Ask about availability for the website audit",
+  "Invia i dati del sito da analizzare. Verificherò la disponibilità e ti confermerò l’avvio dell’audit del sito fino a 10 pagine, su UX, SEO tecnica, performance e accessibilità.": "Send the details of the website to analyse. I will check availability and confirm the start of the website audit: up to 10 pages, covering UX, technical SEO, performance and accessibility.",
+  "Vai al modulo dell’audit": "Go to the audit form",
+  "Stai richiedendo l’": "You are requesting the ",
+  ". Compila il modulo con l’URL e il problema principale: ti confermerò disponibilità e tempi di avvio.": ". Fill in the form with the URL and the main problem: I will confirm availability and start times.",
+  "URL del sito da analizzare": "URL of the website to analyse",
+  "https://www.esempio.it": "https://www.example.com",
+  "Problema principale o obiettivo": "Main problem or goal",
+  "Descrivi il problema più urgente, cosa non sta funzionando o il risultato che vuoi ottenere.": "Describe the most urgent problem, what isn’t working or the result you want to achieve.",
+  "Invia la richiesta per l’audit del sito": "Send the website audit request"
 }

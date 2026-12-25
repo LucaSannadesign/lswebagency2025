@@ -496,11 +496,11 @@ const WHATSAPP =
       <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Come lavoriamo, in pratica')}</h2>
       <div class="grid md:grid-cols-5 gap-4 md:gap-5">
         {[
-          ['Analisi', t('Capire da dove parti, cosa non funziona oggi e quali obiettivi hai sul medio periodo.')],
-          ['Architettura', t('Definire mappa del sito, contenuti e priorità di navigazione.')],
-          ['Design', t('Progettare layout e componenti in linea con il tuo brand e il tuo pubblico.')],
-          ['Sviluppo & test', t('Mettere online il sito, ottimizzare performance e testare su dispositivi reali.')],
-          ['Lancio & supporto', t('Affiancarti nei primi mesi con piccoli aggiustamenti e lettura dei dati.')],
+          [t('Analisi'), t('Capire da dove parti, cosa non funziona oggi e quali obiettivi hai sul medio periodo.')],
+          [t('Architettura'), t('Definire mappa del sito, contenuti e priorità di navigazione.')],
+          [t('Design'), t('Progettare layout e componenti in linea con il tuo brand e il tuo pubblico.')],
+          [t('Sviluppo & test'), t('Mettere online il sito, ottimizzare performance e testare su dispositivi reali.')],
+          [t('Lancio & supporto'), t('Affiancarti nei primi mesi con piccoli aggiustamenti e lettura dei dati.')],
         ].map(([t, d], i) => (
           <div
             class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800
@@ -676,8 +676,7 @@ const WHATSAPP =
   </section>
 
   <!-- JSON-LD: Service + FAQPage (nessun Offer, nessun prezzo, nessun rating) -->
-  <script type="application/ld+json" is:inline>
-  [{
+  <script type="application/ld+json" set:html={JSON.stringify(tr([{
     "@context":"https://schema.org",
     "@type":"Service",
     "name":"Realizzazione siti web a Sassari",
@@ -696,6 +695,5 @@ const WHATSAPP =
       {"@type":"Question","name":"Dopo la pubblicazione posso gestire il sito?","acceptedAnswer":{"@type":"Answer","text":"Sì, se è quello che vuoi. Definiamo prima quali parti devi poter aggiornare in autonomia — testi, immagini, articoli, schede — così il sito viene predisposto di conseguenza e ricevi le indicazioni per usarlo. Se preferisci non occupartene, possiamo concordare che me ne occupi io."}},
       {"@type":"Question","name":"È prevista assistenza dopo la messa online?","acceptedAnswer":{"@type":"Answer","text":"Ogni progetto comprende un periodo di affiancamento per sistemare quanto emerge subito dopo la pubblicazione, con durata e perimetro indicati nel preventivo. La manutenzione continuativa — aggiornamenti, monitoraggio e interventi nel tempo — è una cosa diversa e si concorda a parte."}}
     ]
-  }]
-  </script>
+  }]))} />
 </Layout>

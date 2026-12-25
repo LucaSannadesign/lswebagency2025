@@ -211,7 +211,7 @@ const WHATSAPP = 'https://wa.me/393403223494?text=Ciao%2C%20vorrei%20informazion
           icon: 'tabler:gauge',
           title: t('Performance & velocità'),
           items: [
-            'Ottimizzazione immagini (formato, dimensioni, lazy loading)',
+            t('Ottimizzazione immagini (formato, dimensioni, lazy loading)'),
             t('Pulizia CSS/JS non utilizzati'),
             t('Core Web Vitals (LCP, FID, CLS)'),
             t('Caching e compressione'),
@@ -221,7 +221,7 @@ const WHATSAPP = 'https://wa.me/393403223494?text=Ciao%2C%20vorrei%20informazion
           icon: 'tabler:search',
           title: t('SEO tecnica'),
           items: [
-            'Meta title/description ottimizzate',
+            t('Meta title/description ottimizzate'),
             t('Heading (H1-H6) corretti'),
             t('Canonical, redirect e struttura URL'),
             t('Schema markup base'),
@@ -231,7 +231,7 @@ const WHATSAPP = 'https://wa.me/393403223494?text=Ciao%2C%20vorrei%20informazion
           icon: 'tabler:bug',
           title: t('Stabilità UI & bug'),
           items: [
-            'Bug visivi e layout rotti',
+            t('Bug visivi e layout rotti'),
             t('Dark mode coerente'),
             t('Responsive su mobile'),
             t('Accessibilità base (contrasti, focus)'),
@@ -457,7 +457,7 @@ const WHATSAPP = 'https://wa.me/393403223494?text=Ciao%2C%20vorrei%20informazion
   </section>
 
   <!-- JSON-LD -->
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" set:html={JSON.stringify(tr({
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Fix Performance e SEO',
@@ -473,6 +473,6 @@ const WHATSAPP = 'https://wa.me/393403223494?text=Ciao%2C%20vorrei%20informazion
       priceCurrency: 'EUR',
       price: '399',
     },
-  })} />
+  }))} />
 </Layout>
 

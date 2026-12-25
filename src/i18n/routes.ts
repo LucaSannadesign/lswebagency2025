@@ -112,7 +112,7 @@ export const ROUTES: RoutePair[] = [
   { it: '/portfolio/noi-e-biasi', en: '/en/work/noi-e-biasi', ready: true },
   { it: '/privacy', en: '/en/privacy', ready: true },
   { it: '/cookie', en: '/en/cookies', ready: true },
-  { it: '/terms', en: '/en/terms', ready: true },
+  { it: '/terms', en: '/en/terms', ready: true, noindex: true },
   { it: '/pagamenti', en: '/en/payments', ready: true },
   { it: '/mappa-del-sito', en: '/en/sitemap', ready: true },
   { it: '/lp/contatti-rapidi', en: '/en/lp/quick-contact', ready: true },

@@ -8,7 +8,6 @@
   "Statico: le pagine vengono generate in anticipo e servite come HTML, massimizzando velocità e sicurezza. Headless: WordPress resta il backend di editing; il frontend è separato e costruito con framework moderni, ideale per siti dinamici o con integrazioni.": "Static: pages are generated in advance and served as HTML, maximising speed and security. Headless: WordPress remains the editing backend; the front end is separate and built with modern frameworks, ideal for dynamic websites or those with integrations.",
   "Perdo l’editor di WordPress?": "Will I lose the WordPress editor?",
   "No. Mantieni WordPress per scrivere e gestire i contenuti. In fase di pubblicazione, il sito viene generato e distribuito come statico (o servito da un frontend headless).": "No. You keep WordPress to write and manage content. On publishing, the website is generated and distributed as static (or served by a headless front end).",
-  "La SEO migliora davvero?": "Does SEO really improve?",
   "Sì, perché aumentano velocità e stabilità. Curando redirect 301, sitemap, canonical e structured data, l’indicizzazione rimane corretta e spesso le metriche Core Web Vitals migliorano.": "Yes, because speed and stability increase. With care over 301 redirects, sitemap, canonicals and structured data, indexing remains correct and Core Web Vitals often improve.",
   "Posso fare e-commerce?": "Can I run an online shop?",
   "È possibile con approccio headless (ad es. WooCommerce headless o servizi esterni). Valutiamo insieme pro e contro in base al catalogo e ai flussi di checkout.": "It is possible with a headless approach (e.g. headless WooCommerce or external services). We weigh the pros and cons together, based on your catalogue and checkout flows.",
@@ -65,5 +64,9 @@
   "Vuoi alleggerire e velocizzare il tuo sito WordPress?": "Want to make your WordPress website lighter and faster?",
   "Parliamone: valutiamo statico o headless in base a obiettivi, budget e roadmap.": "Let’s talk about it: we consider static or headless based on goals, budget and roadmap.",
   "Richiedi una consulenza gratuita": "Request a free consultation",
-  "Scopri l’ottimizzazione SEO": "Discover SEO optimisation"
+  "Scopri l’ottimizzazione SEO": "Discover SEO optimisation",
+  "statiche": "static",
+  "headless": "headless",
+  "statica": "static",
+  "o": "or"
 }

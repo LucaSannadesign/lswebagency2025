@@ -195,7 +195,7 @@ const WHATSAPP = 'https://wa.me/393403223494?text=Ciao%2C%20vorrei%20informazion
 
       <div class="grid md:grid-cols-4 gap-4">
         {[
-          { n: '1', title: t('Call di allineamento'), desc: '15-20 min: obiettivo, offerta, pubblico, CTA principale.' },
+          { n: '1', title: t('Call di allineamento'), desc: t('15-20 min: obiettivo, offerta, pubblico, CTA principale.') },
           { n: '2', title: t('Bozza struttura + copy'), desc: t('Hero, benefici, prove, obiezioni, CTA. Revisione rapida.') },
           { n: '3', title: t('Design + sviluppo'), desc: t('Layout, componenti, performance e accessibilità base.') },
           { n: '4', title: t('Pubblicazione + tracking'), desc: t('Eventi principali configurati e controlli finali.') },
@@ -393,7 +393,7 @@ const WHATSAPP = 'https://wa.me/393403223494?text=Ciao%2C%20vorrei%20informazion
   </section>
 
   <!-- JSON-LD -->
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" set:html={JSON.stringify(tr({
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Landing Page Professionale',
@@ -414,6 +414,6 @@ const WHATSAPP = 'https://wa.me/393403223494?text=Ciao%2C%20vorrei%20informazion
         priceCurrency: 'EUR',
       },
     },
-  })} />
+  }))} />
 </Layout>
 

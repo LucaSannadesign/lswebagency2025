@@ -13,7 +13,6 @@
   "criteri WCAG selezionati": "selected WCAG criteria",
   "✅ Più utenti raggiunti, meno barriere e abbandoni": "✅ More users reached, fewer barriers and drop-offs",
   "✅ Migliorano": "✅ Better",
-  "UX": "UX",
   "e performance": "and performance",
   "✅ Evidenze e priorità chiare su cosa migliorare": "✅ Clear evidence and priorities on what to improve",
   "Come si inserisce nel percorso": "How it fits into the path",
@@ -47,5 +46,11 @@
   "No. Non rilasciamo certificazioni né dichiarazioni legali di conformità. Possiamo fornire materiale tecnico utile a chi redige la dichiarazione di accessibilità.": "No. We do not issue certifications or legal declarations of conformity. We can provide technical material useful to whoever drafts the accessibility statement.",
   "Sì: struttura semantica, testi alternativi e performance migliorano l’indicizzazione e l’esperienza utente.": "Yes: semantic structure, alternative text and performance improve indexing and user experience.",
   "Vuoi sapere se il tuo sito è accessibile?": "Want to know if your website is accessible?",
-  "Parti dalla valutazione iniziale gratuita per indicarci il sito e ricevere un primo orientamento sulle priorità. Non sostituisce l’audit tecnico completo.": "Start with the free initial review: tell us about the website and receive a first indication of priorities. It does not replace the complete technical audit."
+  "Parti dalla valutazione iniziale gratuita per indicarci il sito e ricevere un primo orientamento sulle priorità. Non sostituisce l’audit tecnico completo.": "Start with the free initial review: tell us about the website and receive a first indication of priorities. It does not replace the complete technical audit.",
+  "1. Onboarding": "1. Onboarding",
+  "2. Verifica": "2. Assessment",
+  "3. Remediation": "3. Remediation",
+  "Serve intervenire subito su tutto?": "Do we need to act on everything straight away?",
+  "Quanto dura la verifica?": "How long does the assessment take?",
+  "Rilasciate una certificazione o una dichiarazione di conformità?": "Do you issue a certification or a declaration of conformity?"
 }

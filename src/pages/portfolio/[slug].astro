@@ -23,6 +23,8 @@ const { t, h, tr, locale } = useT(Astro.url, 'pages/portfolio/slug');
 const PORTFOLIO = tr(PORTFOLIO_IT);
 export const prerender = true;
 
+type Props = Record<string, never>;
+
 const toDate = (v: unknown) => (v instanceof Date ? v : typeof v === 'string' && v ? new Date(v) : new Date(0));
 
 export async function getStaticPaths() {

@@ -104,10 +104,10 @@ const metadata = tr({
     <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Come funziona')}</h2>
     <div class="grid md:grid-cols-4 gap-4">
       {[
-        ['Onboarding',t('Invia FAQ reali, link, listino/menu, policy, orari.')],
-        ['Configurazione',t('Creiamo la base di conoscenza e i flussi di inoltro.')],
-        ['Integrazione & test',t('Widget sul sito ed eventuale canale WhatsApp; test su casi reali.')],
-        ['Go-live & tuning',t('Monitoraggio, log e correzioni delle risposte.')],
+        [t('Onboarding'),t('Invia FAQ reali, link, listino/menu, policy, orari.')],
+        [t('Configurazione'),t('Creiamo la base di conoscenza e i flussi di inoltro.')],
+        [t('Integrazione & test'),t('Widget sul sito ed eventuale canale WhatsApp; test su casi reali.')],
+        [t('Go-live & tuning'),t('Monitoraggio, log e correzioni delle risposte.')],
       ].map(([title,desc],i)=>(
         <div class="relative rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 shadow-sm">
           <div class="flex items-center gap-2 mb-2">
@@ -202,14 +202,14 @@ const metadata = tr({
     <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('FAQ')}</h2>
     <div class="space-y-3">
       {[
-        ['L’assistente è multilingua?', t('Può rispondere in più lingue partendo dalle FAQ fornite. Consigliamo comunque una lingua principale.')],
-        ['Come vengono trattati i dati?', t('Il servizio viene configurato applicando minimizzazione dei dati, regole di conservazione e controllo degli accessi. La configurazione definitiva dipende dagli strumenti utilizzati e dai trattamenti del cliente e non costituisce certificazione o consulenza legale.')],
-        ['Serve WhatsApp Business API?', t('Dipende dall’uso: per risposte base può bastare WhatsApp Business. Per automazioni avanzate valutiamo insieme API o piattaforme esterne, con i relativi costi indicati separatamente nel preventivo.')],
-        ['Quando passa a un umano?', t('In base a regole configurabili: parole chiave (es. “reclamo”), argomenti sensibili o richiesta esplicita dell’utente. La risposta umana avviene negli orari concordati.')],
-        ['Cosa include la gestione opzionale?', t('Monitoraggio, piccoli aggiustamenti alle risposte e ai flussi, supporto tecnico standard. Migliorie strutturali o nuovi flussi vengono valutati a parte.')],
-        ['Cosa non fa l’assistente?', t('Non prende decisioni legali o mediche, non gestisce pagamenti diretti in chat né sostituisce il servizio clienti umano in casi complessi.')],
-        ['Serve un CRM?', t('No, non è obbligatorio. Possiamo esportare i log oppure integrare un CRM in seguito, come modulo opzionale.')],
-        ['Quanto dura l’attivazione?', t('Indicativamente 5–10 giorni lavorativi, in base alla qualità delle FAQ e dei materiali forniti.')],
+        [t('L’assistente è multilingua?'), t('Può rispondere in più lingue partendo dalle FAQ fornite. Consigliamo comunque una lingua principale.')],
+        [t('Come vengono trattati i dati?'), t('Il servizio viene configurato applicando minimizzazione dei dati, regole di conservazione e controllo degli accessi. La configurazione definitiva dipende dagli strumenti utilizzati e dai trattamenti del cliente e non costituisce certificazione o consulenza legale.')],
+        [t('Serve WhatsApp Business API?'), t('Dipende dall’uso: per risposte base può bastare WhatsApp Business. Per automazioni avanzate valutiamo insieme API o piattaforme esterne, con i relativi costi indicati separatamente nel preventivo.')],
+        [t('Quando passa a un umano?'), t('In base a regole configurabili: parole chiave (es. “reclamo”), argomenti sensibili o richiesta esplicita dell’utente. La risposta umana avviene negli orari concordati.')],
+        [t('Cosa include la gestione opzionale?'), t('Monitoraggio, piccoli aggiustamenti alle risposte e ai flussi, supporto tecnico standard. Migliorie strutturali o nuovi flussi vengono valutati a parte.')],
+        [t('Cosa non fa l’assistente?'), t('Non prende decisioni legali o mediche, non gestisce pagamenti diretti in chat né sostituisce il servizio clienti umano in casi complessi.')],
+        [t('Serve un CRM?'), t('No, non è obbligatorio. Possiamo esportare i log oppure integrare un CRM in seguito, come modulo opzionale.')],
+        [t('Quanto dura l’attivazione?'), t('Indicativamente 5–10 giorni lavorativi, in base alla qualità delle FAQ e dei materiali forniti.')],
       ].map(([q,a]) => (
         <details class="rounded-2xl p-4 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
           <summary class="font-semibold cursor-pointer">{q}</summary>
@@ -248,8 +248,7 @@ const metadata = tr({
   </div>
 
   <!-- JSON-LD combinato -->
-  <script type="application/ld+json" is:inline>
-  [{
+  <script type="application/ld+json" set:html={JSON.stringify(tr([{
     "@context":"https://schema.org",
     "@type":"Service",
     "name":"Assistente AI per sito e WhatsApp",
@@ -276,6 +275,5 @@ const metadata = tr({
       {"@type":"ListItem","position":1,"name":"Servizi","item":"https://www.lswebagency.com/servizi"},
       {"@type":"ListItem","position":2,"name":"Assistente AI per sito e WhatsApp","item":"https://www.lswebagency.com/servizi/assistente-ai-sito-whatsapp"}
     ]
-  }]
-  </script>
+  }]))} />
 </Layout>

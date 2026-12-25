@@ -130,10 +130,10 @@ const metadata = tr({
     <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Domande frequenti')}</h2>
     <div class="space-y-3">
       {[
-        ["Quando posso pagare?",t("Dopo analisi del progetto, preventivo e conferma del servizio. Ti indicheremo il metodo più adatto (bonifico o, se concordato, PayPal/link di pagamento).")],
-        ["Posso pagare senza un conto PayPal?",t("Sì. Puoi pagare con bonifico bancario oppure, se concordato, usare la tua carta tramite PayPal come ospite.")],
-        ["Ricevo fattura?",t("Certo. La fattura elettronica viene emessa dopo il pagamento; puoi inviarci i dati in onboarding o via e-mail.")],
-        ["Come funziona la disdetta dei piani ricorrenti?",t("Se attivi un piano con pagamento ricorrente, le condizioni di disdetta vengono concordate in fase di preventivo.")]
+        [t("Quando posso pagare?"),t("Dopo analisi del progetto, preventivo e conferma del servizio. Ti indicheremo il metodo più adatto (bonifico o, se concordato, PayPal/link di pagamento).")],
+        [t("Posso pagare senza un conto PayPal?"),t("Sì. Puoi pagare con bonifico bancario oppure, se concordato, usare la tua carta tramite PayPal come ospite.")],
+        [t("Ricevo fattura?"),t("Certo. La fattura elettronica viene emessa dopo il pagamento; puoi inviarci i dati in onboarding o via e-mail.")],
+        [t("Come funziona la disdetta dei piani ricorrenti?"),t("Se attivi un piano con pagamento ricorrente, le condizioni di disdetta vengono concordate in fase di preventivo.")]
       ].map(([q,a]) => (
         <details class="rounded-2xl p-4 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
           <summary class="font-semibold cursor-pointer">{q}</summary>
@@ -144,8 +144,7 @@ const metadata = tr({
   </section>
 
   <!-- JSON-LD (Payment methods + BankAccount) -->
-  <script type="application/ld+json" is:inline>
-  {
+  <script type="application/ld+json" set:html={JSON.stringify(tr({
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Metodi di pagamento",
@@ -162,6 +161,5 @@ const metadata = tr({
         {"@type":"PropertyValue","name":"BIC/SWIFT","value":"UNCRITMMXXX"}
       ]
     }
-  }
-  </script>
+  }))} />
 </Layout>

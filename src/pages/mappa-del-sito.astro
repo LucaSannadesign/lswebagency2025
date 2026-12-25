@@ -1,12 +1,13 @@
 ---
 import Layout from '@/layouts/PageLayout.astro';
 import { fetchPosts } from '@/utils/blog';
+import { getPortfolio, portfolioBase } from '@/data/c3/portfolio-archive';
 import { getPermalink } from '@/utils/permalinks';
 import { getCollection } from 'astro:content';
 import { PRACTICES as PRACTICES_IT, SECONDARY as SECONDARY_IT } from '@/data/c3/services';
 import { useT } from '@/i18n/t';
 
-const { t, h, tr } = useT(Astro.url, 'pages/mappa-del-sito');
+const { locale, t, h, tr } = useT(Astro.url, 'pages/mappa-del-sito');
 const PRACTICES = tr(PRACTICES_IT);
 const SECONDARY = tr(SECONDARY_IT);
 
@@ -21,8 +22,8 @@ const normalizeEntrySlug = (entry: any) =>
     .toLowerCase();
 
 /* ---------------- Dati dinamici ---------------- */
-const posts = await fetchPosts().catch(() => []);
-const portfolioItems = await getCollection('portfolio').catch(() => []);
+const posts = await fetchPosts(locale).catch(() => []);
+const portfolioItems = (await getPortfolio(locale)).all;
 const cities = (await getCollection('cities').catch(() => [])).filter((entry) => entry.data.published === true);
 
 /* ---------------- Pagine statiche ---------------- */
@@ -110,7 +111,7 @@ const metadata = tr({
               const title = (item as any).data?.title ?? (item as any).id;
               return (
                 <li>
-                  <a href={h(`/portfolio/${slug}`)} class="text-primary hover:underline">{title}</a>
+                  <a href={`${portfolioBase(locale)}/${slug}`} class="text-primary hover:underline">{title}</a>
                 </li>
               );
             })}

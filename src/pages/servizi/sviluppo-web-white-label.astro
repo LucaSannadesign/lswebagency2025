@@ -130,7 +130,7 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
 
         <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300 mb-6">
           {[
-            'Fino a 7 sezioni, una lingua',
+            t('Fino a 7 sezioni, una lingua'),
             t('Sviluppo responsive fedele al design desktop e mobile approvato'),
             t('Un form semplice collegato alla destinazione indicata'),
             t('SEO tecnica essenziale'),
@@ -180,7 +180,7 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
         <p class="text-sm font-semibold text-neutral-800 dark:text-neutral-200 mb-2">{t('Il prezzo si applica esclusivamente a:')}</p>
         <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300 mb-4">
           {[
-            'Una landing page',
+            t('Una landing page'),
             t('Massimo 7 sezioni, una lingua'),
             t('Design desktop e mobile approvato'),
             t('Testi e asset definitivi'),
@@ -268,7 +268,7 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
         <h3 class="font-semibold text-lg mb-4">{t('Sempre incluso')}</h3>
         <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
           {[
-            'Codice sorgente consegnato al saldo, nel rispetto delle licenze delle librerie utilizzate',
+            t('Codice sorgente consegnato al saldo, nel rispetto delle licenze delle librerie utilizzate'),
             t('Staging prima del saldo'),
             t('Controllo qualità su responsive, prestazioni e SEO tecnica di base'),
           ].map((item) => (
@@ -285,7 +285,7 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
         <h3 class="font-semibold text-lg mb-4">{t('Materiale necessario')}</h3>
         <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
           {[
-            'Brief (fornisco io la traccia)',
+            t('Brief (fornisco io la traccia)'),
             t('Design definitivo desktop e mobile'),
             t('Testi finali'),
             t('Immagini, asset e font con licenze'),
@@ -305,7 +305,7 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
         <h3 class="font-semibold text-lg mb-4">{t('Non incluso')}</h3>
         <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
           {[
-            'Design da zero',
+            t('Design da zero'),
             t('Copywriting'),
             t('Backend personalizzato'),
             'E-commerce',
@@ -375,11 +375,11 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
   {auditWhiteLabel && (
     <section class="container mx-auto px-6 py-12">
       <div class="max-w-3xl mb-8">
-        <h2 class="text-2xl md:text-3xl font-bold mb-4">{auditWhiteLabel.name}</h2>
+        <h2 class="text-2xl md:text-3xl font-bold mb-4">{t(auditWhiteLabel.name)}</h2>
         <p class="text-neutral-700 dark:text-neutral-300">
           {t('Ricevi un report completo sul sito di un tuo cliente, pronto da consegnare con il tuo marchio. Il rapporto commerciale resta tuo: nessun contatto con il tuo cliente se non concordato, NDA su richiesta.')}
         </p>
-        <p class="mt-4 text-sm font-semibold text-primary dark:text-violet-300">{auditWhiteLabel.priceLabel}</p>
+        <p class="mt-4 text-sm font-semibold text-primary dark:text-violet-300">{t(auditWhiteLabel.priceLabel)}</p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
@@ -387,7 +387,7 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
           <Icon name="tabler:report-search" class="w-8 h-8 text-primary dark:text-violet-400 mb-3" />
           <h3 class="font-semibold text-lg mb-4">{t('Cosa contiene')}</h3>
           <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
-            {['UX', t('SEO tecnica'), t('Performance'), t('Accessibilità')].map((item) => (
+            {[t('UX'), t('SEO tecnica'), t('Performance'), t('Accessibilità')].map((item) => (
               <li class="flex gap-2">
                 <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
                 <span>{item}</span>
@@ -411,7 +411,7 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
           <Icon name="tabler:circle-x" class="w-8 h-8 text-neutral-400 dark:text-neutral-500 mb-3" />
           <h3 class="font-semibold text-lg mb-4">{t('Cosa non include')}</h3>
           <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
-            {['Implementazione delle correzioni', t('Monitoraggio continuo'), t('Rapporti con il cliente finale')].map((item) => (
+            {[t('Implementazione delle correzioni'), t('Monitoraggio continuo'), t('Rapporti con il cliente finale')].map((item) => (
               <li class="flex gap-2">
                 <Icon name="tabler:x" class="w-5 h-5 text-neutral-400 dark:text-neutral-500 shrink-0" />
                 <span>{item}</span>
@@ -426,7 +426,7 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
 
       <p class="mt-6 text-sm text-neutral-600 dark:text-neutral-400">
         <strong class="font-semibold text-neutral-700 dark:text-neutral-300">{t('Perimetro, tempi e formato:')}</strong>{' '}
-        {auditWhiteLabel.note}
+        {t(auditWhiteLabel.note)}
       </p>
     </section>
   )}
@@ -452,7 +452,7 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
         <h3 class="font-semibold text-lg mb-4">{t('La collaborazione funziona se')}</h3>
         <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
           {[
-            'Il design è approvato (o quasi)',
+            t('Il design è approvato (o quasi)'),
             t('C’è un referente unico per i feedback'),
             t('Lavori con strumenti condivisibili (Figma, Git, Drive)'),
             t('Ti serve una consegna con data e prezzo definiti'),
@@ -469,7 +469,7 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
         <h3 class="font-semibold text-lg mb-4">{t('Non è la formula giusta se')}</h3>
         <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
           {[
-            'I materiali non sono definitivi e non vuoi la progettazione UX/UI',
+            t('I materiali non sono definitivi e non vuoi la progettazione UX/UI'),
             t('Lo scope non è delimitabile'),
             t('Serve un backend complesso, un e-commerce o un’app'),
             t('Per gli sprint non è possibile accedere a repository e staging'),
@@ -549,7 +549,7 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
   </section>
 
   <!-- JSON-LD -->
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" set:html={JSON.stringify(tr({
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Sviluppo Web White Label per Agenzie',
@@ -566,5 +566,5 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
       priceCurrency: 'EUR',
       price: '1200',
     },
-  })} />
+  }))} />
 </Layout>

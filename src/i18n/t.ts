@@ -20,7 +20,7 @@ const shared: Dict = Object.assign(
     .map(([, dict]) => dict)
 );
 
-const SITE = 'https://www.lswebagency.com';
+const ORIGIN = /^https:\/\/(www\.)?lswebagency\.com(?=\/|$)/;
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
 
 const sharedPatterns = patternsOf(shared);
@@ -43,7 +43,12 @@ export function useT(url: URL, file: string) {
   /** Un link interno italiano, relativo o assoluto, nella lingua della pagina. */
   const h = <T extends string | undefined>(href: T): T => {
     if (locale === 'it' || !href) return href;
-    if (href.startsWith(SITE)) return (SITE + localizeHref(href.slice(SITE.length) || '/', locale)) as T;
+    const site = href.match(ORIGIN)?.[0];
+    if (site) {
+      const path = href.slice(site.length);
+      // «…com/#organization» identifica l'attività nei dati strutturati: è lo stesso in tutte le lingue.
+      return (path.startsWith('/#') ? href : site + localizeHref(path || '/', locale)) as T;
+    }
     return localizeHref(href, locale) as T;
   };
 

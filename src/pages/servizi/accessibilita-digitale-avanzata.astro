@@ -161,10 +161,10 @@ const metadata = tr({
     <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Come lavoriamo')}</h2>
     <div class="grid md:grid-cols-4 gap-4">
       {[
-        ['1. Onboarding', t('Obiettivi, utenti e tecnologie. Raccolta accessi e pagine critiche.')],
-        ['2. Verifica', t('Verifica rispetto a criteri WCAG 2.2 (A/AA), evidenze prioritizzate e roadmap.')],
-        ['3. Remediation', t('Correzioni visive/semantiche, test con SR e tastiera.')],
-        ['4. Monitoraggio', t('Test periodici e materiale tecnico per la dichiarazione di accessibilità.')],
+        [t('1. Onboarding'), t('Obiettivi, utenti e tecnologie. Raccolta accessi e pagine critiche.')],
+        [t('2. Verifica'), t('Verifica rispetto a criteri WCAG 2.2 (A/AA), evidenze prioritizzate e roadmap.')],
+        [t('3. Remediation'), t('Correzioni visive/semantiche, test con SR e tastiera.')],
+        [t('4. Monitoraggio'), t('Test periodici e materiale tecnico per la dichiarazione di accessibilità.')],
       ].map(([t,d]) => (
         <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
           <h3 class="font-semibold">{t}</h3>
@@ -179,13 +179,13 @@ const metadata = tr({
     <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('FAQ')}</h2>
     <div class="space-y-3">
       {[
-        ['Serve intervenire subito su tutto?',
+        [t('Serve intervenire subito su tutto?'),
          t('No: molte realtà iniziano con gli errori ad alto impatto (contrasti, focus, label, alt) e pianificano il resto.')],
-        ['Quanto dura la verifica?',
+        [t('Quanto dura la verifica?'),
          t('Per siti piccoli 5–10 giorni lavorativi. Per portali/PA dipende da numero di template e complessità.')],
-        ['Rilasciate una certificazione o una dichiarazione di conformità?',
+        [t('Rilasciate una certificazione o una dichiarazione di conformità?'),
          t('No. Non rilasciamo certificazioni né dichiarazioni legali di conformità. Possiamo fornire materiale tecnico utile a chi redige la dichiarazione di accessibilità.')],
-        ['La SEO migliora davvero?',
+        [t('La SEO migliora davvero?'),
          t('Sì: struttura semantica, testi alternativi e performance migliorano l’indicizzazione e l’esperienza utente.')],
       ].map(([q,a]) => (
         <details class="rounded-2xl p-4 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">

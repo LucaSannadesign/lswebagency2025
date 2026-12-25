@@ -692,7 +692,7 @@ const AGENCY = tr({
   <!-- JSON-LD LocalBusiness -->
   <script
     type="application/ld+json"
-    set:html={JSON.stringify({
+    set:html={JSON.stringify(tr({
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
       name: AGENCY.name,
@@ -710,7 +710,7 @@ const AGENCY = tr({
       },
       areaServed: ['Sassari', 'Sardegna', 'Italia'],
       sameAs: AGENCY.sameAs,
-    })}
+    }))}
   />
 
   <!-- Contatti: ingresso animato dal principio della pagina al modulo. -->

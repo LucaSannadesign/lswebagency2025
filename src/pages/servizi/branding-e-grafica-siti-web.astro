@@ -245,11 +245,11 @@ const metadata = tr({
       <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Come lavoriamo, passo dopo passo')}</h2>
       <div class="grid md:grid-cols-5 gap-4 md:gap-5">
         {[
-          ['Brief', t('Capire obiettivi, target, tono e cosa oggi non funziona nella tua immagine.')],
-          ['Moodboard', t('Tradurre la tua idea in palette, stile tipografico e riferimenti condivisi.')],
-          ['Proposte', t('Presentare alcune direzioni grafiche solide, non bozze casuali.')],
-          ['Iterazioni', t('Raffinare insieme la proposta scelta, con revisioni guidate e motivate.')],
-          ['Consegna', t('Organizzare file, formati e guida d’uso, così non resti “bloccato” dopo il progetto.')],
+          [t('Brief'), t('Capire obiettivi, target, tono e cosa oggi non funziona nella tua immagine.')],
+          [t('Moodboard'), t('Tradurre la tua idea in palette, stile tipografico e riferimenti condivisi.')],
+          [t('Proposte'), t('Presentare alcune direzioni grafiche solide, non bozze casuali.')],
+          [t('Iterazioni'), t('Raffinare insieme la proposta scelta, con revisioni guidate e motivate.')],
+          [t('Consegna'), t('Organizzare file, formati e guida d’uso, così non resti “bloccato” dopo il progetto.')],
         ].map(([t, d], i) => (
           <div
             class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800
@@ -388,23 +388,23 @@ const metadata = tr({
       <div class="space-y-3">
         {[
           [
-            'E se ho un budget piccolo?',
+            t('E se ho un budget piccolo?'),
             t('Lo diciamo subito e costruiamo un intervento proporzionato: possiamo partire da una base minima (logo + palette + regole essenziali) e crescere per step. Dopo il primo confronto ricevi un preventivo chiaro, senza sorprese.'),
           ],
           [
-            'Devo per forza rifare tutto da zero?',
+            t('Devo per forza rifare tutto da zero?'),
             t('No. Spesso lavoriamo in restyling: salviamo ciò che funziona del tuo logo attuale e sistemiamo coerenza, colori e tipografia. Valutiamo insieme cosa tenere e cosa cambiare, con calma.'),
           ],
           [
-            'Ricevo i file sorgente?',
+            t('Ricevo i file sorgente?'),
             t('Sì. Ti consegno i file nei formati utili per web e stampa (SVG/AI/PDF + PNG) e ti spiego come passarli a sviluppatori, tipografia o social media manager.'),
           ],
           [
-            'Quanto tempo serve?',
+            t('Quanto tempo serve?'),
             t('Dipende dalla complessità: per una base di identità servono in genere 1–2 settimane, per un brand kit più articolato qualche settimana in più. Ti do sempre una stima realistica prima di iniziare.'),
           ],
           [
-            'Posso vedere qualche caso simile al mio?',
+            t('Posso vedere qualche caso simile al mio?'),
             t('Certo. Nel portfolio trovi alcuni esempi e, se serve, durante la call possiamo concentrarci sui lavori più vicini al tuo settore o alla tua situazione di partenza.'),
           ],
         ].map(([q, a]) => (
@@ -425,8 +425,7 @@ const metadata = tr({
   </section>
 
   <!-- JSON-LD: focus sul servizio, senza catalogo prezzi -->
-  <script type="application/ld+json" is:inline>
-    {
+  <script type="application/ld+json" set:html={JSON.stringify(tr({
       "@context": "https://schema.org",
       "@type": "Service",
       "name": "Branding & Grafica",
@@ -439,6 +438,5 @@ const metadata = tr({
         "@type": "Place",
         "name": "Italia"
       }
-    }
-  </script>
+    }))} />
 </Layout>

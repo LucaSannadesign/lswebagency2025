@@ -40,8 +40,8 @@ test('ogni pagina inglese pronta esiste e ogni pagina inglese esistente è nella
   const files = readdirSync('src/pages/en', { recursive: true })
     .filter((f) => f.endsWith('.astro') && !f.includes('['))
     .map((f) => ('/en/' + f.replace(/\.astro$/, '')).replace(/\/index$/, ''));
-  // Blog e portfolio sono generati da route dinamiche: li verifica la build.
-  for (const path of ready.filter((p) => !/^\/en\/(blog|work|local)\/./.test(p))) {
+  // Blog, portfolio e città nascono da route dinamiche: li verifica il test sulle raccolte.
+  for (const path of ready.filter((p) => !/^\/en\/(blog$|(blog|work|local)\/.)/.test(p))) {
     assert.ok(pageFile(path), `manca la pagina per ${path}`);
   }
   for (const path of files) assert.ok(ready.includes(path), `${path} non è "ready" in routes.ts`);
@@ -99,4 +99,40 @@ test('dizionario condiviso: stesse chiavi e nessun testo inglese vuoto', () => {
     }
   };
   walk(getUi('it'), getUi('en'));
+});
+
+const slugs = (dir) =>
+  readdirSync(dir)
+    .filter((f) => /\.mdx?$/.test(f))
+    .map((f) => [f, read(`${dir}/${f}`).match(/^slug:\s*['"]?([^'"\n]+?)['"]?\s*$/m)?.[1] ?? f.replace(/\.mdx?$/, '')]);
+
+test('articoli e progetti: ogni originale ha la sua versione inglese, con lo slug della mappa', () => {
+  for (const [dir, base] of [
+    ['post', '/en/blog/'],
+    ['portfolio', '/en/work/'],
+  ]) {
+    const en = slugs(`src/content/data/${dir}-en`).map(([, slug]) => base + slug);
+    const expected = ROUTES.filter((r) => r.en.startsWith(base)).map((r) => r.en);
+    assert.deepEqual(en.sort(), expected.sort());
+    assert.equal(en.length, slugs(`src/content/data/${dir}`).length, dir);
+  }
+});
+
+test('ogni testo passato a t() nelle pagine e nei componenti ha una traduzione inglese', () => {
+  const load = (file) => (existsSync(file) ? JSON.parse(read(file)) : {});
+  const shared = Object.assign({}, ...readdirSync('src/i18n/en/shared').map((f) => load(`src/i18n/en/shared/${f}`)));
+  const missing = [];
+  for (const root of ['src/pages', 'src/components']) {
+    for (const f of readdirSync(root, { recursive: true }).filter((f) => f.endsWith('.astro') && !f.startsWith('en/'))) {
+      const source = read(`${root}/${f}`);
+      const name = source.match(/useT\(Astro\.url, '([^']+)'\)/)?.[1];
+      if (!name) continue;
+      const own = load(`src/i18n/en/${name}.json`);
+      for (const [, single, double] of source.matchAll(/\bt\((?:'((?:[^'\\\n]|\\.)+)'|"((?:[^"\\\n]|\\.)+)")\)/g)) {
+        const key = (single ?? double).replace(/\\(.)/g, '$1').replace(/\s+/g, ' ').trim();
+        if (!(key in own) && !(key in shared) && /\p{L}{2}/u.test(key)) missing.push(`${name}: ${key}`);
+      }
+    }
+  }
+  assert.deepEqual(missing, []);
 });

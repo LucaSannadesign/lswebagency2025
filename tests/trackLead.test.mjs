@@ -88,7 +88,11 @@ function scriptFor(path) {
   const script = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)]
     .find((match) => match[1].includes('createLeadTracker'))?.[1];
   assert.ok(script, path);
-  return transformSync(script.replace(/import \{ createLeadTracker \} from '[^']+';/, ''), { loader: 'ts' }).code;
+  // Sulle pagine italiane tc() restituisce il testo così com'è.
+  const body = script
+    .replace(/import \{ createLeadTracker \} from '[^']+';/, '')
+    .replace(/import \{ tc \} from '[^']+';/, 'const tc = (text) => text;');
+  return transformSync(body, { loader: 'ts' }).code;
 }
 
 for (const surface of ['home', 'form_component', 'contatti', 'assistenza']) {
@@ -101,6 +105,7 @@ for (const surface of ['home', 'form_component', 'contatti', 'assistenza']) {
     const redirects = [];
     const elements = new Map([['feedback', new FakeElement()], ['#submit-btn', new FakeElement()]]);
     const document = {
+      documentElement: { lang: 'it' },
       readyState: 'complete',
       querySelector: (q) => q === `form[data-lead-form="${active}"]` ? form : elements.get(q) ?? null,
       querySelectorAll: () => [],
