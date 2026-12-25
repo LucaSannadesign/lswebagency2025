@@ -1,5 +1,9 @@
 # CLAUDE.md — LS Web Agency
 
+@AGENTS.md
+
+Le regole comuni a tutti gli agenti (Git, branch, worktree, concorrenza, riservatezza) sono in `AGENTS.md`, importato qui sopra. Questo file contiene le regole specifiche del progetto.
+
 ## Contesto progetto
 
 Questo repository contiene il sito LS Web Agency, sviluppato con Astro e Tailwind.
