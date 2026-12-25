@@ -100,7 +100,7 @@ function init(root: HTMLElement): () => void {
   // ── Orologio di Sassari nella riga meta della hero ─────────────────────
   const clock = $("[data-c3-clock]");
   if (clock) {
-    const fmtTime = new Intl.DateTimeFormat("it-IT", {
+    const fmtTime = new Intl.DateTimeFormat(document.documentElement.lang === "en" ? "en-GB" : "it-IT", {
       hour: "2-digit",
       minute: "2-digit",
       timeZone: "Europe/Rome",
@@ -360,7 +360,9 @@ function init(root: HTMLElement): () => void {
     root.classList.toggle("is-reduced", reduced);
     motionBtn?.setAttribute("aria-pressed", String(reduced));
     if (motionLabel)
-      motionLabel.textContent = reduced ? ": ridotto" : ": attivo";
+      motionLabel.textContent = reduced
+        ? (motionLabel.dataset.off ?? ": ridotto")
+        : (motionLabel.dataset.on ?? ": attivo");
     setupPin();
     kick();
     hero?.sync();

@@ -36,6 +36,14 @@ export default defineConfig({
   site: 'https://www.lswebagency.com',
   trailingSlash: 'never',
 
+  // Italiano senza prefisso (URL storici), inglese sotto /en. Nessun fallback e nessun
+  // redirect per lingua. Slug tradotti e stato delle pagine: src/i18n/routes.ts.
+  i18n: {
+    locales: ['it', 'en'],
+    defaultLocale: 'it',
+    routing: { prefixDefaultLocale: false },
+  },
+
   integrations: [
     react(),
     tailwind({ applyBaseStyles: false }),

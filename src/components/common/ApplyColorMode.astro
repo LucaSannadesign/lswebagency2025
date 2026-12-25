@@ -10,6 +10,8 @@ import { UI } from 'astrowind:config';
       return;
     }
 
+    // Testi in inglese solo sulle pagine /en (dizionario emesso da Layout).
+    const translate = (text) => window.__lsT?.(text) ?? text;
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const locked = defaultTheme.endsWith(':only');
     const fixed = defaultTheme.replace(':only', '');
@@ -44,14 +46,14 @@ import { UI } from 'astrowind:config';
       const nextHome = { editorial: 'light', light: 'dark', dark: 'editorial' };
       document.querySelectorAll('[data-c3-home-theme]').forEach((button) => {
         const mode = root.dataset.lsHomeTheme;
-        const label = 'Tema home: ' + homeLabels[mode] + '. Passa a ' + homeLabels[nextHome[mode]];
+        const label = translate('Tema home:') + ' ' + translate(homeLabels[mode]) + '. ' + translate('Passa a') + ' ' + translate(homeLabels[nextHome[mode]]);
         button.setAttribute('aria-label', label);
         button.setAttribute('title', label);
       });
 
       document.querySelectorAll('[data-aw-toggle-color-scheme]').forEach((button) => {
         button.setAttribute('aria-pressed', String(dark));
-        button.setAttribute('title', dark ? 'Passa al tema chiaro' : 'Passa al tema scuro');
+        button.setAttribute('title', translate(dark ? 'Passa al tema chiaro' : 'Passa al tema scuro'));
         const input = button.querySelector('input');
         if (input) input.checked = !dark;
       });

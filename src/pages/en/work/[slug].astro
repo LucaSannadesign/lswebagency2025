@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import View from '@/pages/portfolio/[slug].astro';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  return (await getCollection('portfolioEn')).map((e) => ({ params: { slug: e.data.slug } }));
+}
+---
+
+<View />

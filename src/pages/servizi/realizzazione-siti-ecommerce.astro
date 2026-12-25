@@ -5,13 +5,16 @@ import CallToAction from '@/components/widgets/CallToAction.astro';
 
 // ✅ HERO image import (ESM) così conosciamo width/height ed evitiamo CLS
 import ecommerceHero from '@/assets/images/ecommerce-business-online.webp';
+import { useT } from '@/i18n/t';
 
-const metadata = {
+const { t, h, tr } = useT(Astro.url, 'pages/servizi/realizzazione-siti-ecommerce');
+
+const metadata = tr({
   title: 'E-commerce Sassari | Siti per vendere online',
   description:
     'Soluzioni E-commerce scalabili, ottimizzate per SEO e conversioni. Dallo shop essenziale a progetti complessi integrati con gestionale e automazioni.',
   canonical: '/servizi/realizzazione-siti-ecommerce',
-};
+});
 ---
 
 <Layout metadata={metadata}>
@@ -31,32 +34,31 @@ const metadata = {
         <!-- Testo (sx) -->
         <div>
           <p class="mb-2 inline-flex items-center text-xs font-semibold uppercase tracking-wide text-primary/90 dark:text-violet-300">
-            E-commerce • Vendita Online
+            {t('E-commerce • Vendita Online')}
           </p>
 
           <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">
-            <span class="text-neutral-900 dark:text-neutral-100">Realizzazione</span>
+            <span class="text-neutral-900 dark:text-neutral-100">{t('Realizzazione')}</span>
             <span class="ml-2 bg-clip-text supports-[background-clip:text]:text-transparent
                          bg-gradient-to-r from-neutral-900 via-violet-700 to-violet-600
                          dark:from-neutral-100 dark:via-violet-400 dark:to-violet-300">
-              Siti E-commerce a Sassari
+              {t('Siti E-commerce a Sassari')}
             </span>
           </h1>
 
           <p class="mt-4 text-base md:text-lg text-neutral-700 dark:text-neutral-300 max-w-prose">
-            <span class="font-semibold">LS Web Agency</span> sviluppa <strong>soluzioni E-commerce</strong> su misura,
-            <strong> scalabili</strong> e ottimizzate per <strong>SEO</strong> e <strong>conversioni</strong>:
-            dallo shop essenziale ai progetti avanzati con integrazioni e automazioni.
+            <span class="font-semibold">{t('LS Web Agency')}</span> {t('sviluppa')} <strong>{t('soluzioni E-commerce')}</strong> {t('su misura,')}
+            <strong> {t('scalabili')}</strong> {t('e ottimizzate per')} <strong>{t('SEO')}</strong> {t('e')} <strong>{t('conversioni')}</strong>{t(': dallo shop essenziale ai progetti avanzati con integrazioni e automazioni.')}
           </p>
 
           <div class="mt-6 flex flex-wrap gap-3">
             <a href="#pacchetti"
                class="inline-flex items-center justify-center rounded-full px-5 py-3 text-white bg-primary hover:bg-secondary transition">
-              Scopri le soluzioni E-commerce
+              {t('Scopri le soluzioni E-commerce')}
             </a>
-            <a href="/portfolio"
+            <a href={h('/portfolio')}
                class="inline-flex items-center justify-center rounded-full px-5 py-3 ring-1 ring-neutral-300 text-neutral-900 hover:bg-neutral-100 dark:text-neutral-100 dark:ring-neutral-700 dark:hover:bg-neutral-800 transition">
-              Portfolio
+              {t('Portfolio')}
             </a>
           </div>
         </div>
@@ -68,7 +70,7 @@ const metadata = {
                    w-full max-w-[560px] lg:max-w-[600px]">
             <img
               src={ecommerceHero.src}
-              alt="Negozio online e dashboard e-commerce"
+              alt={t('Negozio online e dashboard e-commerce')}
               class="w-full
                      h-[240px] sm:h-[300px] md:h-[340px] lg:h-[380px]
                      object-cover"
@@ -87,24 +89,24 @@ const metadata = {
 
   <!-- COSA OTTIENI -->
   <section class="container mx-auto px-6 py-8">
-    <h2 class="sr-only">Cosa ottieni</h2>
+    <h2 class="sr-only">{t('Cosa ottieni')}</h2>
     <div class="grid md:grid-cols-3 gap-4">
       <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold">Velocità & Stabilità</h3>
+        <h3 class="font-semibold">{t('Velocità & Stabilità')}</h3>
         <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
-          Asset ottimizzati, immagini adattive, caching e CDN per checkout rapido e affidabile.
+          {t('Asset ottimizzati, immagini adattive, caching e CDN per checkout rapido e affidabile.')}
         </p>
       </div>
       <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold">SEO Tecnico & On-Page</h3>
+        <h3 class="font-semibold">{t('SEO Tecnico & On-Page')}</h3>
         <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
-          Architettura, dati strutturati, feed prodotto, schema, paginazioni corrette e logica canonicals.
+          {t('Architettura, dati strutturati, feed prodotto, schema, paginazioni corrette e logica canonicals.')}
         </p>
       </div>
       <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold">Design che converte</h3>
+        <h3 class="font-semibold">{t('Design che converte')}</h3>
         <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
-          UX per ridurre attriti: ricerca, filtri, variant picker, trust & social proof, pagine promo.
+          {t('UX per ridurre attriti: ricerca, filtri, variant picker, trust & social proof, pagine promo.')}
         </p>
       </div>
     </div>
@@ -112,20 +114,20 @@ const metadata = {
     <!-- Core Web Vitals -->
     <div class="grid md:grid-cols-3 gap-4 mt-4">
       <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/40">
-        <h3 class="font-semibold">Core Web Vitals: perché contano</h3>
+        <h3 class="font-semibold">{t('Core Web Vitals: perché contano')}</h3>
         <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
-          Miglioriamo tempi di caricamento, interattività e stabilità visiva: impattano SEO e tassi di conversione.
+          {t('Miglioriamo tempi di caricamento, interattività e stabilità visiva: impattano SEO e tassi di conversione.')}
         </p>
       </div>
       <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/40">
         <p class="text-sm text-neutral-700 dark:text-neutral-300">
-          <strong>LCP ≤ 2.5s</strong> su mobile • <strong>INP ≤ 200ms</strong> • <strong>CLS ≤ 0.10</strong><br/>
-          Audit con Lighthouse/CrUX e remediation mirate.
+          <strong>{t('LCP ≤ 2.5s')}</strong> {t('su mobile •')} <strong>{t('INP ≤ 200ms')}</strong> • <strong>{t('CLS ≤ 0.10')}</strong><br/>
+          {t('Audit con Lighthouse/CrUX e remediation mirate.')}
         </p>
       </div>
       <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/40">
         <p class="text-sm text-neutral-700 dark:text-neutral-300">
-          Code-splitting, immagini ottimizzate, cache headers, HTTP/2, lazy load e prefetch strategici.
+          {t('Code-splitting, immagini ottimizzate, cache headers, HTTP/2, lazy load e prefetch strategici.')}
         </p>
       </div>
     </div>
@@ -133,29 +135,29 @@ const metadata = {
 
   <!-- PACCHETTI -->
   <section id="pacchetti" class="container mx-auto px-6 py-10">
-    <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">Pacchetti E-commerce</h2>
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-8">{t('Pacchetti E-commerce')}</h2>
 
     <div class="grid md:grid-cols-2 gap-6">
       <!-- START -->
       <article class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
-        <h3 class="text-xl font-semibold">E-commerce Start</h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">Per negozi fino a ~100 prodotti.</p>
+        <h3 class="text-xl font-semibold">{t('E-commerce Start')}</h3>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">{t('Per negozi fino a ~100 prodotti.')}</p>
         <ul class="mt-4 space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-          <li>• Tema personalizzato mobile-first</li>
-          <li>• Pagamenti (PayPal/Stripe), spedizioni base</li>
-          <li>• SEO tecnico iniziale + dati strutturati</li>
-          <li>• Integrazione analytics & pixel</li>
-          <li>• Formazione 1h + manuale rapido</li>
+          <li>{t('• Tema personalizzato mobile-first')}</li>
+          <li>{t('• Pagamenti (PayPal/Stripe), spedizioni base')}</li>
+          <li>{t('• SEO tecnico iniziale + dati strutturati')}</li>
+          <li>{t('• Integrazione analytics & pixel')}</li>
+          <li>{t('• Formazione 1h + manuale rapido')}</li>
         </ul>
 
         <!-- CTA -->
         <div class="mt-5 flex flex-col sm:flex-row gap-3 items-start sm:items-center">
-          <a href="/contatti?servizio=ecommerce&pacchetto=start" class="inline-flex justify-center rounded-full px-5 py-3 bg-primary text-white hover:bg-secondary font-semibold">
-            Richiedi un preventivo e-commerce
+          <a href={h('/contatti?servizio=ecommerce&pacchetto=start')} class="inline-flex justify-center rounded-full px-5 py-3 bg-primary text-white hover:bg-secondary font-semibold">
+            {t('Richiedi un preventivo e-commerce')}
           </a>
 
-          <a href="/contatti?servizio=ecommerce" class="inline-flex justify-center rounded-full px-5 py-3 border border-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">
-            Parliamo del tuo e-commerce
+          <a href={h('/contatti?servizio=ecommerce')} class="inline-flex justify-center rounded-full px-5 py-3 border border-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+            {t('Parliamo del tuo e-commerce')}
           </a>
         </div>
       </article>
@@ -164,61 +166,60 @@ const metadata = {
       <article class="relative overflow-hidden rounded-2xl p-6 ring-2 ring-violet-600 dark:ring-violet-500 ring-offset-2 ring-offset-white dark:ring-offset-neutral-900 shadow-lg bg-gradient-to-br from-zinc-50 via-neutral-100 to-zinc-200 dark:from-neutral-900 dark:via-neutral-800 dark:to-neutral-700">
         <div class="flex items-start justify-between h-7">
           <span aria-hidden="true" class="inline-block h-7"></span>
-          <span class="inline-flex text-xs font-semibold px-2.5 py-1 rounded-full bg-primary text-white">Più scelto</span>
+          <span class="inline-flex text-xs font-semibold px-2.5 py-1 rounded-full bg-primary text-white">{t('Più scelto')}</span>
         </div>
-        <h3 class="mt-3 text-xl font-semibold">E-commerce Pro</h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">Per cataloghi complessi e crescita veloce.</p>
+        <h3 class="mt-3 text-xl font-semibold">{t('E-commerce Pro')}</h3>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400 mt-1">{t('Per cataloghi complessi e crescita veloce.')}</p>
         <ul class="mt-4 space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-          <li>• Tutto di Start + UX per AOV e ripetizione d’acquisto</li>
-          <li>• Listini/varianti avanzati, regole spedizione</li>
-          <li>• Automazioni marketing (email/recupero carrelli)</li>
-          <li>• Integrazioni (gestionale/CRM) su richiesta</li>
-          <li>• Supporto e reportistica mensile</li>
+          <li>{t('• Tutto di Start + UX per AOV e ripetizione d’acquisto')}</li>
+          <li>{t('• Listini/varianti avanzati, regole spedizione')}</li>
+          <li>{t('• Automazioni marketing (email/recupero carrelli)')}</li>
+          <li>{t('• Integrazioni (gestionale/CRM) su richiesta')}</li>
+          <li>{t('• Supporto e reportistica mensile')}</li>
         </ul>
 
         <!-- CTA -->
         <div class="mt-5 flex flex-col sm:flex-row gap-3 items-start sm:items-center">
-          <a href="/contatti?servizio=ecommerce&pacchetto=pro" class="inline-flex justify-center rounded-full px-5 py-3 bg-primary text-white hover:bg-secondary font-semibold">
-            Richiedi disponibilità
+          <a href={h('/contatti?servizio=ecommerce&pacchetto=pro')} class="inline-flex justify-center rounded-full px-5 py-3 bg-primary text-white hover:bg-secondary font-semibold">
+            {t('Richiedi disponibilità')}
           </a>
 
-          <a href="/contatti?servizio=ecommerce" class="inline-flex justify-center rounded-full px-5 py-3 border border-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">
-            Parliamo del tuo e-commerce
+          <a href={h('/contatti?servizio=ecommerce')} class="inline-flex justify-center rounded-full px-5 py-3 border border-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+            {t('Parliamo del tuo e-commerce')}
           </a>
         </div>
       </article>
     </div>
 
     <p class="mt-6 max-w-5xl text-sm text-neutral-600 dark:text-neutral-400">
-      Il pagamento viene concordato dopo la conferma del servizio e l'accettazione del preventivo.
+      {t("Il pagamento viene concordato dopo la conferma del servizio e l'accettazione del preventivo.")}
     </p>
   </section>
 
   <!-- TECNOLOGIE & CMS -->
   <section class="container mx-auto px-6 py-10">
-    <h2 class="text-2xl md:text-3xl font-bold mb-6">Tecnologie & CMS</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Tecnologie & CMS')}</h2>
     <p class="text-neutral-600 dark:text-neutral-300 mb-6">
-      Scegliamo lo stack più adatto per contenuti aggiornabili, performance, integrazioni e budget.
-      Specifica sempre tecnologia & CMS nel preventivo.
+      {t('Scegliamo lo stack più adatto per contenuti aggiornabili, performance, integrazioni e budget. Specifica sempre tecnologia & CMS nel preventivo.')}
     </p>
 
     <div class="grid md:grid-cols-3 gap-6">
       <article class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold">WooCommerce (classico/leggero)</h3>
+        <h3 class="font-semibold">{t('WooCommerce (classico/leggero)')}</h3>
         <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
-          Cataloghi flessibili, tassazioni e spedizioni, pagamenti multipli. Hardening e pulizia plugin per massima stabilità.
+          {t('Cataloghi flessibili, tassazioni e spedizioni, pagamenti multipli. Hardening e pulizia plugin per massima stabilità.')}
         </p>
       </article>
       <article class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold">Statica / WordPress Slim</h3>
+        <h3 class="font-semibold">{t('Statica / WordPress Slim')}</h3>
         <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
-          WP come backend + front end statico/headless: velocissimo, sicuro e SEO-friendly. Ideale per volumi medi.
+          {t('WP come backend + front end statico/headless: velocissimo, sicuro e SEO-friendly. Ideale per volumi medi.')}
         </p>
       </article>
       <article class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold">Headless (Astro/Next.js + CMS)</h3>
+        <h3 class="font-semibold">{t('Headless (Astro/Next.js + CMS)')}</h3>
         <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
-          Front end moderno con API (WP/Strapi/Shopify Headless): performance top, scalabilità, integrazioni enterprise.
+          {t('Front end moderno con API (WP/Strapi/Shopify Headless): performance top, scalabilità, integrazioni enterprise.')}
         </p>
       </article>
     </div>
@@ -226,24 +227,24 @@ const metadata = {
 
   <!-- ADD-ON -->
   <section class="container mx-auto px-6 py-8">
-    <h2 class="text-2xl md:text-3xl font-bold mb-6">Add-on consigliati</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Add-on consigliati')}</h2>
     <div class="grid md:grid-cols-3 gap-6">
       <article class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold">Core Web Vitals Express</h3>
+        <h3 class="font-semibold">{t('Core Web Vitals Express')}</h3>
         <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
-          Audit + fix rapidi per LCP/INP/CLS. Migliora SEO e conversione.
+          {t('Audit + fix rapidi per LCP/INP/CLS. Migliora SEO e conversione.')}
         </p>
       </article>
       <article class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold">Local SEO Booster</h3>
+        <h3 class="font-semibold">{t('Local SEO Booster')}</h3>
         <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
-          GBP, Local Pack e recensioni: traffico locale che compra.
+          {t('GBP, Local Pack e recensioni: traffico locale che compra.')}
         </p>
       </article>
       <article class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold">Consent Mode v2 + GA4 Pro</h3>
+        <h3 class="font-semibold">{t('Consent Mode v2 + GA4 Pro')}</h3>
         <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">
-          Tracciamento conforme e dati solidi per decisioni guidate dai KPI.
+          {t('Tracciamento conforme e dati solidi per decisioni guidate dai KPI.')}
         </p>
       </article>
     </div>
@@ -251,58 +252,58 @@ const metadata = {
 
   <!-- COME LAVORIAMO -->
   <section class="container mx-auto px-6 py-10">
-    <h2 class="text-2xl md:text-3xl font-bold mb-6">Come lavoriamo</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Come lavoriamo')}</h2>
     <div class="grid md:grid-cols-4 gap-6">
       <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/40">
-        <h3 class="font-semibold">1) Analisi & piano</h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">Obiettivi, target, inventario, contenuti, baseline performance.</p>
+        <h3 class="font-semibold">{t('1) Analisi & piano')}</h3>
+        <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">{t('Obiettivi, target, inventario, contenuti, baseline performance.')}</p>
       </div>
       <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/40">
-        <h3 class="font-semibold">2) UX & design</h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">Wireframe → UI → componenti riutilizzabili e accessibili.</p>
+        <h3 class="font-semibold">{t('2) UX & design')}</h3>
+        <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">{t('Wireframe → UI → componenti riutilizzabili e accessibili.')}</p>
       </div>
       <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/40">
-        <h3 class="font-semibold">3) Sviluppo & SEO</h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">Build headless/WP Slim, schema, CWV, feed prodotto.</p>
+        <h3 class="font-semibold">{t('3) Sviluppo & SEO')}</h3>
+        <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">{t('Build headless/WP Slim, schema, CWV, feed prodotto.')}</p>
       </div>
       <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/40">
-        <h3 class="font-semibold">4) Lancio & monitor</h3>
-        <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">Test, setup pagamenti/spedizioni, monitoraggio e assistenza.</p>
+        <h3 class="font-semibold">{t('4) Lancio & monitor')}</h3>
+        <p class="text-sm text-neutral-600 dark:text-neutral-300 mt-1">{t('Test, setup pagamenti/spedizioni, monitoraggio e assistenza.')}</p>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
   <section class="container mx-auto px-6 py-10">
-    <h2 class="text-2xl md:text-3xl font-bold mb-4">FAQ</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('FAQ')}</h2>
     <details class="group rounded-xl ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/40 p-4 mb-3">
-      <summary class="cursor-pointer font-medium">Che tecnologie usate? Posso scegliere un CMS?</summary>
+      <summary class="cursor-pointer font-medium">{t('Che tecnologie usate? Posso scegliere un CMS?')}</summary>
       <div class="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
-        WooCommerce, WordPress Slim, Headless (Astro/Next.js) con CMS API (WP/Strapi/Shopify Headless).
+        {t('WooCommerce, WordPress Slim, Headless (Astro/Next.js) con CMS API (WP/Strapi/Shopify Headless).')}
       </div>
     </details>
     <details class="group rounded-xl ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/40 p-4 mb-3">
-      <summary class="cursor-pointer font-medium">In quanto tempo consegnate?</summary>
+      <summary class="cursor-pointer font-medium">{t('In quanto tempo consegnate?')}</summary>
       <div class="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
-        Da 3–5 settimane per Start; Pro e headless 6–10 settimane (in base a catalogo e integrazioni).
+        {t('Da 3–5 settimane per Start; Pro e headless 6–10 settimane (in base a catalogo e integrazioni).')}
       </div>
     </details>
     <details class="group rounded-xl ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/40 p-4 mb-3">
-      <summary class="cursor-pointer font-medium">Posso aggiornare i contenuti da solo?</summary>
+      <summary class="cursor-pointer font-medium">{t('Posso aggiornare i contenuti da solo?')}</summary>
       <div class="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
-        Sì: pannello intuitivo, ruoli e formazione inclusa.
+        {t('Sì: pannello intuitivo, ruoli e formazione inclusa.')}
       </div>
     </details>
     <details class="group rounded-xl ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/40 p-4 mb-3">
-      <summary class="cursor-pointer font-medium">È previsto il posizionamento e la garanzia?</summary>
+      <summary class="cursor-pointer font-medium">{t('È previsto il posizionamento e la garanzia?')}</summary>
       <div class="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
-        L'obiettivo è standard tecnici, UX e performance; per il ranking serve piano SEO continuativo.
+        {t("L'obiettivo è standard tecnici, UX e performance; per il ranking serve piano SEO continuativo.")}
       </div>
     </details>
     <details class="group rounded-xl ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/40 p-4">
-      <summary class="cursor-pointer font-medium">Come gestite il tracciamento dati?</summary>
+      <summary class="cursor-pointer font-medium">{t('Come gestite il tracciamento dati?')}</summary>
       <div class="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
-        Implementiamo Consent Mode v2, GA4, server-side tagging dove utile, e rispettiamo le policy privacy.
+        {t('Implementiamo Consent Mode v2, GA4, server-side tagging dove utile, e rispettiamo le policy privacy.')}
       </div>
     </details>
   </section>
@@ -310,11 +311,11 @@ const metadata = {
  
   <!-- CTA finale -->
   <CallToAction
-    title="Pronto a vendere online con il piede giusto?"
-    subtitle="Ti aiutiamo a scegliere la piattaforma, migrare e partire in sicurezza."
+    title={t('Pronto a vendere online con il piede giusto?')}
+    subtitle={t('Ti aiutiamo a scegliere la piattaforma, migrare e partire in sicurezza.')}
   >
     <span slot="actions">
-      <a href="/contatti" class="btn-primary">Prenota una consulenza</a>
+      <a href={h('/contatti')} class="btn-primary">{t('Prenota una consulenza')}</a>
     </span>
   </CallToAction>
 </Layout>

@@ -5,6 +5,13 @@
  * mappa del sito, preferenze cookie), con la palette grafite.
  */
 import { Icon } from 'astro-icon/components';
+import { localeFromPath, localizeHref } from '@/i18n/routes';
+import { getUi, navText } from '@/i18n/ui';
+
+const locale = localeFromPath(Astro.url.pathname);
+const t = getUi(locale).footer;
+const home = getUi(locale).header.homeLink;
+const h = (href: string) => localizeHref(href, locale);
 
 const NAV_MAIN = [
   { text: 'Home', href: '/' },
@@ -32,12 +39,12 @@ const SOCIAL = [
 <footer class="c3-foot" data-c3-chapter="dark">
   <div class="c3-foot-grid">
     <div class="c3-foot-brand">
-      <a href="/" aria-label="LS Web Agency, torna alla home">
+      <a href={h('/')} aria-label={home}>
         <img src="/images/logo-ls-webdesignagency-2025-bn.svg" alt="" width="190" height="34" loading="lazy" />
         <span class="c3-sr">LS Web Agency</span>
       </a>
-      <p>UX/UI, sviluppo front-end, creative development e SEO locale per professionisti e piccole imprese.</p>
-      <ul class="c3-soc" aria-label="Social e feed">
+      <p>{t.intro}</p>
+      <ul class="c3-soc" aria-label={t.social}>
         {
           SOCIAL.map((s) => (
             <li>
@@ -48,7 +55,7 @@ const SOCIAL = [
           ))
         }
         <li>
-          <a class="c3-icon-btn" href="/rss.xml" rel="alternate" aria-label="Feed RSS del blog">
+          <a class="c3-icon-btn" href={locale === 'en' ? '/en/rss.xml' : '/rss.xml'} rel="alternate" aria-label={t.rss}>
             <Icon name="tabler:rss" class="c3-ico" />
           </a>
         </li>
@@ -56,34 +63,34 @@ const SOCIAL = [
     </div>
 
     <div>
-      <p class="c3-foot-t">Dove siamo</p>
+      <p class="c3-foot-t">{t.where}</p>
       <address>
-        LS Web Agency di <a href="https://www.lucasanna.eu/" target="_blank" rel="noopener noreferrer">Luca Sanna</a><br />
+        LS Web Agency {t.by} <a href="https://www.lucasanna.eu/" target="_blank" rel="noopener noreferrer">Luca Sanna</a><br />
         Via Alcide De Gasperi, 3<br />
-        07100 Sassari, Sardegna, Italia<br />
-        P. IVA: 02929290902
+        {t.city}<br />
+        {t.vat}: 02929290902
       </address>
     </div>
 
-    <nav aria-label="Navigazione footer">
-      <p class="c3-foot-t">Navigazione</p>
+    <nav aria-label={t.nav}>
+      <p class="c3-foot-t">{t.navTitle}</p>
       <ul>
         {
           NAV_MAIN.map((l) => (
             <li>
-              <a href={l.href} {...(l.href === '/blog' ? { 'data-astro-reload': true } : {})}>
-                {l.text}
+              <a href={h(l.href)} {...(l.href === '/blog' ? { 'data-astro-reload': true } : {})}>
+                {navText(l.href, l.text, locale)}
               </a>
             </li>
           ))
         }
       </ul>
-      <p class="c3-foot-t c3-foot-t--sub">Servizi principali</p>
+      <p class="c3-foot-t c3-foot-t--sub">{t.servicesTitle}</p>
       <ul>
         {
           NAV_SERVICES.map((l) => (
             <li>
-              <a href={l.href}>{l.text}</a>
+              <a href={h(l.href)}>{navText(l.href, l.text, locale)}</a>
             </li>
           ))
         }
@@ -91,32 +98,32 @@ const SOCIAL = [
     </nav>
 
     <div>
-      <p class="c3-foot-t">Richiedi una consulenza</p>
-      <p>Hai un progetto web, SEO o AI? Scrivimi per una prima valutazione.</p>
+      <p class="c3-foot-t">{t.contactTitle}</p>
+      <p>{t.contactText}</p>
       <p><a class="c3-foot-mail" href="mailto:info@lswebagency.com">info@lswebagency.com</a></p>
       <ul class="c3-soc">
         <li>
-          <a class="c3-icon-btn" href="https://wa.me/393403223494" aria-label="Scrivici su WhatsApp">
+          <a class="c3-icon-btn" href="https://wa.me/393403223494" aria-label={t.whatsapp}>
             <Icon name="tabler:brand-whatsapp" class="c3-ico" />
           </a>
         </li>
         <li>
-          <a class="c3-icon-btn" href="https://t.me/lswebagency" aria-label="Scrivici su Telegram">
+          <a class="c3-icon-btn" href="https://t.me/lswebagency" aria-label={t.telegram}>
             <Icon name="tabler:brand-telegram" class="c3-ico" />
           </a>
         </li>
       </ul>
-      <a class="c3-btn c3-btn--s c3-foot-cta" href="/contatti">Vai al form contatti</a>
+      <a class="c3-btn c3-btn--s c3-foot-cta" href={h('/contatti')}>{t.cta}</a>
     </div>
   </div>
 
   <div class="c3-foot-bar">
-    <p>© {new Date().getFullYear()} <strong>LS Web Agency</strong>. Tutti i diritti riservati.</p>
-    <nav aria-label="Link legali footer">
-      <a href="/privacy">Privacy & Cookie Policy</a>
-      <a href="/terms">Termini di servizio</a>
-      <a href="/mappa-del-sito">Mappa del sito</a>
-      <button type="button" data-cookie-preferences>Gestisci preferenze cookie</button>
+    <p>© {new Date().getFullYear()} <strong>LS Web Agency</strong>. {t.rights}</p>
+    <nav aria-label={t.legalNav}>
+      <a href={h('/privacy')}>{t.privacy}</a>
+      <a href={h('/terms')}>{t.terms}</a>
+      <a href={h('/mappa-del-sito')}>{t.sitemap}</a>
+      <button type="button" data-cookie-preferences>{t.cookies}</button>
     </nav>
   </div>
 </footer>

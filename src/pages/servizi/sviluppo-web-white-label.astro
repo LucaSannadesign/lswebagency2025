@@ -2,8 +2,11 @@
 import Layout from '@/layouts/PageLayout.astro';
 import { Icon } from 'astro-icon/components';
 import { serviceTier } from '@/config/services';
+import { useT } from '@/i18n/t';
 
-const metadata = {
+const { t, h, tr } = useT(Astro.url, 'pages/servizi/sviluppo-web-white-label');
+
+const metadata = tr({
   title: 'Sviluppo Web White Label per Agenzie | LS Web Agency',
   description:
     'Landing page e piccoli siti in white label per agenzie e studi digitali: scope definito, lavoro asincrono, collaborazione riservata. Il cliente resta tuo.',
@@ -13,9 +16,9 @@ const metadata = {
     url: '/servizi/sviluppo-web-white-label',
     type: 'website',
   },
-};
+});
 
-const CONTACT_URL = '/contatti?servizio=white-label';
+const CONTACT_URL = h('/contatti?servizio=white-label');
 
 // Nome, prezzo e condizioni dell'audit in white label vengono dal catalogo:
 // la pagina non li riscrive. Il fallback non scatta mai finché il livello
@@ -31,47 +34,45 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
       <div class="max-w-3xl">
         <span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold bg-violet-100 text-primary dark:bg-violet-900/40 dark:text-violet-200 ring-1 ring-violet-200/60 dark:ring-violet-700/50">
           <Icon name="tabler:code" class="w-4 h-4" />
-          White label · Per agenzie, studi e software house
+          {t('White label · Per agenzie, studi e software house')}
         </span>
 
         <h1 class="mt-4 text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight">
           <span class="block text-neutral-900 dark:text-white">
-            Sviluppo web white label
+            {t('Sviluppo web white label')}
           </span>
           <span class="block text-primary dark:text-violet-400">
-            per agenzie
+            {t('per agenzie')}
           </span>
         </h1>
 
         <p class="mt-5 text-base md:text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
-          Capacità di sviluppo in più quando la tua agenzia ne ha bisogno.
-          <strong>Il cliente e il progetto restano tuoi.</strong>
+          {t('Capacità di sviluppo in più quando la tua agenzia ne ha bisogno.')}
+          <strong>{t('Il cliente e il progetto restano tuoi.')}</strong>
         </p>
 
         <p class="mt-3 text-base text-neutral-600 dark:text-neutral-300 leading-relaxed">
-          Landing page e piccoli siti sviluppati dai tuoi design approvati, o sprint tecnici delimitati
-          su progetti già avviati. Scope e date per iscritto, lavoro asincrono, nessuna gestione
-          obbligatoria del cliente finale.
+          {t('Landing page e piccoli siti sviluppati dai tuoi design approvati, o sprint tecnici delimitati su progetti già avviati. Scope e date per iscritto, lavoro asincrono, nessuna gestione obbligatoria del cliente finale.')}
         </p>
 
         <div class="mt-8 flex flex-col sm:flex-row gap-3">
           <a href={CONTACT_URL} class="btn-primary inline-flex items-center justify-center px-6 py-3 font-semibold">
-            Invia il progetto da valutare
+            {t('Invia il progetto da valutare')}
           </a>
           <a href="#offerta" class="inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold border border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">
-            Scopri cosa posso sviluppare
+            {t('Scopri cosa posso sviluppare')}
           </a>
         </div>
 
         <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm text-neutral-600 dark:text-neutral-300">
           <div class="rounded-xl px-3 py-2 ring-1 ring-neutral-200 dark:ring-neutral-700 text-center">
-            Verifica di compatibilità gratuita
+            {t('Verifica di compatibilità gratuita')}
           </div>
           <div class="rounded-xl px-3 py-2 ring-1 ring-neutral-200 dark:ring-neutral-700 text-center">
-            Lavoro asincrono
+            {t('Lavoro asincrono')}
           </div>
           <div class="rounded-xl px-3 py-2 ring-1 ring-neutral-200 dark:ring-neutral-700 text-center">
-            Collaborazione riservata
+            {t('Collaborazione riservata')}
           </div>
         </div>
       </div>
@@ -82,22 +83,18 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
   <section class="container mx-auto px-6 py-12">
     <div class="max-w-3xl">
       <h2 class="text-2xl md:text-3xl font-bold mb-4">
-        Il progetto è venduto. La capacità per consegnarlo, oggi, no.
+        {t('Il progetto è venduto. La capacità per consegnarlo, oggi, no.')}
       </h2>
       <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed">
-        Il design è approvato, la data è promessa al cliente, ma il reparto sviluppo è saturo — o non c'è.
-        Assumere per un picco temporaneo non ha senso, e inserire e coordinare da zero nuovi collaboratori
-        richiede proprio il tempo che in quel momento manca.
+        {t("Il design è approvato, la data è promessa al cliente, ma il reparto sviluppo è saturo — o non c'è. Assumere per un picco temporaneo non ha senso, e inserire e coordinare da zero nuovi collaboratori richiede proprio il tempo che in quel momento manca.")}
       </p>
 
       <div class="mt-6 rounded-2xl p-6 bg-neutral-50 dark:bg-neutral-900/40 ring-1 ring-neutral-200 dark:ring-neutral-800">
         <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed">
-          Lavoro come estensione della tua agenzia: tu mantieni il rapporto con il cliente finale,
-          io consegno lo sviluppo. Ogni progetto parte da uno <strong>scope concordato per iscritto</strong>,
-          con prezzo e date definiti; gli aggiornamenti sono scritti, al posto delle riunioni.
+          {t('Lavoro come estensione della tua agenzia: tu mantieni il rapporto con il cliente finale, io consegno lo sviluppo. Ogni progetto parte da uno')} <strong>{t('scope concordato per iscritto')}</strong>{t(', con prezzo e date definiti; gli aggiornamenti sono scritti, al posto delle riunioni.')}
         </p>
         <p class="mt-3 text-neutral-700 dark:text-neutral-300 leading-relaxed">
-          Eventuali confronti tecnici con il tuo cliente avvengono solo se concordati, sempre in modalità white label.
+          {t('Eventuali confronti tecnici con il tuo cliente avvengono solo se concordati, sempre in modalità white label.')}
         </p>
       </div>
     </div>
@@ -106,10 +103,9 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
   <!-- BLOCCO 3 e 4 · OFFERTA PRINCIPALE + PRIMA COLLABORAZIONE -->
   <section id="offerta" class="container mx-auto px-6 py-12 scroll-mt-24">
     <div class="max-w-3xl mb-8">
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">Landing page white label da design pronto</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Landing page white label da design pronto')}</h2>
       <p class="text-neutral-700 dark:text-neutral-300">
-        Il tuo design, sviluppato con precisione: una landing veloce, responsive e pronta per andare online,
-        consegnata con il codice sorgente. La presenti al cliente come lavoro della tua agenzia.
+        {t('Il tuo design, sviluppato con precisione: una landing veloce, responsive e pronta per andare online, consegnata con il codice sorgente. La presenti al cliente come lavoro della tua agenzia.')}
       </p>
     </div>
 
@@ -119,29 +115,29 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
         <div class="flex items-start justify-between gap-4 mb-4">
           <div>
             <span class="inline-flex px-3 py-1 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 text-xs font-semibold">
-              Offerta principale
+              {t('Offerta principale')}
             </span>
-            <h3 class="mt-3 text-xl font-bold">Landing da design pronto</h3>
+            <h3 class="mt-3 text-xl font-bold">{t('Landing da design pronto')}</h3>
             <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-300">
-              Preventivo definito prima di iniziare, in base a complessità e design.
+              {t('Preventivo definito prima di iniziare, in base a complessità e design.')}
             </p>
           </div>
           <div class="text-right">
-            <div class="text-sm text-neutral-500">Da</div>
+            <div class="text-sm text-neutral-500">{t('Da')}</div>
             <div class="text-3xl font-extrabold">1.200€</div>
           </div>
         </div>
 
         <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300 mb-6">
           {[
-            'Fino a 7 sezioni, una lingua',
-            'Sviluppo responsive fedele al design desktop e mobile approvato',
-            'Un form semplice collegato alla destinazione indicata',
-            'SEO tecnica essenziale',
-            'Staging di verifica',
-            'Un giro di revisioni su feedback unificato',
-            'Consegna del codice al saldo',
-            'Deploy standard, se tecnicamente compatibile',
+            t('Fino a 7 sezioni, una lingua'),
+            t('Sviluppo responsive fedele al design desktop e mobile approvato'),
+            t('Un form semplice collegato alla destinazione indicata'),
+            t('SEO tecnica essenziale'),
+            t('Staging di verifica'),
+            t('Un giro di revisioni su feedback unificato'),
+            t('Consegna del codice al saldo'),
+            t('Deploy standard, se tecnicamente compatibile'),
           ].map((item) => (
             <li class="flex gap-2">
               <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
@@ -152,23 +148,23 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
 
         <p class="text-sm text-neutral-600 dark:text-neutral-400 rounded-xl px-3 py-2 ring-1 ring-neutral-200 dark:ring-neutral-700">
           <Icon name="tabler:clock" class="w-4 h-4 inline-block mr-1 -mt-0.5" />
-          Consegna in staging in 5–7 giorni lavorativi dalla ricezione completa di brief, design, testi, asset e accessi.
+          {t('Consegna in staging in 5–7 giorni lavorativi dalla ricezione completa di brief, design, testi, asset e accessi.')}
         </p>
       </article>
 
       <!-- PRIMA COLLABORAZIONE -->
       <article class="rounded-3xl p-7 ring-2 ring-violet-400 dark:ring-violet-600 bg-gradient-to-b from-violet-50/70 to-white/80 dark:from-violet-900/10 dark:to-neutral-900/55 shadow-md relative">
         <span class="absolute -top-3 left-4 text-xs font-semibold px-2 py-1 rounded-full bg-primary text-white">
-          Prima collaborazione
+          {t('Prima collaborazione')}
         </span>
         <div class="flex items-start justify-between gap-4 mb-4">
           <div>
             <span class="inline-flex px-3 py-1 rounded-full bg-primary text-white text-xs font-semibold">
-              White label
+              {t('White label')}
             </span>
-            <h3 class="mt-3 text-xl font-bold">Prima collaborazione white label</h3>
+            <h3 class="mt-3 text-xl font-bold">{t('Prima collaborazione white label')}</h3>
             <p class="mt-1 text-sm text-neutral-600 dark:text-neutral-300">
-              Il 20% in meno rispetto alla tariffa base di 1.200 €.
+              {t('Il 20% in meno rispetto alla tariffa base di 1.200 €.')}
             </p>
           </div>
           <div class="text-right">
@@ -178,20 +174,18 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
         </div>
 
         <p class="text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed mb-4">
-          Affidare a un partner esterno il progetto di un tuo cliente richiede fiducia. Per questo la prima
-          collaborazione con una nuova agenzia ha un prezzo ridotto: un progetto delimitato per verificare
-          metodo, qualità e affidabilità.
+          {t('Affidare a un partner esterno il progetto di un tuo cliente richiede fiducia. Per questo la prima collaborazione con una nuova agenzia ha un prezzo ridotto: un progetto delimitato per verificare metodo, qualità e affidabilità.')}
         </p>
 
-        <p class="text-sm font-semibold text-neutral-800 dark:text-neutral-200 mb-2">Il prezzo si applica esclusivamente a:</p>
+        <p class="text-sm font-semibold text-neutral-800 dark:text-neutral-200 mb-2">{t('Il prezzo si applica esclusivamente a:')}</p>
         <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300 mb-4">
           {[
-            'Una landing page',
-            'Massimo 7 sezioni, una lingua',
-            'Design desktop e mobile approvato',
-            'Testi e asset definitivi',
-            'Un form semplice, nessuna integrazione complessa',
-            'Un giro di revisioni',
+            t('Una landing page'),
+            t('Massimo 7 sezioni, una lingua'),
+            t('Design desktop e mobile approvato'),
+            t('Testi e asset definitivi'),
+            t('Un form semplice, nessuna integrazione complessa'),
+            t('Un giro di revisioni'),
           ].map((item) => (
             <li class="flex gap-2">
               <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
@@ -201,17 +195,17 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
         </ul>
 
         <p class="text-sm text-neutral-600 dark:text-neutral-400">
-          Vale una sola volta per agenzia, dopo la verifica di compatibilità dello scope.
+          {t('Vale una sola volta per agenzia, dopo la verifica di compatibilità dello scope.')}
         </p>
       </article>
     </div>
 
     <div class="mt-8 max-w-5xl">
       <a href={CONTACT_URL} class="btn-primary inline-flex items-center justify-center px-6 py-3 font-semibold">
-        Invia il progetto da valutare
+        {t('Invia il progetto da valutare')}
       </a>
       <p class="mt-4 text-sm text-neutral-600 dark:text-neutral-400">
-        Prezzi senza addebito IVA (regime forfettario). Scope, prezzo e date vengono definiti nel preventivo scritto, prima dell'avvio.
+        {t("Prezzi senza addebito IVA (regime forfettario). Scope, prezzo e date vengono definiti nel preventivo scritto, prima dell'avvio.")}
       </p>
     </div>
   </section>
@@ -220,30 +214,30 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
   <section class="bg-neutral-50 dark:bg-neutral-950/40">
     <div class="container mx-auto px-6 py-12">
       <div class="max-w-3xl mb-8">
-        <h2 class="text-2xl md:text-3xl font-bold mb-4">Come funziona</h2>
+        <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Come funziona')}</h2>
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         {[
           {
             step: '1',
-            title: 'Invio e verifica',
-            desc: 'Mandi il progetto dal form; ti dico gratuitamente se è compatibile.',
+            title: t('Invio e verifica'),
+            desc: t('Mandi il progetto dal form; ti dico gratuitamente se è compatibile.'),
           },
           {
             step: '2',
-            title: 'Preventivo e avvio',
-            desc: 'Scope, prezzo e date per iscritto; acconto del 50% e consegna del materiale completo.',
+            title: t('Preventivo e avvio'),
+            desc: t('Scope, prezzo e date per iscritto; acconto del 50% e consegna del materiale completo.'),
           },
           {
             step: '3',
-            title: 'Sviluppo e staging',
-            desc: 'Sviluppo con aggiornamenti scritti; consegna in staging con controllo qualità.',
+            title: t('Sviluppo e staging'),
+            desc: t('Sviluppo con aggiornamenti scritti; consegna in staging con controllo qualità.'),
           },
           {
             step: '4',
-            title: 'Revisione e consegna',
-            desc: 'Un giro di revisioni su feedback unificato; saldo, consegna del codice e deploy.',
+            title: t('Revisione e consegna'),
+            desc: t('Un giro di revisioni su feedback unificato; saldo, consegna del codice e deploy.'),
           },
         ].map((item) => (
           <article class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50 shadow-sm">
@@ -257,7 +251,7 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
       </div>
 
       <p class="mt-6 text-sm text-neutral-600 dark:text-neutral-400">
-        I tempi partono dalla ricezione completa del materiale: è ciò che rende le date affidabili.
+        {t('I tempi partono dalla ricezione completa del materiale: è ciò che rende le date affidabili.')}
       </p>
     </div>
   </section>
@@ -265,18 +259,18 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
   <!-- BLOCCO 6 · INCLUSO, MATERIALI, ESCLUSIONI -->
   <section class="container mx-auto px-6 py-12">
     <div class="max-w-3xl mb-8">
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">Perimetro chiaro, consegna prevedibile</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Perimetro chiaro, consegna prevedibile')}</h2>
     </div>
 
     <div class="grid md:grid-cols-3 gap-6">
       <article class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50 shadow-sm">
         <Icon name="tabler:package" class="w-8 h-8 text-primary dark:text-violet-400 mb-3" />
-        <h3 class="font-semibold text-lg mb-4">Sempre incluso</h3>
+        <h3 class="font-semibold text-lg mb-4">{t('Sempre incluso')}</h3>
         <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
           {[
-            'Codice sorgente consegnato al saldo, nel rispetto delle licenze delle librerie utilizzate',
-            'Staging prima del saldo',
-            'Controllo qualità su responsive, prestazioni e SEO tecnica di base',
+            t('Codice sorgente consegnato al saldo, nel rispetto delle licenze delle librerie utilizzate'),
+            t('Staging prima del saldo'),
+            t('Controllo qualità su responsive, prestazioni e SEO tecnica di base'),
           ].map((item) => (
             <li class="flex gap-2">
               <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
@@ -288,15 +282,15 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
 
       <article class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50 shadow-sm">
         <Icon name="tabler:list-check" class="w-8 h-8 text-primary dark:text-violet-400 mb-3" />
-        <h3 class="font-semibold text-lg mb-4">Materiale necessario</h3>
+        <h3 class="font-semibold text-lg mb-4">{t('Materiale necessario')}</h3>
         <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
           {[
-            'Brief (fornisco io la traccia)',
-            'Design definitivo desktop e mobile',
-            'Testi finali',
-            'Immagini, asset e font con licenze',
-            'Destinazione del form',
-            'Accessi per il deploy',
+            t('Brief (fornisco io la traccia)'),
+            t('Design definitivo desktop e mobile'),
+            t('Testi finali'),
+            t('Immagini, asset e font con licenze'),
+            t('Destinazione del form'),
+            t('Accessi per il deploy'),
           ].map((item) => (
             <li class="flex gap-2">
               <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
@@ -308,18 +302,18 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
 
       <article class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50 shadow-sm">
         <Icon name="tabler:circle-x" class="w-8 h-8 text-neutral-400 dark:text-neutral-500 mb-3" />
-        <h3 class="font-semibold text-lg mb-4">Non incluso</h3>
+        <h3 class="font-semibold text-lg mb-4">{t('Non incluso')}</h3>
         <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
           {[
-            'Design da zero',
-            'Copywriting',
-            'Backend personalizzato',
+            t('Design da zero'),
+            t('Copywriting'),
+            t('Backend personalizzato'),
             'E-commerce',
-            'Multilingua',
-            'Integrazioni complesse',
-            'Animazioni avanzate',
-            'Gestione continuativa',
-            'Modifiche al design dopo l’avvio',
+            t('Multilingua'),
+            t('Integrazioni complesse'),
+            t('Animazioni avanzate'),
+            t('Gestione continuativa'),
+            t('Modifiche al design dopo l’avvio'),
           ].map((item) => (
             <li class="flex gap-2">
               <Icon name="tabler:x" class="w-5 h-5 text-neutral-400 dark:text-neutral-500 shrink-0" />
@@ -331,7 +325,7 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
     </div>
 
     <p class="mt-6 text-sm text-neutral-600 dark:text-neutral-400">
-      Serve qualcosa fuori elenco? Segnalalo nella richiesta: ti dico subito se e come è gestibile.
+      {t('Serve qualcosa fuori elenco? Segnalalo nella richiesta: ti dico subito se e come è gestibile.')}
     </p>
   </section>
 
@@ -339,9 +333,9 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
   <section class="bg-neutral-50 dark:bg-neutral-950/40">
     <div class="container mx-auto px-6 py-12">
       <div class="max-w-3xl mb-8">
-        <h2 class="text-2xl md:text-3xl font-bold mb-4">Altre modalità di collaborazione</h2>
+        <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Altre modalità di collaborazione')}</h2>
         <p class="text-neutral-700 dark:text-neutral-300">
-          Quando il progetto è più grande di una landing — o è già iniziato.
+          {t('Quando il progetto è più grande di una landing — o è già iniziato.')}
         </p>
       </div>
 
@@ -349,21 +343,21 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
         {[
           {
             icon: 'tabler:files',
-            title: 'Piccolo sito white label',
+            title: t('Piccolo sito white label'),
             price: 'da 2.200 €',
-            desc: 'Fino a 5 pagine dai tuoi design approvati, con la stessa logica della landing: scope scritto, staging, consegna del codice.',
+            desc: t('Fino a 5 pagine dai tuoi design approvati, con la stessa logica della landing: scope scritto, staging, consegna del codice.'),
           },
           {
             icon: 'tabler:tool',
-            title: 'Sprint tecnico white label',
+            title: t('Sprint tecnico white label'),
             price: 'da 600 €',
-            desc: 'Un elenco chiuso di interventi su un progetto esistente: layout, responsive, prestazioni, SEO tecnica. Preventivo solo dopo la verifica del repository.',
+            desc: t('Un elenco chiuso di interventi su un progetto esistente: layout, responsive, prestazioni, SEO tecnica. Preventivo solo dopo la verifica del repository.'),
           },
           {
             icon: 'tabler:palette',
-            title: 'Progettazione UX/UI',
-            price: 'su preventivo',
-            desc: 'Quando il design non è ancora completo: si definisce l’interfaccia prima dello sviluppo.',
+            title: t('Progettazione UX/UI'),
+            price: t('su preventivo'),
+            desc: t('Quando il design non è ancora completo: si definisce l’interfaccia prima dello sviluppo.'),
           },
         ].map((item) => (
           <article class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50 shadow-sm">
@@ -381,20 +375,19 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
   {auditWhiteLabel && (
     <section class="container mx-auto px-6 py-12">
       <div class="max-w-3xl mb-8">
-        <h2 class="text-2xl md:text-3xl font-bold mb-4">{auditWhiteLabel.name}</h2>
+        <h2 class="text-2xl md:text-3xl font-bold mb-4">{t(auditWhiteLabel.name)}</h2>
         <p class="text-neutral-700 dark:text-neutral-300">
-          Ricevi un report completo sul sito di un tuo cliente, pronto da consegnare con il tuo marchio.
-          Il rapporto commerciale resta tuo: nessun contatto con il tuo cliente se non concordato, NDA su richiesta.
+          {t('Ricevi un report completo sul sito di un tuo cliente, pronto da consegnare con il tuo marchio. Il rapporto commerciale resta tuo: nessun contatto con il tuo cliente se non concordato, NDA su richiesta.')}
         </p>
-        <p class="mt-4 text-sm font-semibold text-primary dark:text-violet-300">{auditWhiteLabel.priceLabel}</p>
+        <p class="mt-4 text-sm font-semibold text-primary dark:text-violet-300">{t(auditWhiteLabel.priceLabel)}</p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-6">
         <article class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50 shadow-sm">
           <Icon name="tabler:report-search" class="w-8 h-8 text-primary dark:text-violet-400 mb-3" />
-          <h3 class="font-semibold text-lg mb-4">Cosa contiene</h3>
+          <h3 class="font-semibold text-lg mb-4">{t('Cosa contiene')}</h3>
           <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
-            {['UX', 'SEO tecnica', 'Performance', 'Accessibilità'].map((item) => (
+            {[t('UX'), t('SEO tecnica'), t('Performance'), t('Accessibilità')].map((item) => (
               <li class="flex gap-2">
                 <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
                 <span>{item}</span>
@@ -402,26 +395,23 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
             ))}
           </ul>
           <p class="mt-4 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-            Le priorità sono in ordine di impatto. Ogni problema è documentato con l’evidenza — schermata, URL o riga
-            di codice — e accompagnato dall’indicazione operativa per risolverlo.
+            {t('Le priorità sono in ordine di impatto. Ogni problema è documentato con l’evidenza — schermata, URL o riga di codice — e accompagnato dall’indicazione operativa per risolverlo.')}
           </p>
         </article>
 
         <article class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50 shadow-sm">
           <Icon name="tabler:eye-check" class="w-8 h-8 text-primary dark:text-violet-400 mb-3" />
-          <h3 class="font-semibold text-lg mb-4">Come lavoro</h3>
+          <h3 class="font-semibold text-lg mb-4">{t('Come lavoro')}</h3>
           <p class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-            I controlli automatici sono il punto di partenza, non il prodotto: gli scanner intercettano solo una parte
-            dei problemi di accessibilità. Il resto lo verifico a mano, con test da tastiera e screen reader. È la
-            differenza fra un report generato e un report letto.
+            {t('I controlli automatici sono il punto di partenza, non il prodotto: gli scanner intercettano solo una parte dei problemi di accessibilità. Il resto lo verifico a mano, con test da tastiera e screen reader. È la differenza fra un report generato e un report letto.')}
           </p>
         </article>
 
         <article class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50 shadow-sm">
           <Icon name="tabler:circle-x" class="w-8 h-8 text-neutral-400 dark:text-neutral-500 mb-3" />
-          <h3 class="font-semibold text-lg mb-4">Cosa non include</h3>
+          <h3 class="font-semibold text-lg mb-4">{t('Cosa non include')}</h3>
           <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
-            {['Implementazione delle correzioni', 'Monitoraggio continuo', 'Rapporti con il cliente finale'].map((item) => (
+            {[t('Implementazione delle correzioni'), t('Monitoraggio continuo'), t('Rapporti con il cliente finale')].map((item) => (
               <li class="flex gap-2">
                 <Icon name="tabler:x" class="w-5 h-5 text-neutral-400 dark:text-neutral-500 shrink-0" />
                 <span>{item}</span>
@@ -429,14 +419,14 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
             ))}
           </ul>
           <p class="mt-4 text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed">
-            L’audit indica problemi e priorità: non rilascia certificazioni né dichiarazioni legali di conformità.
+            {t('L’audit indica problemi e priorità: non rilascia certificazioni né dichiarazioni legali di conformità.')}
           </p>
         </article>
       </div>
 
       <p class="mt-6 text-sm text-neutral-600 dark:text-neutral-400">
-        <strong class="font-semibold text-neutral-700 dark:text-neutral-300">Perimetro, tempi e formato:</strong>{' '}
-        {auditWhiteLabel.note}
+        <strong class="font-semibold text-neutral-700 dark:text-neutral-300">{t('Perimetro, tempi e formato:')}</strong>{' '}
+        {t(auditWhiteLabel.note)}
       </p>
     </section>
   )}
@@ -444,31 +434,28 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
   <!-- BLOCCO 8 · CREDIBILITÀ E COMPATIBILITÀ -->
   <section class="container mx-auto px-6 py-12">
     <div class="max-w-3xl mb-8">
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">Il mio standard di consegna è pubblico</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Il mio standard di consegna è pubblico')}</h2>
       <p class="text-neutral-700 dark:text-neutral-300 leading-relaxed">
-        I progetti nel portfolio sono lavori a marchio LS Web Agency: siti e applicazioni reali, online e
-        verificabili, sviluppati con Astro, React, Next.js, HTML, CSS e JavaScript — con form, integrazioni,
-        CRM e dashboard dove il progetto lo richiedeva, e attenzione costante a prestazioni, SEO tecnica e usabilità.
+        {t('I progetti nel portfolio sono lavori a marchio LS Web Agency: siti e applicazioni reali, online e verificabili, sviluppati con Astro, React, Next.js, HTML, CSS e JavaScript — con form, integrazioni, CRM e dashboard dove il progetto lo richiedeva, e attenzione costante a prestazioni, SEO tecnica e usabilità.')}
       </p>
       <p class="mt-3 text-neutral-700 dark:text-neutral-300 leading-relaxed">
-        I lavori realizzati in white label non compaiono: restano riservati e senza attribuzione pubblica,
-        come sarà per il tuo.
+        {t('I lavori realizzati in white label non compaiono: restano riservati e senza attribuzione pubblica, come sarà per il tuo.')}
       </p>
-      <a href="/portfolio" class="mt-5 inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold border border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">
-        Guarda il portfolio
+      <a href={h('/portfolio')} class="mt-5 inline-flex items-center justify-center px-6 py-3 rounded-full font-semibold border border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800">
+        {t('Guarda il portfolio')}
         <Icon name="tabler:arrow-right" class="w-5 h-5 ml-2" />
       </a>
     </div>
 
     <div class="grid md:grid-cols-2 gap-6 max-w-5xl">
       <article class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50 shadow-sm">
-        <h3 class="font-semibold text-lg mb-4">La collaborazione funziona se</h3>
+        <h3 class="font-semibold text-lg mb-4">{t('La collaborazione funziona se')}</h3>
         <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
           {[
-            'Il design è approvato (o quasi)',
-            'C’è un referente unico per i feedback',
-            'Lavori con strumenti condivisibili (Figma, Git, Drive)',
-            'Ti serve una consegna con data e prezzo definiti',
+            t('Il design è approvato (o quasi)'),
+            t('C’è un referente unico per i feedback'),
+            t('Lavori con strumenti condivisibili (Figma, Git, Drive)'),
+            t('Ti serve una consegna con data e prezzo definiti'),
           ].map((item) => (
             <li class="flex gap-2">
               <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
@@ -479,14 +466,14 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
       </article>
 
       <article class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50 shadow-sm">
-        <h3 class="font-semibold text-lg mb-4">Non è la formula giusta se</h3>
+        <h3 class="font-semibold text-lg mb-4">{t('Non è la formula giusta se')}</h3>
         <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
           {[
-            'I materiali non sono definitivi e non vuoi la progettazione UX/UI',
-            'Lo scope non è delimitabile',
-            'Serve un backend complesso, un e-commerce o un’app',
-            'Per gli sprint non è possibile accedere a repository e staging',
-            'Cerchi disponibilità continuativa a ore',
+            t('I materiali non sono definitivi e non vuoi la progettazione UX/UI'),
+            t('Lo scope non è delimitabile'),
+            t('Serve un backend complesso, un e-commerce o un’app'),
+            t('Per gli sprint non è possibile accedere a repository e staging'),
+            t('Cerchi disponibilità continuativa a ore'),
           ].map((item) => (
             <li class="flex gap-2">
               <Icon name="tabler:x" class="w-5 h-5 text-neutral-400 dark:text-neutral-500 shrink-0" />
@@ -498,37 +485,37 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
     </div>
 
     <p class="mt-6 text-sm text-neutral-600 dark:text-neutral-400 max-w-5xl">
-      Nel dubbio, invia comunque il progetto: la verifica di compatibilità serve esattamente a questo.
+      {t('Nel dubbio, invia comunque il progetto: la verifica di compatibilità serve esattamente a questo.')}
     </p>
   </section>
 
   <!-- BLOCCO 9 · FAQ -->
   <section class="container mx-auto px-6 pb-12">
     <div class="max-w-3xl mb-8">
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">Domande frequenti</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Domande frequenti')}</h2>
     </div>
 
     <div class="grid md:grid-cols-2 gap-4 max-w-5xl">
       {[
         {
-          q: 'Il mio cliente saprà che lo sviluppo non è interno?',
-          a: 'La collaborazione è riservata: nessuna attribuzione pubblica, nessun contatto con il tuo cliente se non concordato, NDA su richiesta.',
+          q: t('Il mio cliente saprà che lo sviluppo non è interno?'),
+          a: t('La collaborazione è riservata: nessuna attribuzione pubblica, nessun contatto con il tuo cliente se non concordato, NDA su richiesta.'),
         },
         {
-          q: 'Come gestiamo i feedback del cliente finale?',
-          a: 'Li raccogli tu in un elenco unificato. Il giro di revisioni copre l’aderenza a design e brief; le richieste nuove vengono quotate a parte, e puoi rivenderle al tuo cliente con il tuo margine.',
+          q: t('Come gestiamo i feedback del cliente finale?'),
+          a: t('Li raccogli tu in un elenco unificato. Il giro di revisioni copre l’aderenza a design e brief; le richieste nuove vengono quotate a parte, e puoi rivenderle al tuo cliente con il tuo margine.'),
         },
         {
-          q: 'Di chi è il codice consegnato?',
-          a: 'Il codice sviluppato per il progetto viene consegnato alla tua agenzia dopo il saldo, nel rispetto delle licenze di librerie, font e componenti utilizzati. Non è previsto alcun vincolo di manutenzione continuativa con LS Web Agency.',
+          q: t('Di chi è il codice consegnato?'),
+          a: t('Il codice sviluppato per il progetto viene consegnato alla tua agenzia dopo il saldo, nel rispetto delle licenze di librerie, font e componenti utilizzati. Non è previsto alcun vincolo di manutenzione continuativa con LS Web Agency.'),
         },
         {
-          q: 'Il design non è completo: possiamo lavorare insieme?',
-          a: 'Sì: la progettazione UX/UI si definisce su preventivo, prima dello sviluppo. La formula “da design pronto” richiede un design approvato in versione desktop e mobile.',
+          q: t('Il design non è completo: possiamo lavorare insieme?'),
+          a: t('Sì: la progettazione UX/UI si definisce su preventivo, prima dello sviluppo. La formula “da design pronto” richiede un design approvato in versione desktop e mobile.'),
         },
         {
-          q: 'Perché i tempi partono dal materiale completo?',
-          a: 'Perché è l’unico modo per impegnarsi su date realistiche: con brief, design, testi, asset e accessi completi, i 5–7 giorni lavorativi vengono rispettati.',
+          q: t('Perché i tempi partono dal materiale completo?'),
+          a: t('Perché è l’unico modo per impegnarsi su date realistiche: con brief, design, testi, asset e accessi completi, i 5–7 giorni lavorativi vengono rispettati.'),
         },
       ].map((faq) => (
         <details class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
@@ -546,24 +533,23 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
   <section class="container mx-auto px-6 pb-16">
     <div class="rounded-3xl p-8 md:p-12 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-gradient-to-br from-violet-950 via-neutral-900 to-slate-950 text-white">
       <div class="max-w-3xl">
-        <h2 class="text-2xl md:text-3xl font-extrabold mb-4">Hai un progetto da consegnare e poca capacità interna?</h2>
+        <h2 class="text-2xl md:text-3xl font-extrabold mb-4">{t('Hai un progetto da consegnare e poca capacità interna?')}</h2>
         <p class="text-lg text-white/80 leading-relaxed mb-6">
-          Inviami il progetto: ricevi una verifica di compatibilità gratuita e, se rientra nel perimetro,
-          un preventivo con scope, prezzo e date.
+          {t('Inviami il progetto: ricevi una verifica di compatibilità gratuita e, se rientra nel perimetro, un preventivo con scope, prezzo e date.')}
         </p>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href={CONTACT_URL} class="inline-flex items-center justify-center px-7 py-3 rounded-full font-semibold bg-white text-neutral-900 hover:bg-white/90">
-            Invia il progetto da valutare
+            {t('Invia il progetto da valutare')}
             <Icon name="tabler:arrow-right" class="w-5 h-5 ml-2" />
           </a>
         </div>
-        <p class="mt-4 text-sm text-white/70">Verifica gratuita e senza impegno · Collaborazione riservata</p>
+        <p class="mt-4 text-sm text-white/70">{t('Verifica gratuita e senza impegno · Collaborazione riservata')}</p>
       </div>
     </div>
   </section>
 
   <!-- JSON-LD -->
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" set:html={JSON.stringify(tr({
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Sviluppo Web White Label per Agenzie',
@@ -580,5 +566,5 @@ const auditWhiteLabel = serviceTier('white-label', 'audit');
       priceCurrency: 'EUR',
       price: '1200',
     },
-  })} />
+  }))} />
 </Layout>

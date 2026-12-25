@@ -14,9 +14,16 @@ import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import C3Section from '@/components/c3/page/C3Section.astro';
 import C3Paths from '@/components/c3/page/C3Paths.astro';
 import MdxH1AsH2 from '@/components/c3/page/MdxH1AsH2.astro';
+import { portfolioBase, portfolioCollection } from '@/data/c3/portfolio-archive';
 import { statusOf, statusLabel } from '@/data/c3/portfolio-status';
-import { PORTFOLIO, shotSrcset } from '@/data/c3/home';
+import { PORTFOLIO as PORTFOLIO_IT, shotSrcset } from '@/data/c3/home';
+import { useT } from '@/i18n/t';
+
+const { t, h, tr, locale } = useT(Astro.url, 'pages/portfolio/slug');
+const PORTFOLIO = tr(PORTFOLIO_IT);
 export const prerender = true;
+
+type Props = Record<string, never>;
 
 const toDate = (v: unknown) => (v instanceof Date ? v : typeof v === 'string' && v ? new Date(v) : new Date(0));
 
@@ -26,7 +33,8 @@ export async function getStaticPaths() {
 }
 
 const { slug } = Astro.params;
-const all = await getCollection('portfolio');
+const all = await getCollection(portfolioCollection(locale));
+const base = portfolioBase(locale);
 const ordered = all.slice().sort((a, b) => {
   const byDate = toDate(b.data?.publishDate).getTime() - toDate(a.data?.publishDate).getTime();
   if (byDate !== 0) return byDate;
@@ -34,7 +42,7 @@ const ordered = all.slice().sort((a, b) => {
 });
 const entry = ordered.find((e) => String(e.data?.slug) === String(slug));
 if (!entry) {
-  throw new Error(`Portfolio non trovato: ${slug}`);
+  throw new Error(t(`Portfolio non trovato: ${slug}`));
 }
 const d = entry.data;
 const { Content, headings } = await renderEntry(entry);
@@ -56,7 +64,7 @@ const x = PORTFOLIO.find((p) => p.id === entry.id);
 const status = statusOf(d);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 1);
 const cover = x
-  ? { src: x.shot, alt: `Homepage del sito ${x.domain}`, contain: false, w: 800, h: 500 }
+  ? { src: x.shot, alt: t(`Homepage del sito ${x.domain}`), contain: false, w: 800, h: 500 }
   : d.image?.src
     ? { src: d.image.src, alt: d.image.alt ?? d.title, contain: d.image.fit === 'contain', w: d.image.width ?? 1200, h: d.image.height ?? 800 }
     : null;
@@ -64,19 +72,19 @@ const cover = x
 
 <Layout metadata={metadata} headerTone="dark">
   <div class="c3 c3p">
-    <C3PageHero visual="geometry" kicker={d.category ?? 'Case study'} title={d.title} size="l" lead={d.description}>
+    <C3PageHero visual="geometry" kicker={d.category ?? t('Case study')} title={d.title} size="l" lead={d.description}>
       {d.statusNote && <p class="c3-note">{d.statusNote}</p>}
       <dl class="c3-meta" slot="aside">
         <div>
-          <dt>Stato</dt>
-          <dd><span class="c3-status" data-s={status}>{statusLabel(d)}</span></dd>
+          <dt>{t('Stato')}</dt>
+          <dd><span class="c3-status" data-s={status}>{t(statusLabel(d))}</span></dd>
         </div>
-        {d.category && (<div><dt>Categoria</dt><dd>{d.category}</dd></div>)}
-        {x?.role && (<div><dt>Ruolo</dt><dd>{x.role}</dd></div>)}
-        {Array.isArray(d.technologies) && d.technologies.length > 0 && (<div><dt>Tecnologie</dt><dd>{d.technologies.join(' · ')}</dd></div>)}
+        {d.category && (<div><dt>{t('Categoria')}</dt><dd>{d.category}</dd></div>)}
+        {x?.role && (<div><dt>{t('Ruolo')}</dt><dd>{x.role}</dd></div>)}
+        {Array.isArray(d.technologies) && d.technologies.length > 0 && (<div><dt>{t('Tecnologie')}</dt><dd>{d.technologies.join(' · ')}</dd></div>)}
         {x?.url && (
           <div>
-            <dt>Sito</dt>
+            <dt>{t('Sito')}</dt>
             <dd><a class="c3-link" href={x.url} target="_blank" rel="noopener">{x.domain} ↗</a></dd>
           </div>
         )}
@@ -104,13 +112,13 @@ const cover = x
       )
     }
 
-    <section class="c3-sec c3-sec--ivory" aria-label="Racconto del progetto">
+    <section class="c3-sec c3-sec--ivory" aria-label={t('Racconto del progetto')}>
       <div class="c3-reading">
-        <nav class="c3-toc" aria-label="Capitoli del case study">
+        <nav class="c3-toc" aria-label={t('Capitoli del case study')}>
           {
             toc.length > 1 && (
               <>
-                <p>Capitoli</p>
+                <p>{t('Capitoli')}</p>
                 <ol>
                   {toc.map((h) => (
                     <li>
@@ -128,13 +136,13 @@ const cover = x
       </div>
     </section>
 
-    <C3Section tone="anth" id="risultati" kicker="Risultati" title="Cosa è documentato.">
+    <C3Section tone="anth" id="risultati" kicker={t('Risultati')} title={t('Cosa è documentato.')}>
       <div class="c3-results">
         <div class="c3-up">
           {
             x ? (
               <>
-                <h3 class="c3-mega-name" style="font-size:24px;margin:0 0 16px">Funzionalità realizzate e visibili sul sito</h3>
+                <h3 class="c3-mega-name" style="font-size:24px;margin:0 0 16px">{t('Funzionalità realizzate e visibili sul sito')}</h3>
                 <ul>
                   {x.features.map((f) => (
                     <li>{f}</li>
@@ -143,46 +151,46 @@ const cover = x
               </>
             ) : (
               <p class="c3-lead" style="margin:0">
-                La scheda descrive il progetto, il ruolo svolto e le scelte di design e sviluppo come riportati nel racconto.
+                {t('La scheda descrive il progetto, il ruolo svolto e le scelte di design e sviluppo come riportati nel racconto.')}
               </p>
             )
           }
         </div>
         <div class="c3-up">
           <p class="c3-note" style="margin-top:0">
-            I risultati quantitativi (traffico, contatti, vendite) sono riportati solo quando misurati e verificabili.
+            {t('I risultati quantitativi (traffico, contatti, vendite) sono riportati solo quando misurati e verificabili.')}
             {d.statusNote ? ' ' + d.statusNote : ''}
           </p>
         </div>
       </div>
     </C3Section>
 
-    <section class="c3-sec c3-sec--dark c3-sec--tight" aria-label="Altri progetti">
+    <section class="c3-sec c3-sec--dark c3-sec--tight" aria-label={t('Altri progetti')}>
       <div class="c3-sec-in">
-        <nav class="c3-pnav" aria-label="Progetto precedente e successivo">
+        <nav class="c3-pnav" aria-label={t('Progetto precedente e successivo')}>
           {
             prev ? (
-              <a href={`/portfolio/${prev.data.slug}`}>
-                <small>← Progetto più recente</small>
+              <a href={`${base}/${prev.data.slug}`}>
+                <small>{t('← Progetto più recente')}</small>
                 <strong>{prev.data.title}</strong>
               </a>
             ) : (
-              <a href="/portfolio">
-                <small>← Portfolio</small>
-                <strong>Tutti i progetti</strong>
+              <a href={h('/portfolio')}>
+                <small>{t('← Portfolio')}</small>
+                <strong>{t('Tutti i progetti')}</strong>
               </a>
             )
           }
           {
             next ? (
-              <a class="is-next" href={`/portfolio/${next.data.slug}`}>
-                <small>Progetto precedente →</small>
+              <a class="is-next" href={`${base}/${next.data.slug}`}>
+                <small>{t('Progetto precedente →')}</small>
                 <strong>{next.data.title}</strong>
               </a>
             ) : (
-              <a class="is-next" href="/portfolio">
-                <small>Portfolio →</small>
-                <strong>Tutti i progetti</strong>
+              <a class="is-next" href={h('/portfolio')}>
+                <small>{t('Portfolio →')}</small>
+                <strong>{t('Tutti i progetti')}</strong>
               </a>
             )
           }

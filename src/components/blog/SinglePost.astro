@@ -7,6 +7,9 @@ import { getPostImageForComponent } from '@/utils/blog';
 import { findImage } from '@/utils/images';
 import type { ImageMetadata } from 'astro';
 import '@/styles/c3/pages.css';
+import { useT } from '@/i18n/t';
+
+const { t, locale } = useT(Astro.url, 'components/blog/SinglePost');
 
 export interface Props {
   post: Record<string, any>;
@@ -16,7 +19,7 @@ export interface Props {
 const { post, url } = Astro.props;
 
 // Titolo
-const title: string = post?.title ?? 'Articolo';
+const title: string = post?.title ?? t('Articolo');
 
 // Normalizzazione cover: accetta string (/public), ImageMetadata, oggetti annidati {src:{src,...}} o {url,...}
 let coverSrc: string | null = null;
@@ -26,7 +29,7 @@ let coverAlt: string =
   post?.imageAlt ||
   post?.image?.alt ||
   post?.title ||
-  'Immagine dell’articolo';
+  t('Immagine dell’articolo');
 
 // 1) Stringa (es. "/images/cover.webp")
 if (typeof post?.image === 'string') {
@@ -71,8 +74,8 @@ const shareUrl = typeof url === 'string' ? url : url?.toString?.() ?? '';
     <div class="c3-ahero-in">
       <p class="c3-post-meta c3-ahero-meta">
         {post.category && <span class="c3-post-cat">{post.category.title}</span>}
-        <time datetime={String(post.publishDate)}>{getFormattedDate(post.publishDate)}</time>
-        {post.readingTime && <span>{post.readingTime} min di lettura</span>}
+        <time datetime={String(post.publishDate)}>{getFormattedDate(post.publishDate, locale)}</time>
+        {post.readingTime && <span>{post.readingTime} {t('min di lettura')}</span>}
         {post.author && <span>{post.author}</span>}
       </p>
 

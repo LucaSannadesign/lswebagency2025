@@ -1,19 +1,23 @@
 ---
 /** Card di un progetto nell'archivio del portfolio (indice e paginazione). */
 import { statusOf, statusLabel, type PortfolioCardData } from '@/data/c3/portfolio-status';
+import { portfolioBase } from '@/data/c3/portfolio-archive';
+import { useT } from '@/i18n/t';
+
+const { t, locale } = useT(Astro.url, 'components/c3/page/C3WorkCard');
 
 export interface Props {
   item: { id: string; data: PortfolioCardData };
 }
 const { item } = Astro.props;
 const d = item.data;
-const href = String(d.permalink ?? `/portfolio/${d.slug}`).replace(/\/+$/, '');
+const href = String(d.permalink ?? `${portfolioBase(locale)}/${d.slug}`).replace(/\/+$/, '');
 const img = d.image;
 const s = statusOf(d);
 ---
 
 <article class="c3-wcard c3-up">
-  <a href={href} aria-label={`Apri il case study: ${d.title}`}>
+  <a href={href} aria-label={t(`Apri il case study: ${d.title}`)}>
     <span class:list={['c3-wcard-img', { 'is-contain': img?.fit === 'contain' }]}>
       {
         img?.src && (
@@ -22,7 +26,7 @@ const s = statusOf(d);
       }
     </span>
     <span class="c3-wcard-body">
-      <span class="c3-status" data-s={s}>{statusLabel(d)}</span>
+      <span class="c3-status" data-s={s}>{t(statusLabel(d))}</span>
       {d.category && <span class="c3-wcard-cat">{d.category}</span>}
       <h3>{d.title}</h3>
       {d.description && <span class="c3-wcard-desc">{d.description}</span>}

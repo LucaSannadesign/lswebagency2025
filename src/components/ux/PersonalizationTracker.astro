@@ -34,9 +34,19 @@
     },
   };
 
+  /** Stesse pagine in inglese. */
+  const ENGLISH_PATHS = {
+    '/en/services/ecommerce-development': '/servizi/realizzazione-siti-ecommerce',
+    '/en/services/website-seo': '/servizi/ottimizzazione-seo-siti-web',
+    '/en/services/ai-ux-personalisation': '/servizi/personalizzazione-ux-intelligenza-artificiale',
+    '/en/services/ai-assistant-website-whatsapp': '/servizi/assistente-ai-sito-whatsapp',
+    '/en/services/local-seo': '/servizi/seo-locale',
+    '/en/services/websites': '/servizi/siti-web',
+  };
+
   function trackServiceInterest() {
     const path = window.location.pathname.replace(/\/+$/, '') || '/';
-    const entry = SERVICE_PATH_MAP[path];
+    const entry = SERVICE_PATH_MAP[ENGLISH_PATHS[path] || path];
     if (!entry) return;
 
     try {

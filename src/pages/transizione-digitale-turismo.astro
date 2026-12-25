@@ -3,16 +3,19 @@ import Layout from '@/layouts/PageLayout.astro';
 import { Icon } from 'astro-icon/components';
 import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import C3Section from '@/components/c3/page/C3Section.astro';
+import { useT } from '@/i18n/t';
+
+const { t, h, tr } = useT(Astro.url, 'pages/transizione-digitale-turismo');
 
 const pageTitle =
-  "Transizione Digitale Turismo | Più visibilità e richieste dirette | LS Web Agency";
+  t("Transizione Digitale Turismo | Più visibilità e richieste dirette | LS Web Agency");
 const pageDescription =
-  "Aiuto B&B, affittacamere, agriturismi, case vacanza, piccoli hotel indipendenti e attività turistiche locali a migliorare sito, call to action, modulo richieste ed esperienza mobile per ottenere più richieste dirette.";
-const canonical = "https://www.lswebagency.com/transizione-digitale-turismo";
+  t("Aiuto B&B, affittacamere, agriturismi, case vacanza, piccoli hotel indipendenti e attività turistiche locali a migliorare sito, call to action, modulo richieste ed esperienza mobile per ottenere più richieste dirette.");
+const canonical = h("https://www.lswebagency.com/transizione-digitale-turismo");
 const ogImage =
   "https://www.lswebagency.com/images/og/transizione-digitale-turismo.jpg";
 
-const localBusinessSchema = {
+const localBusinessSchema = tr({
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "@id": "https://www.lswebagency.com/#localbusiness",
@@ -39,9 +42,9 @@ const localBusinessSchema = {
     "https://www.instagram.com/lucasanna_art/",
     "https://it.pinterest.com/lucasanna_art/",
   ],
-};
+});
 
-const serviceSchema = {
+const serviceSchema = tr({
   "@context": "https://schema.org",
   "@type": "Service",
   "@id": "https://www.lswebagency.com/transizione-digitale-turismo#service",
@@ -91,24 +94,24 @@ const serviceSchema = {
       url: canonical,
     },
   ],
-};
+});
 
-const AUDIENCE = [
+const AUDIENCE = tr([
   'B&B e affittacamere',
   'Agriturismi',
   'Case vacanza',
   'Piccoli hotel indipendenti',
   'Attività esperienziali e operatori turistici locali',
-];
+]);
 
-const REQUEST_FIELDS = [
+const REQUEST_FIELDS = tr([
   ['Date', 'dal 12 al 16 giugno'],
   ['Ospiti', '2 adulti e 1 bambino'],
   ['Sistemazione', 'camera tripla'],
   ['Risposta', 'via email'],
-];
+]);
 
-const PROBLEMS = [
+const PROBLEMS = tr([
   {
     title: 'Sito poco chiaro o poco visibile',
     desc: 'La struttura online esiste, ma non comunica bene il valore della tua attività e non accompagna il visitatore verso un’azione concreta.',
@@ -125,10 +128,10 @@ const PROBLEMS = [
     title: 'Esperienza mobile poco efficace',
     desc: 'Su smartphone testi, pulsanti e campi possono risultare scomodi o poco leggibili, con il rischio di perdere richieste utili.',
   },
-];
+]);
 
 // Condizioni dell'audit allineate al catalogo (src/config/services.ts e /servizi/audit-rapido).
-const STEPS = [
+const STEPS = tr([
   {
     name: 'Valutazione iniziale',
     desc: 'Rispondi a poche domande sul tuo sito e sul tuo obiettivo, poi lasci i tuoi contatti: capiamo da dove iniziare.',
@@ -177,9 +180,9 @@ const STEPS = [
       'Supporto leggero continuativo',
     ],
   },
-];
+]);
 
-const OUTCOMES = [
+const OUTCOMES = tr([
   {
     title: 'Più richieste dirette',
     desc: 'Un percorso più chiaro aiuta il visitatore a contattarti con maggiore facilità. Rafforzare il canale diretto riduce la dipendenza da portali e intermediazioni esterne.',
@@ -192,16 +195,16 @@ const OUTCOMES = [
     title: 'Più controllo sui risultati',
     desc: 'Migliorare sito, call to action e raccolta contatti aiuta la struttura a lavorare con maggiore consapevolezza e autonomia.',
   },
-];
+]);
 
-const FAQS = [
+const FAQS = tr([
   { q: 'Devo rifare il sito?', a: 'No. L’obiettivo iniziale è lavorare su miglioramenti mirati: call to action, modulo richieste, esperienza mobile e flusso contatti.' },
   { q: 'Lavori anche su WordPress?', a: 'Sì. Posso intervenire su WordPress e su altre configurazioni comuni, valutando caso per caso la soluzione più adatta.' },
   { q: 'Quanto tempo richiede l’audit?', a: 'Il report dell’audit arriva entro 7 giorni lavorativi dalla conferma del perimetro. Per la valutazione iniziale gratuita il primo riscontro arriva in genere entro 24–48 ore lavorative, salvo casi particolari.' },
   { q: 'È adatto anche a strutture piccole?', a: 'Sì. È pensato soprattutto per realtà che vogliono migliorare richieste dirette e gestione contatti senza affrontare subito interventi più complessi.' },
   { q: 'Posso acquistare solo l’audit?', a: 'Sì. L’audit è il primo passo e può essere richiesto anche senza attivare subito il setup.' },
   { q: 'Cosa succede dopo l’audit?', a: 'Ricevi una valutazione con criticità e priorità operative. Da lì puoi decidere se implementare da solo o affidare a me il setup delle ottimizzazioni principali.' },
-];
+]);
 ---
 
 <Layout
@@ -226,31 +229,31 @@ const FAQS = [
 >
   <div class="c3 c3p c4-service-detail c4-turismo">
     <C3PageHero
-      kicker="Servizi digitali per turismo e ospitalità"
-      title="Più visibilità e più richieste dirette per la tua attività turistica"
-      accent="richieste dirette"
+      kicker={t('Servizi digitali per turismo e ospitalità')}
+      title={t('Più visibilità e più richieste dirette per la tua attività turistica')}
+      accent={t('richieste dirette')}
       size="l"
-      lead="Aiuto B&B, affittacamere, agriturismi, case vacanza, piccoli hotel indipendenti e attività turistiche locali a migliorare il sito, il percorso di contatto e la raccolta delle richieste, così da trasformare meglio le visite in contatti utili, senza rifare tutto da zero."
+      lead={t('Aiuto B&B, affittacamere, agriturismi, case vacanza, piccoli hotel indipendenti e attività turistiche locali a migliorare il sito, il percorso di contatto e la raccolta delle richieste, così da trasformare meglio le visite in contatti utili, senza rifare tutto da zero.')}
     >
       <div class="c3-phero-acts">
-        <a class="c3-btn c3-btn--p" href="/mini-analisi">
-          Inizia la valutazione gratuita <Icon name="tabler:arrow-right" class="tu-ico" aria-hidden="true" />
+        <a class="c3-btn c3-btn--p" href={h('/mini-analisi')}>
+          {t('Inizia la valutazione gratuita')} <Icon name="tabler:arrow-right" class="tu-ico" aria-hidden="true" />
         </a>
-        <a class="c3-btn c3-btn--s" href="#come-funziona">Scopri come funziona</a>
+        <a class="c3-btn c3-btn--s" href="#come-funziona">{t('Scopri come funziona')}</a>
       </div>
-      <ul class="tu-audience" aria-label="A chi è rivolto questo servizio">
+      <ul class="tu-audience" aria-label={t('A chi è rivolto questo servizio')}>
         {AUDIENCE.map((item) => <li>{item}</li>)}
       </ul>
 
       <figure slot="aside" class="tu-example" aria-labelledby="tu-example-cap">
-        <figcaption id="tu-example-cap">Esempio illustrativo: la stessa richiesta, con e senza un percorso chiaro</figcaption>
+        <figcaption id="tu-example-cap">{t('Esempio illustrativo: la stessa richiesta, con e senza un percorso chiaro')}</figcaption>
         <div class="tu-vague">
-          <span class="tu-label">Messaggio generico</span>
-          <p>«Buongiorno, siete liberi?»</p>
+          <span class="tu-label">{t('Messaggio generico')}</span>
+          <p>{t('«Buongiorno, siete liberi?»')}</p>
         </div>
         <Icon name="tabler:arrow-down" class="tu-arrow" aria-hidden="true" />
         <div class="tu-complete">
-          <span class="tu-label">Richiesta completa</span>
+          <span class="tu-label">{t('Richiesta completa')}</span>
           <dl>
             {REQUEST_FIELDS.map(([term, value]) => (
               <div>
@@ -267,10 +270,10 @@ const FAQS = [
       tone="deep"
       id="problema"
       index="01"
-      kicker="Le difficoltà più frequenti nelle attività turistiche"
-      title="Il problema non è solo essere online. È far lavorare davvero il sito."
-      accent="far lavorare davvero il sito."
-      lead="Molte strutture turistiche hanno già un sito, una scheda Google o una presenza sui portali, ma questo non basta per ottenere richieste dirette in modo costante."
+      kicker={t('Le difficoltà più frequenti nelle attività turistiche')}
+      title={t('Il problema non è solo essere online. È far lavorare davvero il sito.')}
+      accent={t('far lavorare davvero il sito.')}
+      lead={t('Molte strutture turistiche hanno già un sito, una scheda Google o una presenza sui portali, ma questo non basta per ottenere richieste dirette in modo costante.')}
     >
       <div class="c4-service-reasons">
         {PROBLEMS.map((item, i) => (
@@ -281,8 +284,7 @@ const FAQS = [
         ))}
       </div>
       <p class="tu-closing">
-        Se il sito non converte bene, la struttura resta più esposta a commissioni, intermediazioni e minore controllo
-        sul flusso delle richieste.
+        {t('Se il sito non converte bene, la struttura resta più esposta a commissioni, intermediazioni e minore controllo sul flusso delle richieste.')}
       </p>
     </C3Section>
 
@@ -290,17 +292,17 @@ const FAQS = [
       tone="dark"
       id="come-funziona"
       index="02"
-      kicker="Come funziona"
-      title="Un percorso semplice, con un primo passo chiaro"
-      accent="primo passo chiaro"
-      lead="L’obiettivo non è complicare il tuo sito, ma renderlo più efficace. Parti da una valutazione gratuita: poi ci sono tre livelli di servizio progressivi."
+      kicker={t('Come funziona')}
+      title={t('Un percorso semplice, con un primo passo chiaro')}
+      accent={t('primo passo chiaro')}
+      lead={t('L’obiettivo non è complicare il tuo sito, ma renderlo più efficace. Parti da una valutazione gratuita: poi ci sono tre livelli di servizio progressivi.')}
     >
       <ol class="tu-path" start="0">
         {STEPS.map((step, i) => (
           <li class:list={['tu-step', { 'is-featured': step.featured, 'is-free': i === 0 }]}>
             <span class="tu-node" aria-hidden="true">{i}</span>
             <div class="tu-step-head">
-              {step.featured && <span class="tu-badge">Consigliato</span>}
+              {step.featured && <span class="tu-badge">{t('Consigliato')}</span>}
               <h3>{step.name}</h3>
               <p>{step.desc}</p>
             </div>
@@ -327,10 +329,10 @@ const FAQS = [
       tone="deep"
       id="risultati"
       index="03"
-      kicker="Cosa puoi ottenere"
-      title="Non un rifacimento totale. Un miglioramento mirato."
-      accent="Un miglioramento mirato."
-      lead="Questo servizio nasce per aiutarti a capire dove il sito perde opportunità e per intervenire in modo concreto su ciò che conta davvero: chiarezza, contatto, usabilità e richieste dirette."
+      kicker={t('Cosa puoi ottenere')}
+      title={t('Non un rifacimento totale. Un miglioramento mirato.')}
+      accent={t('Un miglioramento mirato.')}
+      lead={t('Questo servizio nasce per aiutarti a capire dove il sito perde opportunità e per intervenire in modo concreto su ciò che conta davvero: chiarezza, contatto, usabilità e richieste dirette.')}
     >
       <ul class="tu-outcomes">
         {OUTCOMES.map((item) => (
@@ -341,16 +343,15 @@ const FAQS = [
         ))}
       </ul>
       <p class="tu-closing">
-        È una soluzione adatta soprattutto a chi vuole migliorare ciò che già esiste, senza affrontare subito un
-        rifacimento completo del sito.
+        {t('È una soluzione adatta soprattutto a chi vuole migliorare ciò che già esiste, senza affrontare subito un rifacimento completo del sito.')}
       </p>
     </C3Section>
 
     <C3Section tone="dark" id="faq">
       <div class="tu-faq-grid">
         <div>
-          <p class="c3-kicker"><span class="c3-idx" aria-hidden="true">04</span>{' '}Prima di iniziare</p>
-          <h2 class="c3-h2 tu-h2-sm">Domande frequenti</h2>
+          <p class="c3-kicker"><span class="c3-idx" aria-hidden="true">04</span>{' '}{t('Prima di iniziare')}</p>
+          <h2 class="c3-h2 tu-h2-sm">{t('Domande frequenti')}</h2>
         </div>
         <div class="tu-faq">
           {FAQS.map((faq, i) => (
@@ -366,18 +367,18 @@ const FAQS = [
     <C3Section
       tone="anth"
       id="form"
-      kicker="Il primo passo"
-      title="Vuoi capire se il tuo sito sta perdendo richieste utili?"
-      accent="richieste utili?"
-      lead="Parti da una valutazione iniziale e individua i punti che possono migliorare contatti, chiarezza e richieste dirette."
+      kicker={t('Il primo passo')}
+      title={t('Vuoi capire se il tuo sito sta perdendo richieste utili?')}
+      accent={t('richieste utili?')}
+      lead={t('Parti da una valutazione iniziale e individua i punti che possono migliorare contatti, chiarezza e richieste dirette.')}
     >
       <div class="tu-final">
-        <a class="c3-btn c3-btn--p" href="/mini-analisi">
-          Inizia la valutazione gratuita <Icon name="tabler:arrow-right" class="tu-ico" aria-hidden="true" />
+        <a class="c3-btn c3-btn--p" href={h('/mini-analisi')}>
+          {t('Inizia la valutazione gratuita')} <Icon name="tabler:arrow-right" class="tu-ico" aria-hidden="true" />
         </a>
-        <a class="c3-link" href="/contatti?servizio=audit-rapido">Richiedi disponibilità per l’audit (349 €)</a>
+        <a class="c3-link" href={h('/contatti?servizio=audit-rapido')}>{t('Richiedi disponibilità per l’audit (349 €)')}</a>
       </div>
-      <p class="tu-note">Riceverai un primo riscontro orientativo entro 24–48 ore lavorative.</p>
+      <p class="tu-note">{t('Riceverai un primo riscontro orientativo entro 24–48 ore lavorative.')}</p>
     </C3Section>
   </div>
 </Layout>

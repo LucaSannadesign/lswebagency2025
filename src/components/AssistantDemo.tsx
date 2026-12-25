@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { translator, type ClientDict } from '@/i18n/client';
 
 /**
  * AssistantDemo — demo guidata e DETERMINISTICA dell'assistente virtuale.
@@ -106,7 +107,13 @@ const NODES: Record<string, Node> = {
   },
 };
 
-export default function AssistantDemo() {
+type Props = {
+  /** Traduzione dei testi mostrati (solo pagine inglesi). */
+  dict?: ClientDict;
+};
+
+export default function AssistantDemo({ dict }: Props) {
+  const t = useMemo(() => translator(dict), [dict]);
   const [messages, setMessages] = useState<Message[]>([{ role: 'bot', text: NODES[START].bot }]);
   const [currentId, setCurrentId] = useState<string>(START);
   const listRef = useRef<HTMLDivElement>(null);
@@ -137,12 +144,10 @@ export default function AssistantDemo() {
       <div className="flex items-center gap-3 p-4 border-b border-neutral-200 dark:border-neutral-800">
         <span className="shrink-0 w-10 h-10 rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-500" aria-hidden="true" />
         <div className="min-w-0">
-          <div className="font-semibold leading-tight">Assistente LS — demo</div>
-          <div className="text-xs text-neutral-500 dark:text-neutral-400">Esempio di conversazione</div>
+          <div className="font-semibold leading-tight">{t('Assistente LS — demo')}</div>
+          <div className="text-xs text-neutral-500 dark:text-neutral-400">{t('Esempio di conversazione')}</div>
         </div>
-        <span className="ml-auto shrink-0 rounded-full px-3 py-1 text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 ring-1 ring-amber-200/70 dark:ring-amber-700/50">
-          Simulazione · nessun dato salvato
-        </span>
+        <span className="ml-auto shrink-0 rounded-full px-3 py-1 text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200 ring-1 ring-amber-200/70 dark:ring-amber-700/50">{t('Simulazione · nessun dato salvato')}</span>
       </div>
 
       {/* Conversazione */}
@@ -150,19 +155,19 @@ export default function AssistantDemo() {
         ref={listRef}
         role="log"
         aria-live="polite"
-        aria-label="Conversazione di esempio con l’assistente"
+        aria-label={t('Conversazione di esempio con l’assistente')}
         className="p-4 space-y-3 max-h-[60vh] sm:max-h-[24rem] overflow-y-auto"
       >
         {messages.map((m, i) =>
           m.role === 'bot' ? (
             <div key={i} className="flex">
               <div className="max-w-[85%] rounded-2xl rounded-tl-sm px-4 py-2.5 bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-100">
-                {m.text}
+                {t(m.text)}
               </div>
             </div>
           ) : (
             <div key={i} className="flex justify-end">
-              <div className="max-w-[85%] rounded-2xl rounded-tr-sm px-4 py-2.5 bg-violet-600 text-white">{m.text}</div>
+              <div className="max-w-[85%] rounded-2xl rounded-tr-sm px-4 py-2.5 bg-violet-600 text-white">{t(m.text)}</div>
             </div>
           ),
         )}
@@ -171,7 +176,7 @@ export default function AssistantDemo() {
       {/* Risposte rapide oppure chiusura scenario */}
       <div className="p-4 border-t border-neutral-200 dark:border-neutral-800">
         {current.options && !current.end ? (
-          <div className="grid gap-2" role="group" aria-label="Risposte rapide">
+          <div className="grid gap-2" role="group" aria-label={t('Risposte rapide')}>
             {current.options.map((opt) => (
               <button
                 key={opt.next + opt.label}
@@ -179,29 +184,25 @@ export default function AssistantDemo() {
                 onClick={() => choose(opt)}
                 className="w-full text-left rounded-xl px-4 py-2.5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 font-medium transition hover:ring-violet-400 hover:bg-violet-50/60 dark:hover:bg-violet-900/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
               >
-                {opt.label}
+                {t(opt.label)}
               </button>
             ))}
           </div>
         ) : (
           <div>
             <p className="rounded-xl p-3 text-sm bg-amber-50 text-amber-900 dark:bg-amber-900/20 dark:text-amber-100 ring-1 ring-amber-200/70 dark:ring-amber-800/50">
-              {SIM_NOTE}
+              {t(SIM_NOTE)}
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <a
-                href="/contatti?servizio=assistente-ai"
+                href={t('/contatti?servizio=assistente-ai')}
                 className="inline-flex items-center justify-center rounded-full px-5 py-2.5 bg-violet-600 text-white hover:bg-violet-700 transition text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
-              >
-                Richiedi una valutazione
-              </a>
+              >{t('Richiedi una valutazione')}</a>
               <button
                 type="button"
                 onClick={restart}
                 className="inline-flex items-center justify-center rounded-full px-5 py-2.5 ring-1 ring-neutral-300 dark:ring-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
-              >
-                Ricomincia la demo
-              </button>
+              >{t('Ricomincia la demo')}</button>
             </div>
           </div>
         )}

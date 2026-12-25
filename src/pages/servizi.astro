@@ -9,13 +9,20 @@ import Layout from '@/layouts/PageLayout.astro';
 import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import C3Section from '@/components/c3/page/C3Section.astro';
 import C3Paths from '@/components/c3/page/C3Paths.astro';
-import { PRACTICES, SECONDARY } from '@/data/c3/services';
-import { SERVICES, PORTFOLIO, shotSrcset } from '@/data/c3/home';
+import { PRACTICES as PRACTICES_IT, SECONDARY as SECONDARY_IT } from '@/data/c3/services';
+import { SERVICES as SERVICES_IT, PORTFOLIO as PORTFOLIO_IT, shotSrcset } from '@/data/c3/home';
 
 // ✅ immagine esistente importata come ESM (evita MissingImageDimension) — usata per OG
 import servicesHero from '@/assets/images/servizi-seo-grafica-branding-siti-web.webp';
+import { useT } from '@/i18n/t';
 
-const metadata = {
+const { t, h, tr } = useT(Astro.url, 'pages/servizi');
+const PRACTICES = tr(PRACTICES_IT);
+const SECONDARY = tr(SECONDARY_IT);
+const SERVICES = tr(SERVICES_IT);
+const PORTFOLIO = tr(PORTFOLIO_IT);
+
+const metadata = tr({
   title: 'Servizi web e digitali per PMI | LS Web Agency',
   description:
     'Audit, siti web, SEO, social media, landing e automazioni leggere: scopri da quale intervento partire in base allo stato attuale della tua presenza online.',
@@ -29,7 +36,7 @@ const metadata = {
   twitter: {
     cardType: 'summary_large_image',
   },
-};
+});
 
 const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
@@ -37,20 +44,20 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
 <Layout metadata={metadata} headerTone="dark">
   <div class="c3 c3p c4-service-hub">
     <C3PageHero visual="flow"
-      kicker="Servizi"
-      title="Servizi web e digitali: scegli da dove partire"
-      accent="da dove partire"
-      lead="Dalla progettazione di un nuovo sito al miglioramento di quello esistente: design, sviluppo, SEO e automazioni digitali, con interventi calibrati sulle esigenze della tua attività."
+      kicker={t('Servizi')}
+      title={t('Servizi web e digitali: scegli da dove partire')}
+      accent={t('da dove partire')}
+      lead={t('Dalla progettazione di un nuovo sito al miglioramento di quello esistente: design, sviluppo, SEO e automazioni digitali, con interventi calibrati sulle esigenze della tua attività.')}
       actions={[
-        { text: 'Richiedi la valutazione gratuita', href: '/mini-analisi' },
-        { text: 'Esplora i servizi', href: '#servizi-principali', variant: 'secondary' },
+        { text: t('Richiedi la valutazione gratuita'), href: h('/mini-analisi') },
+        { text: t('Esplora i servizi'), href: '#servizi-principali', variant: 'secondary' },
       ]}
     >
       <dl class="c3-meta" slot="aside">
-        <div><dt>Competenze</dt><dd>Web design, UX/UI, front-end, prodotti digitali</dd></div>
-        <div><dt>Formati</dt><dd>Progetti su misura, audit, sprint, cura continuativa</dd></div>
-        <div><dt>Interlocutore</dt><dd>Luca Sanna, dal brief al rilascio</dd></div>
-        <div><dt>Dove</dt><dd>Studio a Sassari · progetti in tutta Italia</dd></div>
+        <div><dt>{t('Competenze')}</dt><dd>{t('Web design, UX/UI, front-end, prodotti digitali')}</dd></div>
+        <div><dt>{t('Formati')}</dt><dd>{t('Progetti su misura, audit, sprint, cura continuativa')}</dd></div>
+        <div><dt>{t('Interlocutore')}</dt><dd>{t('Luca Sanna, dal brief al rilascio')}</dd></div>
+        <div><dt>{t('Dove')}</dt><dd>{t('Studio a Sassari · progetti in tutta Italia')}</dd></div>
       </dl>
     </C3PageHero>
 
@@ -58,10 +65,10 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       tone="ivory"
       id="servizi-principali"
       index="01"
-      kicker="Aree di competenza"
-      title="Quattro competenze, un solo progetto."
-      accent="un solo progetto."
-      lead="Design, esperienza utente, sviluppo e strumenti digitali: competenze complementari per costruire soluzioni coerenti con gli obiettivi del progetto."
+      kicker={t('Aree di competenza')}
+      title={t('Quattro competenze, un solo progetto.')}
+      accent={t('un solo progetto.')}
+      lead={t('Design, esperienza utente, sviluppo e strumenti digitali: competenze complementari per costruire soluzioni coerenti con gli obiettivi del progetto.')}
     >
       <div class="c3-practices">
         {
@@ -79,7 +86,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
                 {p.links.map((l) => (
                   <li>
                     <a href={l.href}>
-                      <span class="c3-sr">Servizio: </span>
+                      <span class="c3-sr">{t('Servizio:')} </span>
                       <div>
                         {l.label}
                         {l.note && <small>{l.note}</small>}
@@ -99,15 +106,15 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       tone="deep"
       id="da-dove-partire"
       index="02"
-      kicker="Da dove partire"
-      title="Il punto di partenza giusto."
-      lead="Non sempre serve ripartire da zero. Puoi iniziare con una valutazione gratuita, approfondire con un audit oppure definire direttamente un nuovo progetto."
+      kicker={t('Da dove partire')}
+      title={t('Il punto di partenza giusto.')}
+      lead={t('Non sempre serve ripartire da zero. Puoi iniziare con una valutazione gratuita, approfondire con un audit oppure definire direttamente un nuovo progetto.')}
     >
       <ol class="c3-route">
         {
           SERVICES.map((s, i) => (
             <li class="c3-up">
-              <span class="c3-route-n">Passo {i + 1}</span>
+              <span class="c3-route-n">{t('Passo')} {i + 1}</span>
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
               <p class="c3-route-price">
@@ -125,9 +132,9 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       tone="dark"
       id="percorsi-secondari"
       index="03"
-      kicker="Servizi specialistici"
-      title="Competenze per esigenze specifiche."
-      lead="Visibilità sui motori di ricerca, gestione dei social media, consulenza per professionisti creativi e assistenza dopo il lancio."
+      kicker={t('Servizi specialistici')}
+      title={t('Competenze per esigenze specifiche.')}
+      lead={t('Visibilità sui motori di ricerca, gestione dei social media, consulenza per professionisti creativi e assistenza dopo il lancio.')}
     >
       <div class="c3-cols">
         {
@@ -155,17 +162,17 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
       tone="ivory"
       id="lavori"
       index="04"
-      kicker="Lavori selezionati"
-      title="Dall’identità al codice."
-      accent="al codice."
-      lead="Progetti in cui design, sviluppo e prodotto sono stati seguiti dall’inizio alla fine."
+      kicker={t('Lavori selezionati')}
+      title={t('Dall’identità al codice.')}
+      accent={t('al codice.')}
+      lead={t('Progetti in cui design, sviluppo e prodotto sono stati seguiti dall’inizio alla fine.')}
     >
       <div class="c3-works">
         {
           PORTFOLIO.map((p) => (
-            <a class="c3-work c3-up" href={`/portfolio/${p.id}`}>
+            <a class="c3-work c3-up" href={h(`/portfolio/${p.id}`)}>
               <span class="c3-work-img">
-                <img src={p.shot} srcset={shotSrcset(p.shot)} sizes="(min-width: 1440px) 305px, (min-width: 1024px) 23vw, (min-width: 601px) 45vw, 90vw" alt={`Homepage del sito ${p.domain}`} width="800" height="500" loading="lazy" decoding="async" />
+                <img src={p.shot} srcset={shotSrcset(p.shot)} sizes="(min-width: 1440px) 305px, (min-width: 1024px) 23vw, (min-width: 601px) 45vw, 90vw" alt={t(`Homepage del sito ${p.domain}`)} width="800" height="500" loading="lazy" decoding="async" />
               </span>
               <strong>{p.name}</strong>
               <span>{p.role}</span>
@@ -173,7 +180,7 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
           ))
         }
       </div>
-      <p class="c3-paths-note c3-up"><a href="/portfolio">Tutti i progetti →</a></p>
+      <p class="c3-paths-note c3-up"><a href={h('/portfolio')}>{t('Tutti i progetti →')}</a></p>
     </C3Section>
 
     <C3Paths index="05" />

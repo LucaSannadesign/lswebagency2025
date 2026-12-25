@@ -11,28 +11,31 @@ import Layout from '@/layouts/PageLayout.astro';
 import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import C3Section from '@/components/c3/page/C3Section.astro';
 import C3Paths from '@/components/c3/page/C3Paths.astro';
+import { useT } from '@/i18n/t';
 
-const metadata = {
+const { t, h, tr } = useT(Astro.url, 'pages/chi-siamo');
+
+const metadata = tr({
   title: 'Chi Siamo - LS Web Agency',
   description:
     'LS Web Agency è un progetto di Luca Sanna, web designer e developer con oltre 15 anni di esperienza nello sviluppo di siti web e applicazioni. Collaboriamo con esperti per offrire soluzioni digitali di alta qualità.',
-};
+});
 
-const METHOD = [
+const METHOD = tr([
   { t: 'Ascolto e analisi', d: 'Obiettivi, pubblico, vincoli e materiali esistenti. Se il sito c’è già, parto da cosa funziona e da cosa frena i contatti.' },
   { t: 'Struttura e direzione visiva', d: 'Architettura dei contenuti, gerarchie, percorsi e un linguaggio visivo coerente con l’identità del progetto.' },
   { t: 'Sviluppo su misura', d: 'Codice scritto per il progetto: veloce, accessibile, responsive e facile da aggiornare, con SEO tecnica e moduli integrati.' },
   { t: 'Lancio, misura e cura', d: 'Verifiche, pubblicazione e misurazione. Dopo il lancio intervengo sulle priorità, quando servono.' },
-];
+]);
 
-const SKILLS = [
+const SKILLS = tr([
   { t: 'Design', items: ['UX/UI e architettura dei contenuti', 'Brand identity e design grafico', 'Grafica editoriale e impaginazione'] },
   { t: 'Sviluppo front-end', items: ['HTML, CSS, JavaScript', 'Astro, React, Tailwind CSS', 'Accessibilità e performance'] },
   { t: 'Creative development', items: ['WebGL e shader', 'Animazioni con riduzione del movimento', 'Prototipi interattivi'] },
   { t: 'Piattaforme e dati', items: ['WordPress, WooCommerce, Drupal', 'Supabase, Vercel', 'SEO tecnica e misurazione'] },
-];
+]);
 
-const AUDIENCES = [
+const AUDIENCES = tr([
   {
     t: 'Aziende e professionisti',
     d: 'Progetti strutturati: un nuovo sito, il rifacimento di una piattaforma, un prodotto digitale con obiettivi chiari.',
@@ -51,70 +54,67 @@ const AUDIENCES = [
     href: '/contatti#progetto-strutturato',
     cta: 'Write to me in English',
   },
-];
+]);
 
-const PRINCIPLES = [
+const PRINCIPLES = tr([
   { t: 'Trasparenza', d: 'Prezzi di partenza dichiarati e stato reale di ogni progetto in portfolio.' },
   { t: 'Qualità verificabile', d: 'Siti veloci, accessibili e sicuri, controllati prima e dopo la pubblicazione.' },
   { t: 'Risultati misurati', d: 'Riporto metriche e risultati solo quando sono misurati e verificabili.' },
   { t: 'Continuità', d: 'Un solo interlocutore dal primo confronto alla manutenzione.' },
-];
+]);
 ---
 
 <Layout metadata={metadata} headerTone="dark">
   <div class="c3 c3p">
     <C3PageHero visual="sculpture"
-      kicker="Chi siamo"
-      title="Strategie Digitali e Creazione Siti Web su Misura"
-      accent="su Misura"
-      lead="LS Web Agency è lo studio indipendente di Luca Sanna. Unisce cultura visiva, progettazione UX/UI e sviluppo web per realizzare siti e prodotti digitali su misura, con attenzione a SEO, accessibilità e prestazioni."
+      kicker={t('Chi siamo')}
+      title={t('Strategie Digitali e Creazione Siti Web su Misura')}
+      accent={t('su Misura')}
+      lead={t('LS Web Agency è lo studio indipendente di Luca Sanna. Unisce cultura visiva, progettazione UX/UI e sviluppo web per realizzare siti e prodotti digitali su misura, con attenzione a SEO, accessibilità e prestazioni.')}
       actions={[
-        { text: 'Parla con Luca', href: '/contatti' },
-        { text: 'Vedi lavori', href: '/portfolio', variant: 'secondary' },
+        { text: t('Parla con Luca'), href: h('/contatti') },
+        { text: t('Vedi lavori'), href: h('/portfolio'), variant: 'secondary' },
       ]}
     >
       <dl class="c3-meta" slot="aside">
-        <div><dt>Fondatore</dt><dd>Luca Sanna, web designer e developer</dd></div>
-        <div><dt>Esperienza</dt><dd>Oltre 15 anni di siti web e applicazioni</dd></div>
-        <div><dt>Base</dt><dd>Sassari · da remoto in tutta Italia</dd></div>
-        <div><dt>Lingue</dt><dd>Italiano, inglese</dd></div>
+        <div><dt>{t('Fondatore')}</dt><dd>{t('Luca Sanna, web designer e developer')}</dd></div>
+        <div><dt>{t('Esperienza')}</dt><dd>{t('Oltre 15 anni di siti web e applicazioni')}</dd></div>
+        <div><dt>{t('Base')}</dt><dd>{t('Sassari · da remoto in tutta Italia')}</dd></div>
+        <div><dt>{t('Lingue')}</dt><dd>{t('Italiano, inglese')}</dd></div>
       </dl>
     </C3PageHero>
 
-    <C3Section tone="ivory" id="profilo" index="01" kicker="Profilo" title="Un designer che scrive il codice." accent="scrive il codice.">
+    <C3Section tone="ivory" id="profilo" index="01" kicker={t('Profilo')} title={t('Un designer che scrive il codice.')} accent={t('scrive il codice.')}>
       <div class="c3-phero-grid">
         <div class="c3-up">
           <p class="c3-stmt-s">
-            <strong>LS Web Agency</strong> è un progetto fondato da <strong>Luca Sanna</strong>, web designer e developer con
-            oltre 15 anni di esperienza nello sviluppo di siti web e applicazioni.
+            <strong>{t('LS Web Agency')}</strong> {t('è un progetto fondato da')} <strong>{t('Luca Sanna')}</strong>{t(', web designer e developer con oltre 15 anni di esperienza nello sviluppo di siti web e applicazioni.')}
           </p>
           <p class="c3-lead">
-            Vengo dalla pittura e dalla grafica: composizione, colore e gerarchia sono il punto di partenza di ogni
-            interfaccia. Poi viene il codice, scritto per il progetto e non adattato da un tema. Seguo ogni lavoro in prima
-            persona, dal primo confronto al rilascio e alla manutenzione.
+            {t('Vengo dalla pittura e dalla grafica: composizione, colore e gerarchia sono il punto di partenza di ogni interfaccia. Poi viene il codice, scritto per il progetto e non adattato da un tema. Seguo ogni lavoro in prima persona, dal primo confronto al rilascio e alla manutenzione.')}
           </p>
         </div>
         <dl class="c3-meta c3-up">
           <div>
-            <dt>Formazione</dt>
+            <dt>{t('Formazione')}</dt>
             <dd>
-              Artistica, con una pratica pittorica attiva ·
-              <a class="c3-link" href="/portfolio/luca-sanna-artista-contemporaneo">il lavoro artistico</a>
+              {t('Artistica, con una pratica pittorica attiva ·')}
+              <a class="c3-link" href={h('/portfolio/luca-sanna-artista-contemporaneo')}>{t('il lavoro artistico')}</a>
             </dd>
           </div>
-          <div><dt>Ruolo</dt><dd>Direzione visiva, UX/UI e sviluppo front-end</dd></div>
-          <div><dt>Interlocutore</dt><dd>Uno solo, per tutto il progetto</dd></div>
-          <div><dt>Progetti propri</dt><dd>PreventivoDentale, Canapalandia, LUGHE, YoArtly</dd></div>
+          <div><dt>{t('Ruolo')}</dt><dd>{t('Direzione visiva, UX/UI e sviluppo front-end')}</dd></div>
+          <div><dt>{t('Interlocutore')}</dt><dd>{t('Uno solo, per tutto il progetto')}</dd></div>
+          <div><dt>{t('Progetti propri')}</dt><dd>{t('PreventivoDentale, Canapalandia, LUGHE, YoArtly')}</dd></div>
         </dl>
       </div>
     </C3Section>
 
-    <C3Section tone="deep" id="metodo" index="02" kicker="Metodo" title="Un metodo, quattro fasi.">
+    <C3Section tone="deep" id="metodo" index="02" kicker={t('Metodo')} title={t('Un metodo, quattro fasi.')}>
       <ol class="c3-route">
         {
           METHOD.map((m, i) => (
             <li class="c3-up">
-              <span class="c3-route-n">Fase {i + 1}</span>
+              <span class="c3-route-n">{t('Fase')} {i + 1}</span>
               <h3>{m.t}</h3>
               <p>{m.d}</p>
             </li>
@@ -127,10 +127,10 @@ const PRINCIPLES = [
       tone="ivory"
       id="competenze"
       index="03"
-      kicker="Competenze e strumenti"
-      title="Dal segno all’interfaccia."
-      accent="all’interfaccia."
-      lead="Dalla composizione visiva al codice, gli strumenti che utilizzo nei progetti presentati nel portfolio e in questo sito."
+      kicker={t('Competenze e strumenti')}
+      title={t('Dal segno all’interfaccia.')}
+      accent={t('all’interfaccia.')}
+      lead={t('Dalla composizione visiva al codice, gli strumenti che utilizzo nei progetti presentati nel portfolio e in questo sito.')}
     >
       <div class="c3-cols">
         {
@@ -148,7 +148,7 @@ const PRINCIPLES = [
       </div>
     </C3Section>
 
-    <C3Section tone="anth" id="con-chi-lavoro" index="04" kicker="Con chi lavoro" title="Tre modi di collaborare.">
+    <C3Section tone="anth" id="con-chi-lavoro" index="04" kicker={t('Con chi lavoro')} title={t('Tre modi di collaborare.')}>
       <div class="c3-cols">
         {
           AUDIENCES.map((a) => (
@@ -169,7 +169,7 @@ const PRINCIPLES = [
       </div>
     </C3Section>
 
-    <C3Section tone="dark" id="principi" index="05" kicker="Principi" title="Come lavoro, in concreto.">
+    <C3Section tone="dark" id="principi" index="05" kicker={t('Principi')} title={t('Come lavoro, in concreto.')}>
       <div class="c3-cols">
         {
           PRINCIPLES.map((p) => (

@@ -1,9 +1,12 @@
 ---
 import Layout from '@/layouts/PageLayout.astro';
+import { useT } from '@/i18n/t';
+
+const { t, tr } = useT(Astro.url, 'pages/terms');
 
 export const prerender = true;
 
-const metadata = {
+const metadata = tr({
   title: 'Termini e Condizioni | LS Web Agency',
   description: 'Condizioni generali di utilizzo del sito e dei servizi offerti da LS Web Agency.',
   canonical: '/terms',
@@ -21,14 +24,14 @@ const metadata = {
     handle: '@lswebagency',
     site: '@lswebagency',
   },
-};
+});
 ---
 
 <Layout metadata={metadata}>
   <!-- JSON-LD -->
   <script
     type="application/ld+json"
-    set:html={JSON.stringify({
+    set:html={JSON.stringify(tr({
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "Termini e Condizioni - LS Web Agency",
@@ -39,52 +42,50 @@ const metadata = {
         "name": "LS Web Agency",
         "logo": "https://lswebagency.com/images/logo.png"
       }
-    })}
+    }))}
   />
 
   <section class="container mx-auto px-6 py-12 text-lg text-gray-700 dark:text-gray-300">
     <h1 class="text-3xl font-bold text-center text-gray-900 dark:text-white mb-6">
-      Termini e Condizioni
+      {t('Termini e Condizioni')}
     </h1>
 
     <p class="text-center max-w-3xl mx-auto mb-8">
-      Ultimo aggiornamento: <strong>14 Marzo 2025</strong>
+      {t('Ultimo aggiornamento:')} <strong>{t('14 Marzo 2025')}</strong>
     </p>
 
-    <h2 class="text-2xl font-semibold mt-8">1. Interpretazione e Definizioni</h2>
+    <h2 class="text-2xl font-semibold mt-8">{t('1. Interpretazione e Definizioni')}</h2>
 
-    <h3 class="text-xl font-semibold mt-6">1.1 Interpretazione</h3>
-    <p>Le parole con l'iniziale maiuscola hanno un significato specifico, come definito nelle sezioni seguenti.</p>
+    <h3 class="text-xl font-semibold mt-6">{t('1.1 Interpretazione')}</h3>
+    <p>{t("Le parole con l'iniziale maiuscola hanno un significato specifico, come definito nelle sezioni seguenti.")}</p>
 
-    <h3 class="text-xl font-semibold mt-6">1.2 Definizioni</h3>
+    <h3 class="text-xl font-semibold mt-6">{t('1.2 Definizioni')}</h3>
     <ul class="list-disc list-inside">
-      <li><strong>Azienda:</strong> LS Web Agency, con sede a Sassari, Italia.</li>
-      <li><strong>Servizio:</strong> Il sito web <a href="https://lswebagency.com" class="text-violet-500 underline">LS Web Agency</a> e i relativi servizi.</li>
-      <li><strong>Utente:</strong> Qualsiasi individuo o azienda che accede al Servizio.</li>
-      <li><strong>Termini:</strong> Le presenti condizioni che regolano l'uso del Servizio.</li>
+      <li><strong>{t('Azienda:')}</strong> {t('LS Web Agency, con sede a Sassari, Italia.')}</li>
+      <li><strong>{t('Servizio:')}</strong> {t('Il sito web')} <a href="https://lswebagency.com" class="text-violet-500 underline">{t('LS Web Agency')}</a> {t('e i relativi servizi.')}</li>
+      <li><strong>{t('Utente:')}</strong> {t('Qualsiasi individuo o azienda che accede al Servizio.')}</li>
+      <li><strong>{t('Termini:')}</strong> {t("Le presenti condizioni che regolano l'uso del Servizio.")}</li>
     </ul>
 
-    <h2 class="text-2xl font-semibold mt-8">2. Accettazione dei Termini</h2>
+    <h2 class="text-2xl font-semibold mt-8">{t('2. Accettazione dei Termini')}</h2>
     <p>
-      L'uso del nostro sito e dei nostri servizi implica l'accettazione delle presenti condizioni.
-      Se non accetti i Termini, ti invitiamo a non utilizzare il Servizio.
+      {t("L'uso del nostro sito e dei nostri servizi implica l'accettazione delle presenti condizioni. Se non accetti i Termini, ti invitiamo a non utilizzare il Servizio.")}
     </p>
 
-    <h2 class="text-2xl font-semibold mt-8">3. Limitazioni di Responsabilità</h2>
+    <h2 class="text-2xl font-semibold mt-8">{t('3. Limitazioni di Responsabilità')}</h2>
     <p>
-      LS Web Agency non è responsabile per danni derivanti dall'uso del Servizio, salvo diversa disposizione di legge.
+      {t("LS Web Agency non è responsabile per danni derivanti dall'uso del Servizio, salvo diversa disposizione di legge.")}
     </p>
 
-    <h2 class="text-2xl font-semibold mt-8">4. Modifiche ai Termini</h2>
+    <h2 class="text-2xl font-semibold mt-8">{t('4. Modifiche ai Termini')}</h2>
     <p>
-      Ci riserviamo il diritto di modificare i Termini in qualsiasi momento.
-      Le modifiche saranno effettive dalla loro pubblicazione sul sito.
+      {t('Ci riserviamo il diritto di modificare i Termini in qualsiasi momento. Le modifiche saranno effettive dalla loro pubblicazione sul sito.')}
     </p>
 
-    <h2 class="text-2xl font-semibold mt-8">5. Contatti</h2>
+    <h2 class="text-2xl font-semibold mt-8">{t('5. Contatti')}</h2>
     <p>
-      Per qualsiasi domanda sui presenti Termini e Condizioni, puoi contattarci via email:
-      <a href="mailto:info@lswebagency.com" class="text-violet-500 underline">info@lswebagency.com</a>.
+      {t('Per qualsiasi domanda sui presenti Termini e Condizioni, puoi contattarci via email:')}
+      <a href="mailto:info@lswebagency.com" class="text-violet-500 underline">{t('info@lswebagency.com')}</a>.
     </p>
   </section>
 </Layout>

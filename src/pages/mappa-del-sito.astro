@@ -1,9 +1,15 @@
 ---
 import Layout from '@/layouts/PageLayout.astro';
 import { fetchPosts } from '@/utils/blog';
+import { getPortfolio, portfolioBase } from '@/data/c3/portfolio-archive';
 import { getPermalink } from '@/utils/permalinks';
 import { getCollection } from 'astro:content';
-import { PRACTICES, SECONDARY } from '@/data/c3/services';
+import { PRACTICES as PRACTICES_IT, SECONDARY as SECONDARY_IT } from '@/data/c3/services';
+import { useT } from '@/i18n/t';
+
+const { locale, t, h, tr } = useT(Astro.url, 'pages/mappa-del-sito');
+const PRACTICES = tr(PRACTICES_IT);
+const SECONDARY = tr(SECONDARY_IT);
 
 export const prerender = true;
 
@@ -16,12 +22,12 @@ const normalizeEntrySlug = (entry: any) =>
     .toLowerCase();
 
 /* ---------------- Dati dinamici ---------------- */
-const posts = await fetchPosts().catch(() => []);
-const portfolioItems = await getCollection('portfolio').catch(() => []);
+const posts = await fetchPosts(locale).catch(() => []);
+const portfolioItems = (await getPortfolio(locale)).all;
 const cities = (await getCollection('cities').catch(() => [])).filter((entry) => entry.data.published === true);
 
 /* ---------------- Pagine statiche ---------------- */
-const staticPages = [
+const staticPages = tr([
   { title: 'Home', url: '/' },
   { title: 'Chi Siamo', url: '/chi-siamo' },
   { title: 'Servizi', url: '/servizi' },
@@ -31,7 +37,7 @@ const staticPages = [
   { title: 'Contatti', url: '/contatti' },
   { title: 'Blog', url: '/blog' },
   { title: 'Local', url: '/local' },
-];
+]);
 
 const serviceLinks = Array.from(new Map(
   [...PRACTICES, ...SECONDARY].flatMap((group) => group.links)
@@ -40,26 +46,26 @@ const serviceLinks = Array.from(new Map(
 ).values());
 
 /* ---------------- SEO ---------------- */
-const metadata = {
+const metadata = tr({
   title: 'Mappa del Sito — LS Web Agency',
   description:
     'Elenco completo di pagine, articoli del blog, progetti portfolio e pagine Local.',
   canonical: '/mappa-del-sito',
   robots: { index: true, follow: true },
-};
+});
 ---
 
 <Layout metadata={metadata}>
   <section class="container mx-auto px-6 py-12">
-    <h1 class="text-4xl font-bold text-center mb-8">Mappa del Sito</h1>
+    <h1 class="text-4xl font-bold text-center mb-8">{t('Mappa del Sito')}</h1>
     <p class="text-center text-lg text-muted mb-10">
-      Qui trovi l'elenco di tutte le pagine del sito, inclusi articoli, portfolio e pagine Local.
+      {t("Qui trovi l'elenco di tutte le pagine del sito, inclusi articoli, portfolio e pagine Local.")}
     </p>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
       <!-- Pagine Principali -->
       <div>
-        <h2 class="text-2xl font-semibold mb-4">Pagine Principali</h2>
+        <h2 class="text-2xl font-semibold mb-4">{t('Pagine Principali')}</h2>
         <ul class="space-y-2">
           {staticPages.map((page) => (
             <li>
@@ -71,7 +77,7 @@ const metadata = {
 
       <!-- Servizi e percorsi specialistici -->
       <div>
-        <h2 class="text-2xl font-semibold mb-4">Servizi e percorsi specialistici</h2>
+        <h2 class="text-2xl font-semibold mb-4">{t('Servizi e percorsi specialistici')}</h2>
         <ul class="space-y-2">
           {serviceLinks.map((link) => (
             <li><a href={link.href} class="text-primary hover:underline">{link.label}</a></li>
@@ -81,7 +87,7 @@ const metadata = {
 
       <!-- Articoli del Blog -->
       <div>
-        <h2 class="text-2xl font-semibold mb-4">Articoli del Blog</h2>
+        <h2 class="text-2xl font-semibold mb-4">{t('Articoli del Blog')}</h2>
         <ul class="space-y-2">
           {posts.map((post) => (
             <li>
@@ -93,7 +99,7 @@ const metadata = {
 
       <!-- Portfolio -->
       <div>
-        <h2 class="text-2xl font-semibold mb-4">Portfolio</h2>
+        <h2 class="text-2xl font-semibold mb-4">{t('Portfolio')}</h2>
         <ul class="space-y-2">
           {portfolioItems
             .slice()
@@ -105,7 +111,7 @@ const metadata = {
               const title = (item as any).data?.title ?? (item as any).id;
               return (
                 <li>
-                  <a href={`/portfolio/${slug}`} class="text-primary hover:underline">{title}</a>
+                  <a href={`${portfolioBase(locale)}/${slug}`} class="text-primary hover:underline">{title}</a>
                 </li>
               );
             })}
@@ -114,7 +120,7 @@ const metadata = {
 
       <!-- Pagine Local (collassabile) -->
       <div>
-        <h2 class="text-2xl font-semibold mb-4">Pagine Local</h2>
+        <h2 class="text-2xl font-semibold mb-4">{t('Pagine Local')}</h2>
 
         <!-- Grid: 2 colonne su md, 3 su lg -->
         <div id="localList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
@@ -135,7 +141,7 @@ const metadata = {
               const hidden = i >= 24;
               return (
                 <a
-                  href={`/local/${slug}`}
+                  href={h(`/local/${slug}`)}
                   class:list={[
                     'text-primary hover:underline',
                     { 'hidden': hidden, 'block': !hidden }
@@ -158,7 +164,7 @@ const metadata = {
               aria-expanded="false"
               aria-controls="localList"
             >
-              Mostra tutte
+              {t('Mostra tutte')}
             </button>
           </div>
         )}
@@ -169,6 +175,7 @@ const metadata = {
   {/* Script inline per il toggle */}
   <script is:inline>
     document.addEventListener('DOMContentLoaded', () => {
+      const translate = (text) => window.__lsT?.(text) ?? text;
       const btn = document.getElementById('toggleLocal');
       const grid = document.getElementById('localList');
       if (!btn || !grid) return;
@@ -179,7 +186,7 @@ const metadata = {
           el.classList.toggle('block', expanded);
         });
         btn.setAttribute('aria-expanded', String(expanded));
-        btn.textContent = expanded ? 'Mostra meno' : 'Mostra tutte';
+        btn.textContent = translate(expanded ? 'Mostra meno' : 'Mostra tutte');
       };
 
       let expanded = false;

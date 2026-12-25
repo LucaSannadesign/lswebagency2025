@@ -1,4 +1,7 @@
 ---
+import { useT } from '@/i18n/t';
+
+const { h } = useT(Astro.url, 'components/ux/PersonalizedCta');
 // CTA first-party basata su lswa_last_service_interest (localStorage, solo browser).
 ---
 
@@ -12,7 +15,7 @@
     <p id="lswa-personalized-cta-text" class="mt-3 text-base text-brand-ink/80 dark:text-slate-300 leading-relaxed"></p>
     <a
       id="lswa-personalized-cta-link"
-      href="/contatti"
+      href={h('/contatti')}
       class="mt-5 inline-flex items-center justify-center rounded-full px-6 py-3 text-base font-semibold text-white bg-brand-purple hover:bg-brand-purple/90 dark:bg-violet-600 dark:hover:bg-violet-500 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:ring-offset-2"
     ></a>
   </aside>
@@ -20,6 +23,10 @@
 
 <script is:inline>
   (function () {
+    // Sulle pagine inglesi __lsT traduce testi e link; altrove li restituisce invariati.
+    function translate(text) {
+      return window.__lsT ? window.__lsT(text) : text;
+    }
     var STORAGE_KEY = 'lswa_last_service_interest';
 
     var CTA_BY_SERVICE = {
@@ -93,10 +100,10 @@
           return;
         }
 
-        titleEl.textContent = content.title;
-        textEl.textContent = content.text;
-        linkEl.textContent = content.cta;
-        linkEl.setAttribute('href', content.href);
+        titleEl.textContent = translate(content.title);
+        textEl.textContent = translate(content.text);
+        linkEl.textContent = translate(content.cta);
+        linkEl.setAttribute('href', translate(content.href));
         el.classList.remove('hidden');
       } catch {
         hideCta(el);

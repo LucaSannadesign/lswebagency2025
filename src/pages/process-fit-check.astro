@@ -3,23 +3,26 @@ import Layout from '@/layouts/PageLayout.astro';
 import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import ProcessFitCheckWidget from '@/components/ProcessFitCheck';
 import { Icon } from 'astro-icon/components';
+import { clientDict, useT } from '@/i18n/t';
 
-const metadata = {
+const { t, h, tr, locale } = useT(Astro.url, 'pages/process-fit-check');
+
+const metadata = tr({
   title: 'Automation Fit Score: verifica se un processo è automatizzabile | LS Web Agency',
   description:
     'Valuta gratuitamente se un processo aziendale è adatto all’automazione: frequenza, ripetitività, dati, integrazioni, eccezioni, ownership, KPI e rischio.',
   canonical: '/process-fit-check',
   ignoreTitleTemplate: true,
-};
+});
 ---
 
 <Layout metadata={metadata} headerTone="dark">
   <div class="c3 c3p">
-    <C3PageHero kicker="Strumento gratuito · AI Operations" title="Capisci se il tuo processo merita davvero un’automazione." accent="merita davvero un’automazione." size="l" visual="geometry" lead="Rispondi a 8 domande in 2–3 minuti: ottieni un Automation Fit Score anonimo da 0 a 100 e un esito GO, PREPARARE o NO-GO. Il punteggio deriva da regole, non da un modello AI." />
+    <C3PageHero kicker={t('Strumento gratuito · AI Operations')} title={t('Capisci se il tuo processo merita davvero un’automazione.')} accent={t('merita davvero un’automazione.')} size="l" visual="geometry" lead={t('Rispondi a 8 domande in 2–3 minuti: ottieni un Automation Fit Score anonimo da 0 a 100 e un esito GO, PREPARARE o NO-GO. Il punteggio deriva da regole, non da un modello AI.')} />
   </div>
 
   <section class="relative z-10 container mx-auto max-w-5xl px-4 pb-14 sm:px-6 md:-mt-5 md:pb-20">
-    <ProcessFitCheckWidget client:load />
+    <ProcessFitCheckWidget client:load dict={clientDict('ProcessFitCheck', locale)} />
   </section>
 
   <section class="border-y border-neutral-200 bg-neutral-50/70 dark:border-neutral-800 dark:bg-neutral-900/25">
@@ -27,33 +30,33 @@ const metadata = {
       <div class="grid gap-5 md:grid-cols-3">
         <article class="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900/60">
           <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300"><Icon name="tabler:gauge" class="h-5 w-5" /></div>
-          <h2 class="mt-4 text-lg font-bold">Cosa misura</h2>
-          <p class="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">Frequenza, ripetitività, maturità dei dati, integrabilità, eccezioni, ownership e possibilità di costruire una baseline.</p>
+          <h2 class="mt-4 text-lg font-bold">{t('Cosa misura')}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">{t('Frequenza, ripetitività, maturità dei dati, integrabilità, eccezioni, ownership e possibilità di costruire una baseline.')}</p>
         </article>
 
         <article class="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900/60">
           <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300"><Icon name="tabler:ban" class="h-5 w-5" /></div>
-          <h2 class="mt-4 text-lg font-bold">Cosa non fa</h2>
-          <p class="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">Non promette ROI e non considera automaticamente idoneo un processo soltanto perché tecnicamente si può collegare a un modello AI.</p>
+          <h2 class="mt-4 text-lg font-bold">{t('Cosa non fa')}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">{t('Non promette ROI e non considera automaticamente idoneo un processo soltanto perché tecnicamente si può collegare a un modello AI.')}</p>
         </article>
 
         <article class="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900/60">
           <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300"><Icon name="tabler:shield-exclamation" class="h-5 w-5" /></div>
-          <h2 class="mt-4 text-lg font-bold">Perché il rischio è separato</h2>
-          <p class="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">Un processo sensibile o irreversibile non può compensare il rischio con un punteggio alto su volume o dati.</p>
+          <h2 class="mt-4 text-lg font-bold">{t('Perché il rischio è separato')}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">{t('Un processo sensibile o irreversibile non può compensare il rischio con un punteggio alto su volume o dati.')}</p>
         </article>
       </div>
     </div>
   </section>
 
   <section class="container mx-auto max-w-4xl px-6 py-12 text-center md:py-16">
-    <p class="text-sm font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">Dopo il risultato</p>
-    <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-bold tracking-tight md:text-4xl">Il test serve a capire se vale la pena approfondire, non a venderti un’automazione a tutti i costi.</h2>
+    <p class="text-sm font-semibold uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300">{t('Dopo il risultato')}</p>
+    <h2 class="mx-auto mt-3 max-w-3xl text-3xl font-bold tracking-tight md:text-4xl">{t('Il test serve a capire se vale la pena approfondire, non a venderti un’automazione a tutti i costi.')}</h2>
     <p class="mx-auto mt-4 max-w-2xl leading-relaxed text-neutral-600 dark:text-neutral-300">
-      Se il caso è promettente, il Process Fit Check professionale da 290 € approfondisce flusso, baseline, API, eccezioni, responsabilità e rischio. Solo dopo si decide se costruire un Pilot Operativo.
+      {t('Se il caso è promettente, il Process Fit Check professionale da 290 € approfondisce flusso, baseline, API, eccezioni, responsabilità e rischio. Solo dopo si decide se costruire un Pilot Operativo.')}
     </p>
-    <a href="/servizi/ai-operations-pmi" class="mt-7 inline-flex min-h-[48px] items-center justify-center rounded-full border border-neutral-300 px-6 py-3 font-semibold transition hover:border-violet-300 hover:bg-violet-50 dark:border-neutral-700 dark:hover:border-violet-800 dark:hover:bg-violet-950/20">
-      Scopri il servizio AI Operations
+    <a href={h('/servizi/ai-operations-pmi')} class="mt-7 inline-flex min-h-[48px] items-center justify-center rounded-full border border-neutral-300 px-6 py-3 font-semibold transition hover:border-violet-300 hover:bg-violet-50 dark:border-neutral-700 dark:hover:border-violet-800 dark:hover:bg-violet-950/20">
+      {t('Scopri il servizio AI Operations')}
     </a>
   </section>
 </Layout>

@@ -149,6 +149,8 @@ type CrmLeadInput = {
   requestedServizioSlug: string;
   requestedPacchettoLabel: string;
   requestedPacchettoSlug: string;
+  /** true se la richiesta arriva dalle pagine inglesi. */
+  english?: boolean;
 };
 
 /**
@@ -189,6 +191,7 @@ async function saveLeadToCrm(input: CrmLeadInput, status: LeadStatus = "nuovo"):
         : []),
       "Lead generato dal form Contatti (sito LS Web Agency).",
       'Origine: form-contatti (mappata su source="altro").',
+      ...(input.english ? ["Lingua: EN"] : []),
       "",
       `Nome: ${input.name}`,
       `Email: ${input.email}`,
@@ -459,6 +462,7 @@ export const POST: APIRoute = async ({ request }) => {
       requestedServizioSlug,
       requestedPacchettoLabel,
       requestedPacchettoSlug,
+      english: data?.locale === "en",
     };
 
     // 6a) Salvataggio CRM (prima dell'email, non bloccante)

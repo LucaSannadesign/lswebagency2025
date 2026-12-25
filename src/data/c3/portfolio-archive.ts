@@ -5,13 +5,19 @@
  * (12 per pagina) e stessi URL di prima.
  */
 import { getCollection } from 'astro:content';
+import type { Locale } from '@/i18n/config';
 import { comparePortfolioByRecency } from '@/utils/portfolio-order';
 import { FEATURED_IDS, statusOf, STATUS_ORDER, type StatusKey } from './portfolio-status';
 
 export const PER_PAGE = 12;
 
-export async function getPortfolio() {
-  const all = (await getCollection('portfolio', (e) => !(e.data as { draft?: boolean })?.draft))
+/** Base degli URL del portfolio nella lingua richiesta. */
+export const portfolioBase = (locale: Locale) => (locale === 'it' ? '/portfolio' : `/${locale}/work`);
+
+export const portfolioCollection = (locale: Locale) => (locale === 'it' ? 'portfolio' : 'portfolioEn');
+
+export async function getPortfolio(locale: Locale = 'it') {
+  const all = (await getCollection(portfolioCollection(locale), (e) => !(e.data as { draft?: boolean })?.draft))
     .slice()
     .sort(comparePortfolioByRecency);
   const featured = FEATURED_IDS.map((id) => all.find((e) => e.id === id)).filter(Boolean) as typeof all;

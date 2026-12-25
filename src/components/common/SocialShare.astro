@@ -1,5 +1,8 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { useT } from '@/i18n/t';
+
+const { t: translate } = useT(Astro.url, 'components/common/SocialShare');
 
 export interface Props {
   text: string;
@@ -23,12 +26,12 @@ const telegramHref = `https://t.me/share/url?url=${u}&text=${t}`;
   class={`inline-flex items-center gap-3 whitespace-nowrap text-neutral-500 ${className}`}
   id="aw-share-bar"
 >
-  <span class="font-bold text-slate-500 dark:text-slate-400">Share:</span>
+  <span class="font-bold text-slate-500 dark:text-slate-400">{translate('Share:')}</span>
 
   <!-- Facebook (lasciato come button: gestito dallo script del tema) -->
   <button
     class="ml-1"
-    title="Facebook Share"
+    title={translate('Facebook Share')}
     data-aw-social-share="facebook"
     data-aw-url={shareUrl}
     data-aw-text={text}
@@ -42,7 +45,7 @@ const telegramHref = `https://t.me/share/url?url=${u}&text=${t}`;
   <!-- LinkedIn (script del tema) -->
   <button
     class="ml-1"
-    title="LinkedIn Share"
+    title={translate('LinkedIn Share')}
     data-aw-social-share="linkedin"
     data-aw-url={shareUrl}
     data-aw-text={text}
@@ -56,7 +59,7 @@ const telegramHref = `https://t.me/share/url?url=${u}&text=${t}`;
   <!-- WhatsApp (script del tema) -->
   <button
     class="ml-1"
-    title="WhatsApp Share"
+    title={translate('WhatsApp Share')}
     data-aw-social-share="whatsapp"
     data-aw-url={shareUrl}
     data-aw-text={text}
@@ -73,8 +76,8 @@ const telegramHref = `https://t.me/share/url?url=${u}&text=${t}`;
     href={telegramHref}
     target="_blank"
     rel="noopener noreferrer"
-    title="Telegram Share"
-    aria-label="Condividi su Telegram"
+    title={translate('Telegram Share')}
+    aria-label={translate('Condividi su Telegram')}
   >
     <Icon
       name="tabler:brand-telegram"
@@ -85,7 +88,7 @@ const telegramHref = `https://t.me/share/url?url=${u}&text=${t}`;
   <!-- Email (script del tema) -->
   <button
     class="ml-1"
-    title="Email Share"
+    title={translate('Email Share')}
     data-aw-social-share="mail"
     data-aw-url={shareUrl}
     data-aw-text={text}

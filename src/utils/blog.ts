@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import type { MetaData, Post } from '@/types';
 import type { ImageMetadata } from 'astro';
+import type { Locale } from '@/i18n/config';
 import { APP_BLOG } from 'astrowind:config';
 import {
   cleanSlug,
@@ -108,7 +109,7 @@ export const getPostImageForComponent = (
 /* -------------------------------------------------------------------------- */
 /* Normalizzazione di un singolo post (CollectionEntry<'post'> -> Post)       */
 /* -------------------------------------------------------------------------- */
-const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> => {
+const getNormalizedPost = async (post: CollectionEntry<'post' | 'postEn'>, locale: Locale): Promise<Post> => {
   const { id, data } = post;
   const { Content, remarkPluginFrontmatter } = await render(post);
 
@@ -202,12 +203,10 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
   return {
     id,
     slug,
-    permalink: await generatePermalink({
-      id,
-      slug,
-      publishDate,
-      category: category?.slug,
-    }),
+    permalink:
+      locale === 'it'
+        ? await generatePermalink({ id, slug, publishDate, category: category?.slug })
+        : `${locale}/blog/${slug}`,
 
     publishDate,
     updateDate,
@@ -234,9 +233,9 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
 /* -------------------------------------------------------------------------- */
 /* Caricamento e caching                                                      */
 /* -------------------------------------------------------------------------- */
-const load = async function (): Promise<Array<Post>> {
-  const posts = await getCollection('post');
-  const normalizedPosts = posts.map(async (post) => await getNormalizedPost(post));
+const load = async function (locale: Locale): Promise<Array<Post>> {
+  const posts = await getCollection(locale === 'it' ? 'post' : 'postEn');
+  const normalizedPosts = posts.map(async (post) => await getNormalizedPost(post, locale));
 
   const results = (await Promise.all(normalizedPosts))
     .sort((a, b) => b.publishDate.valueOf() - a.publishDate.valueOf())
@@ -245,7 +244,7 @@ const load = async function (): Promise<Array<Post>> {
   return results;
 };
 
-let _posts: Array<Post>;
+const _posts: Partial<Record<Locale, Array<Post>>> = {};
 
 /* -------------------------------------------------------------------------- */
 /* Flag di feature dal config                                                 */
@@ -269,12 +268,7 @@ export const blogPostsPerPage = APP_BLOG?.postsPerPage;
 /* -------------------------------------------------------------------------- */
 /* API                                                                        */
 /* -------------------------------------------------------------------------- */
-export const fetchPosts = async (): Promise<Array<Post>> => {
-  if (!_posts) {
-    _posts = await load();
-  }
-  return _posts;
-};
+export const fetchPosts = async (locale: Locale = 'it'): Promise<Array<Post>> => (_posts[locale] ??= await load(locale));
 
 export const findPostsBySlugs = async (slugs: Array<string>): Promise<Array<Post>> => {
   if (!Array.isArray(slugs)) return [];
@@ -288,9 +282,9 @@ export const findPostsBySlugs = async (slugs: Array<string>): Promise<Array<Post
   }, []);
 };
 
-export const findPostsByIds = async (ids: Array<string>): Promise<Array<Post>> => {
+export const findPostsByIds = async (ids: Array<string>, locale: Locale = 'it'): Promise<Array<Post>> => {
   if (!Array.isArray(ids)) return [];
-  const posts = await fetchPosts();
+  const posts = await fetchPosts(locale);
 
   return ids.reduce(function (r: Array<Post>, id: string) {
     posts.some(function (post: Post) {
@@ -300,9 +294,9 @@ export const findPostsByIds = async (ids: Array<string>): Promise<Array<Post>> =
   }, []);
 };
 
-export const findLatestPosts = async ({ count }: { count?: number }): Promise<Array<Post>> => {
+export const findLatestPosts = async ({ count, locale }: { count?: number; locale?: Locale }): Promise<Array<Post>> => {
   const _count = count || 4;
-  const posts = await fetchPosts();
+  const posts = await fetchPosts(locale);
   return posts ? posts.slice(0, _count) : [];
 };
 
@@ -326,9 +320,9 @@ export const findPopularPosts = async ({ count }: { count?: number }): Promise<A
   return posts ? posts.slice(0, _count) : [];
 };
 
-export const getStaticPathsBlogList = async ({ paginate }: { paginate: PaginateFunction }) => {
+export const getStaticPathsBlogList = async ({ paginate, locale }: { paginate: PaginateFunction; locale?: Locale }) => {
   if (!isBlogEnabled || !isBlogListRouteEnabled) return [];
-  return paginate(await fetchPosts(), {
+  return paginate(await fetchPosts(locale), {
     params: { blog: BLOG_BASE || undefined },
     pageSize: blogPostsPerPage,
   });
@@ -344,10 +338,10 @@ export const getStaticPathsBlogPost = async () => {
   }));
 };
 
-export const getStaticPathsBlogCategory = async ({ paginate }: { paginate: PaginateFunction }) => {
+export const getStaticPathsBlogCategory = async ({ paginate, locale }: { paginate: PaginateFunction; locale?: Locale }) => {
   if (!isBlogEnabled || !isBlogCategoryRouteEnabled) return [];
 
-  const posts = await fetchPosts();
+  const posts = await fetchPosts(locale);
   const categories: Record<string, { slug: string; title: string }> = {};
   posts.map((post) => {
     if (post.category?.slug) {
@@ -367,10 +361,10 @@ export const getStaticPathsBlogCategory = async ({ paginate }: { paginate: Pagin
   );
 };
 
-export const getStaticPathsBlogTag = async ({ paginate }: { paginate: PaginateFunction }) => {
+export const getStaticPathsBlogTag = async ({ paginate, locale }: { paginate: PaginateFunction; locale?: Locale }) => {
   if (!isBlogEnabled || !isBlogTagRouteEnabled) return [];
 
-  const posts = await fetchPosts();
+  const posts = await fetchPosts(locale);
   const tags: Record<string, { slug: string; title: string }> = {};
   posts.map((post) => {
     if (Array.isArray(post.tags)) {
@@ -417,8 +411,8 @@ export async function getStaticPaths() {
 /* -------------------------------------------------------------------------- */
 /* Related posts                                                              */
 /* -------------------------------------------------------------------------- */
-export async function getRelatedPosts(originalPost: Post, maxResults: number = 4): Promise<Post[]> {
-  const allPosts = await fetchPosts();
+export async function getRelatedPosts(originalPost: Post, maxResults: number = 4, locale: Locale = 'it'): Promise<Post[]> {
+  const allPosts = await fetchPosts(locale);
   const originalTagsSet = new Set(originalPost.tags ? originalPost.tags.map((tag) => tag.slug) : []);
 
   const postsWithScores = allPosts.reduce(

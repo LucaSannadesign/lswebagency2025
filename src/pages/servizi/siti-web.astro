@@ -3,18 +3,21 @@ import Layout from '@/layouts/PageLayout.astro';
 import { Icon } from 'astro-icon/components';
 import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import C3Section from '@/components/c3/page/C3Section.astro';
+import { useT } from '@/i18n/t';
 
-const metadata = {
+const { t, h, tr } = useT(Astro.url, 'pages/servizi/siti-web');
+
+const metadata = tr({
   title: 'Realizzazione siti web professionali per PMI | LS Web Agency',
   description:
     "Progetto siti web professionali per PMI e professionisti: struttura chiara, form, SEO e tracciamento integrati fin dall'inizio, non aggiunti dopo.",
   canonical: '/servizi/siti-web',
   robots: { index: true, follow: true },
-};
+});
 
 const WHATSAPP = 'https://wa.me/393403223494?text=Ciao%2C%20vorrei%20informazioni%20su%20un%20sito%20web%20strategico.';
 
-const FEATURES = [
+const FEATURES = tr([
         {
           icon: 'tabler:layout',
           title: 'Struttura orientata alle richieste',
@@ -40,8 +43,8 @@ const FEATURES = [
           title: 'Tracciamento e automazioni leggere',
           desc: 'Monitoraggio delle conversioni e piccoli flussi automatici — notifiche, reminder, risposte iniziali — integrati nel sito.',
         },
-      ];
-const REASONS = [
+      ]);
+const REASONS = tr([
   {
     "title": "Progetto orientato alle richieste",
     "desc": "Parto da come arrivano i contatti oggi e da come vuoi gestirli domani. Ogni scelta — struttura, contenuti, form — serve a generare e qualificare richieste, non a riempire pagine."
@@ -58,37 +61,37 @@ const REASONS = [
     "title": "Misurazione e crescita modulare",
     "desc": "Tracciamento delle conversioni integrato e base solida da cui partire: puoi aggiungere SEO, automazioni o nuove sezioni nel tempo, senza rifare il sito da zero."
   }
-];
+]);
 ---
 
 <Layout metadata={metadata} headerTone="dark">
   <div class="c3 c3p c4-service-detail">
     <C3PageHero
-      kicker="Siti web strategici"
-      title="Siti web strategici per acquisire e gestire richieste clienti"
-      accent="per acquisire e gestire richieste clienti"
+      kicker={t('Siti web strategici')}
+      title={t('Siti web strategici per acquisire e gestire richieste clienti')}
+      accent={t('per acquisire e gestire richieste clienti')}
       size="l"
-      lead="Progetto siti web su misura che aiutano le persone a comprendere la tua offerta e a contattarti. Struttura, contenuti, interfaccia, SEO e misurazione sono pensati insieme, fin dall’inizio."
+      lead={t('Progetto siti web su misura che aiutano le persone a comprendere la tua offerta e a contattarti. Struttura, contenuti, interfaccia, SEO e misurazione sono pensati insieme, fin dall’inizio.')}
       actions={[
-        { text: 'Richiedi preventivo sito', href: '/contatti?servizio=siti-web' },
-        { text: 'WhatsApp', href: WHATSAPP, variant: 'secondary', external: true },
+        { text: t('Richiedi preventivo sito'), href: h('/contatti?servizio=siti-web') },
+        { text: t('WhatsApp'), href: WHATSAPP, variant: 'secondary', external: true },
       ]}
     >
       <p class="c4-service-local">
-        Seguo aziende e professionisti in tutta Italia, anche interamente da remoto. Se la tua attività ha sede a Sassari, trovi tipologie di progetto e indicazioni sui preventivi nella pagina dedicata alla
-        <a href="/servizi/creazione-siti-web-sassari">creazione di siti web a Sassari</a>.
+        {t('Seguo aziende e professionisti in tutta Italia, anche interamente da remoto. Se la tua attività ha sede a Sassari, trovi tipologie di progetto e indicazioni sui preventivi nella pagina dedicata alla')}
+        <a href={h('/servizi/creazione-siti-web-sassari')}>{t('creazione di siti web a Sassari')}</a>.
       </p>
       <div slot="aside" class="c4-service-aside">
         <figure class="c4-service-visual">
-          <img src="/images/creazione-sito-web-professionale.webp" alt="Sito web strategico orientato ad acquisire e gestire richieste clienti" width="800" height="600" loading="eager" decoding="async" />
+          <img src="/images/creazione-sito-web-professionale.webp" alt={t('Sito web strategico orientato ad acquisire e gestire richieste clienti')} width="800" height="600" loading="eager" decoding="async" />
         </figure>
-        <ul class="c4-service-tags" aria-label="Caratteristiche">
-          <li>Richieste clienti</li><li>Form &amp; CTA</li><li>SEO &amp; tracking</li>
+        <ul class="c4-service-tags" aria-label={t('Caratteristiche')}>
+          <li>{t('Richieste clienti')}</li><li>{t('Form & CTA')}</li><li>{t('SEO & tracking')}</li>
         </ul>
       </div>
     </C3PageHero>
 
-    <C3Section tone="ivory" id="cosa-include" index="01" kicker="Il progetto" title="Cosa include un sito web strategico" lead="Form, SEO, tracciamento e gestione richieste fanno parte del sito — non servizi separati da aggiungere in un secondo momento.">
+    <C3Section tone="ivory" id="cosa-include" index="01" kicker={t('Il progetto')} title={t('Cosa include un sito web strategico')} lead={t('Form, SEO, tracciamento e gestione richieste fanno parte del sito — non servizi separati da aggiungere in un secondo momento.')}>
       <div class="c4-service-features">
         {FEATURES.map((item, i) => (
           <article class="c4-service-feature">
@@ -103,7 +106,7 @@ const REASONS = [
       </div>
     </C3Section>
 
-    <C3Section tone="deep" id="perche-sceglierci" index="02" kicker="Metodo" title="Perché scegliere LS Web Agency">
+    <C3Section tone="deep" id="perche-sceglierci" index="02" kicker={t('Metodo')} title={t('Perché scegliere LS Web Agency')}>
       <div class="c4-service-reasons">
         {REASONS.map((item, i) => (
           <article class="c4-service-reason">
@@ -114,10 +117,10 @@ const REASONS = [
       </div>
     </C3Section>
 
-    <C3Section tone="ivory" id="progetto" index="03" kicker="Contatti" title="Parliamo del tuo progetto web" lead="Raccontami obiettivi, tipologia di clienti e come gestisci oggi i contatti: valuto il progetto e preparo una proposta di sito strategico su misura.">
+    <C3Section tone="ivory" id="progetto" index="03" kicker={t('Contatti')} title={t('Parliamo del tuo progetto web')} lead={t('Raccontami obiettivi, tipologia di clienti e come gestisci oggi i contatti: valuto il progetto e preparo una proposta di sito strategico su misura.')}>
       <div class="c4-service-actions">
-        <a class="c3-btn c3-btn--p" href="/contatti?servizio=siti-web">Richiedi preventivo sito <Icon name="tabler:arrow-right" class="c3-ico" aria-hidden="true" /></a>
-        <a class="c3-btn c3-btn--s" href={WHATSAPP} target="_blank" rel="noopener noreferrer"><Icon name="tabler:brand-whatsapp" class="c3-ico" aria-hidden="true" /> Scrivimi su WhatsApp</a>
+        <a class="c3-btn c3-btn--p" href={h('/contatti?servizio=siti-web')}>{t('Richiedi preventivo sito')} <Icon name="tabler:arrow-right" class="c3-ico" aria-hidden="true" /></a>
+        <a class="c3-btn c3-btn--s" href={WHATSAPP} target="_blank" rel="noopener noreferrer"><Icon name="tabler:brand-whatsapp" class="c3-ico" aria-hidden="true" /> {t('Scrivimi su WhatsApp')}</a>
       </div>
     </C3Section>
   </div>

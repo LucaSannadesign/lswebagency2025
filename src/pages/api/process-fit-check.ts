@@ -149,6 +149,7 @@ export const POST: APIRoute = async ({ request }) => {
     const notes = [
       'Lead generato dal Process Fit Check (AI Operations) — LS Web Agency.',
       'Origine: process-fit-check (mappata su source="altro").',
+      ...(body.locale === 'en' ? ['Lingua: EN'] : []),
       '',
       `Automation Fit Score: ${result.score}/100`,
       `Esito: ${result.outcome}`,

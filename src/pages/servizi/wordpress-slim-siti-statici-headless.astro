@@ -7,10 +7,13 @@ import Button from '@/components/ui/Button.astro';
 
 // ✅ importa l’immagine da src/assets (niente più 404)
 import heroImg from '@/assets/images/wordpress-slim-lswebagency.webp';
+import { useT } from '@/i18n/t';
+
+const { t, h, tr } = useT(Astro.url, 'pages/servizi/wordpress-slim-siti-statici-headless');
 
 const PAGE_URL = 'https://www.lswebagency.com/servizi/wordpress-slim-siti-statici-headless';
 
-const metadata = {
+const metadata = tr({
   title: 'WordPress Slim: Siti Statici o Headless | LS Web Agency',
   description:
     'Trasforma WordPress in una soluzione statica o headless per massime performance, sicurezza e SEO. Migrazione, build pipeline e manutenzione semplificata.',
@@ -83,46 +86,45 @@ const metadata = {
       ]
     }
   ]
-};
+});
 ---
 
 <Layout metadata={metadata}>
   <!-- HERO -->
   <Hero
-    tagline="Siti WordPress più veloci e sicuri"
-    image={{ src: heroImg, alt: 'Siti statici e headless WordPress' }}
+    tagline={t('Siti WordPress più veloci e sicuri')}
+    image={{ src: heroImg, alt: t('Siti statici e headless WordPress') }}
   >
     <span slot="title">
-      <span class="text-accent text-gradient dark:text-white highlight">WordPress Slim</span>: alleggerisci il tuo sito
+      <span class="text-accent text-gradient dark:text-white highlight">{t('WordPress Slim')}</span>{t(': alleggerisci il tuo sito')}
     </span>
 
     <span slot="subtitle">
-      Migrazione verso soluzioni <strong>statiche</strong> o <strong>headless</strong> per migliorare prestazioni, sicurezza e SEO.
+      {t('Migrazione verso soluzioni')} <strong>{t('statiche')}</strong> {t('o')} <strong>{t('headless')}</strong> {t('per migliorare prestazioni, sicurezza e SEO.')}
     </span>
 
     <span slot="actions">
-      <Button variant="primary" href="/mini-analisi">Richiedi una valutazione gratuita</Button>
+      <Button variant="primary" href={h('/mini-analisi')}>{t('Richiedi una valutazione gratuita')}</Button>
     </span>
   </Hero>
 
   <!-- INTRO -->
   <section id="cos-e" class="max-w-3xl mx-auto px-6 md:px-8 py-12 text-lg text-gray-700 dark:text-gray-300">
-    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Cos’è WordPress Slim?</h2>
+    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">{t('Cos’è WordPress Slim?')}</h2>
     <p class="mb-4">
-      È un servizio di conversione che trasforma il tuo sito WordPress classico in una versione
-      <strong>statica</strong> o <strong>headless</strong>, per ottenere maggiore velocità, sicurezza e semplicità di gestione.
+      {t('È un servizio di conversione che trasforma il tuo sito WordPress classico in una versione')}
+      <strong>{t('statica')}</strong> {t('o')} <strong>{t('headless')}</strong>{t(', per ottenere maggiore velocità, sicurezza e semplicità di gestione.')}
     </p>
     <p class="mb-0">
-      Utilizziamo stack moderni (Astro, Next.js, Hugo) e pipeline di build per rendere il sito più leggero e performante,
-      mantenendo l’editing facile tramite WordPress come backend.
+      {t('Utilizziamo stack moderni (Astro, Next.js, Hugo) e pipeline di build per rendere il sito più leggero e performante, mantenendo l’editing facile tramite WordPress come backend.')}
     </p>
   </section>
 
   <!-- BENEFIT -->
   <Features2
     id="benefici"
-    title="Perché scegliere WordPress Slim"
-    subtitle="I benefici principali del passaggio a una soluzione moderna e leggera."
+    title={t('Perché scegliere WordPress Slim')}
+    subtitle={t('I benefici principali del passaggio a una soluzione moderna e leggera.')}
     columns={4}
     classes={{
       container: "max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6 xl:gap-8",
@@ -132,54 +134,54 @@ const metadata = {
       icon: "text-2xl mb-2 opacity-80",
     }}
     items={[
-      { title: '🚀 Prestazioni migliorate', description: 'Rendering statico e assets ottimizzati: caricamenti rapidi e migliore esperienza utente.' },
-      { title: '🔒 Più sicurezza', description: 'Nessun backend esposto: riduzione drastica della superficie d’attacco contro bot e malware.' },
-      { title: '📉 Costi ridotti', description: 'Hosting più economico, meno patch critiche e manutenzione semplificata.' },
-      { title: '🧠 SEO facilitata', description: 'Markup pulito, struttura chiara, Core Web Vitals migliori: Google ti premierà.' },
+      { title: t('🚀 Prestazioni migliorate'), description: t('Rendering statico e assets ottimizzati: caricamenti rapidi e migliore esperienza utente.') },
+      { title: t('🔒 Più sicurezza'), description: t('Nessun backend esposto: riduzione drastica della superficie d’attacco contro bot e malware.') },
+      { title: t('📉 Costi ridotti'), description: t('Hosting più economico, meno patch critiche e manutenzione semplificata.') },
+      { title: t('🧠 SEO facilitata'), description: t('Markup pulito, struttura chiara, Core Web Vitals migliori: Google ti premierà.') },
     ]}
   />
 
   <!-- PROCESSO -->
   <section id="processo" class="max-w-7xl mx-auto px-6 md:px-8 py-12">
-    <h2 class="text-2xl md:text-3xl font-bold mb-6">Come funziona la migrazione</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Come funziona la migrazione')}</h2>
     <div class="grid gap-6 md:grid-cols-2">
       <article class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold mb-1">1) Audit & Strategia</h3>
-        <p class="text-neutral-700 dark:text-neutral-300 text-sm">Analisi del sito attuale, mappa URL, plugin, editor (Gutenberg/Elementor/Divi) e definizione approccio statico o headless.</p>
+        <h3 class="font-semibold mb-1">{t('1) Audit & Strategia')}</h3>
+        <p class="text-neutral-700 dark:text-neutral-300 text-sm">{t('Analisi del sito attuale, mappa URL, plugin, editor (Gutenberg/Elementor/Divi) e definizione approccio statico o headless.')}</p>
       </article>
       <article class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold mb-1">2) Setup Tecnico</h3>
-        <p class="text-neutral-700 dark:text-neutral-300 text-sm">Estrazione contenuti via API, generazione statica/SSR, ottimizzazione immagini, CSS/JS split, CDN.</p>
+        <h3 class="font-semibold mb-1">{t('2) Setup Tecnico')}</h3>
+        <p class="text-neutral-700 dark:text-neutral-300 text-sm">{t('Estrazione contenuti via API, generazione statica/SSR, ottimizzazione immagini, CSS/JS split, CDN.')}</p>
       </article>
       <article class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold mb-1">3) SEO & Redirect</h3>
-        <p class="text-neutral-700 dark:text-neutral-300 text-sm">Sitemap, canonical, robots, schema, meta equivalenti; redirect 301 e verifica Google Search Console.</p>
+        <h3 class="font-semibold mb-1">{t('3) SEO & Redirect')}</h3>
+        <p class="text-neutral-700 dark:text-neutral-300 text-sm">{t('Sitemap, canonical, robots, schema, meta equivalenti; redirect 301 e verifica Google Search Console.')}</p>
       </article>
       <article class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold mb-1">4) Build & Deploy</h3>
-        <p class="text-neutral-700 dark:text-neutral-300 text-sm">Pipeline CI/CD con anteprime di staging, test Core Web Vitals e pubblicazione su hosting ottimizzato.</p>
+        <h3 class="font-semibold mb-1">{t('4) Build & Deploy')}</h3>
+        <p class="text-neutral-700 dark:text-neutral-300 text-sm">{t('Pipeline CI/CD con anteprime di staging, test Core Web Vitals e pubblicazione su hosting ottimizzato.')}</p>
       </article>
     </div>
   </section>
 
   <!-- STATICO vs HEADLESS -->
   <section id="scelta" class="max-w-7xl mx-auto px-6 md:px-8 pb-4">
-    <h2 class="text-2xl md:text-3xl font-bold mb-4">Statico o Headless: cosa scegliere?</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Statico o Headless: cosa scegliere?')}</h2>
     <div class="grid gap-6 md:grid-cols-2">
       <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold mb-2">Quando conviene <span class="whitespace-nowrap">Statico</span></h3>
+        <h3 class="font-semibold mb-2">{t('Quando conviene')} <span class="whitespace-nowrap">{t('Statico')}</span></h3>
         <ul class="list-disc pl-5 text-sm text-neutral-700 dark:text-neutral-300 space-y-1">
-          <li>Sito informativo/editoriale con aggiornamenti periodici</li>
-          <li>Massima velocità e sicurezza senza server dinamico</li>
-          <li>Budget ottimizzato e manutenzione minima</li>
+          <li>{t('Sito informativo/editoriale con aggiornamenti periodici')}</li>
+          <li>{t('Massima velocità e sicurezza senza server dinamico')}</li>
+          <li>{t('Budget ottimizzato e manutenzione minima')}</li>
         </ul>
       </div>
       <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="font-semibold mb-2">Quando conviene <span class="whitespace-nowrap">Headless</span></h3>
+        <h3 class="font-semibold mb-2">{t('Quando conviene')} <span class="whitespace-nowrap">{t('Headless')}</span></h3>
         <ul class="list-disc pl-5 text-sm text-neutral-700 dark:text-neutral-300 space-y-1">
-          <li>Funzionalità dinamiche (es. aree riservate, filtri complessi)</li>
-          <li>Integrazioni con servizi esterni (CRM, e-commerce, ecc.)</li>
-          <li>Front-end custom con framework moderni</li>
+          <li>{t('Funzionalità dinamiche (es. aree riservate, filtri complessi)')}</li>
+          <li>{t('Integrazioni con servizi esterni (CRM, e-commerce, ecc.)')}</li>
+          <li>{t('Front-end custom con framework moderni')}</li>
         </ul>
       </div>
     </div>
@@ -188,8 +190,8 @@ const metadata = {
   <!-- SERVIZI CORRELATI -->
   <section id="correlati" class="py-10">
     <Features2
-      title="Servizi correlati"
-      subtitle="Integra WordPress Slim con queste soluzioni per risultati ancora migliori."
+      title={t('Servizi correlati')}
+      subtitle={t('Integra WordPress Slim con queste soluzioni per risultati ancora migliori.')}
       columns={4}
       classes={{
         container: "max-w-7xl mx-auto px-6 md:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6 xl:gap-8",
@@ -197,28 +199,28 @@ const metadata = {
       }}
       items={[
         {
-          title: "Ottimizzazione SEO",
-          description: "Analisi tecnica, contenuti e link building per spingere ranking e traffico.",
+          title: t("Ottimizzazione SEO"),
+          description: t("Analisi tecnica, contenuti e link building per spingere ranking e traffico."),
           icon: "tabler:chart-line",
-          href: "/servizi/ottimizzazione-seo-siti-web",
+          href: h("/servizi/ottimizzazione-seo-siti-web"),
         },
         {
-          title: "Accessibilità Digitale Avanzata",
-          description: "Adeguamenti WCAG/AgID per un sito inclusivo e conforme.",
+          title: t("Accessibilità Digitale Avanzata"),
+          description: t("Adeguamenti WCAG/AgID per un sito inclusivo e conforme."),
           icon: "tabler:wheelchair",
-          href: "/servizi/accessibilita-digitale-avanzata",
+          href: h("/servizi/accessibilita-digitale-avanzata"),
         },
         {
-          title: "Assistente AI per sito e WhatsApp",
-          description: "Risposte automatiche alle FAQ, raccolta ordinata delle richieste e passaggio a una persona quando serve.",
+          title: t("Assistente AI per sito e WhatsApp"),
+          description: t("Risposte automatiche alle FAQ, raccolta ordinata delle richieste e passaggio a una persona quando serve."),
           icon: "tabler:message-chatbot",
-          href: "/servizi/assistente-ai-sito-whatsapp",
+          href: h("/servizi/assistente-ai-sito-whatsapp"),
         },
         {
-          title: "Local SEO Booster",
-          description: "Ottimizza Google Business Profile e recensioni per farti trovare vicino ai clienti.",
+          title: t("Local SEO Booster"),
+          description: t("Ottimizza Google Business Profile e recensioni per farti trovare vicino ai clienti."),
           icon: "tabler:map-pin",
-          href: "/servizi/seo-locale",
+          href: h("/servizi/seo-locale"),
         },
       ]}
     />
@@ -226,37 +228,37 @@ const metadata = {
 
   <!-- FAQ -->
   <section id="faq" class="max-w-3xl mx-auto px-6 md:px-8 py-12">
-    <h2 class="text-2xl md:text-3xl font-bold mb-6">Domande frequenti</h2>
+    <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Domande frequenti')}</h2>
 
     <details class="rounded-xl p-4 ring-1 ring-neutral-200 dark:ring-neutral-800 mb-3 bg-white/80 dark:bg-neutral-900/40">
-      <summary class="font-medium cursor-pointer">Quanto tempo richiede la migrazione?</summary>
+      <summary class="font-medium cursor-pointer">{t('Quanto tempo richiede la migrazione?')}</summary>
       <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
-        Dipende da dimensioni e complessità. Dopo l’audit, definiamo un piano con milestone e staging pubblico per le verifiche.
+        {t('Dipende da dimensioni e complessità. Dopo l’audit, definiamo un piano con milestone e staging pubblico per le verifiche.')}
       </p>
     </details>
 
     <details class="rounded-xl p-4 ring-1 ring-neutral-200 dark:ring-neutral-800 mb-3 bg-white/80 dark:bg-neutral-900/40">
-      <summary class="font-medium cursor-pointer">Posso mantenere il tema/visual builder?</summary>
+      <summary class="font-medium cursor-pointer">{t('Posso mantenere il tema/visual builder?')}</summary>
       <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
-        In statico: convertiamo il risultato in HTML/CSS ottimizzato. In headless: ricreiamo il frontend con componenti moderni, mantenendo WordPress come editor.
+        {t('In statico: convertiamo il risultato in HTML/CSS ottimizzato. In headless: ricreiamo il frontend con componenti moderni, mantenendo WordPress come editor.')}
       </p>
     </details>
 
     <details class="rounded-xl p-4 ring-1 ring-neutral-200 dark:ring-neutral-800 mb-3 bg-white/80 dark:bg-neutral-900/40">
-      <summary class="font-medium cursor-pointer">Cosa cambia in manutenzione?</summary>
+      <summary class="font-medium cursor-pointer">{t('Cosa cambia in manutenzione?')}</summary>
       <p class="mt-2 text-sm text-neutral-700 dark:text-neutral-300">
-        Aggiornamenti ridotti sul frontend e meno rischi di rotture. Restano aggiornamenti di sicurezza/compatibilità sul backend WordPress (headless) e sulla pipeline.
+        {t('Aggiornamenti ridotti sul frontend e meno rischi di rotture. Restano aggiornamenti di sicurezza/compatibilità sul backend WordPress (headless) e sulla pipeline.')}
       </p>
     </details>
   </section>
 
   <!-- CTA FINALE -->
   <CallToAction
-    title="Vuoi alleggerire e velocizzare il tuo sito WordPress?"
-    subtitle="Parliamone: valutiamo statico o headless in base a obiettivi, budget e roadmap."
+    title={t('Vuoi alleggerire e velocizzare il tuo sito WordPress?')}
+    subtitle={t('Parliamone: valutiamo statico o headless in base a obiettivi, budget e roadmap.')}
     actions={[
-      { variant: "primary", text: "Richiedi una consulenza gratuita", href: "/contatti" },
-      { text: "Scopri l’ottimizzazione SEO", href: "/servizi/ottimizzazione-seo-siti-web" },
+      { variant: "primary", text: t("Richiedi una consulenza gratuita"), href: h("/contatti") },
+      { text: t("Scopri l’ottimizzazione SEO"), href: h("/servizi/ottimizzazione-seo-siti-web") },
     ]}
   />
 </Layout>

@@ -135,6 +135,7 @@ type AssistantLead = {
   serviceInterest: string;
   conversationSummary?: string;
   pageUrl?: string;
+  english?: boolean;
 };
 
 /**
@@ -156,6 +157,7 @@ function buildNotes(lead: AssistantLead, isHoneypot = false): string {
         ]
       : []),
     'Origine: site_assistant',
+    ...(lead.english ? ['Lingua: EN'] : []),
     `Intento: ${lead.intent || '—'}`,
     `Servizio di interesse: ${lead.serviceInterest || '—'}`,
     `Sito segnalato: ${lead.websiteUrl || '—'}`,
@@ -373,6 +375,7 @@ export const POST: APIRoute = async ({ request }) => {
       intent,
       serviceInterest,
       conversationSummary,
+      english: body.locale === 'en',
       pageUrl,
     };
 

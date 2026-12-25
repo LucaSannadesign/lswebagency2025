@@ -2,8 +2,13 @@
 // /src/pages/local/[slug].astro
 import Layout from "@/layouts/PageLayout.astro";
 import { getCollection, type CollectionEntry } from "astro:content";
+import { useT } from '@/i18n/t';
+
+const { t, h, tr } = useT(Astro.url, 'pages/local/slug');
 
 export const prerender = true;
+
+type Props = Record<string, never>;
 
 /* 1) Pre-generazione rotte statiche */
 export async function getStaticPaths() {
@@ -19,7 +24,7 @@ const all = await getCollection("cities").catch((): CollectionEntry<"cities">[] 
 const entry = all.find((e) => e?.data?.slug === slug);
 const notFound = !entry || entry.data?.published !== true;
 
-const d = entry?.data;
+const d = tr(entry?.data);
 const name = d?.name ?? slug;
 
 /* 3) Metadati */
@@ -30,17 +35,17 @@ const cityRobots = typeof rawRobots === "string" ? undefined : rawRobots;
 
 const metadata = notFound
   ? {
-      title: "Local — pagina non trovata | LS Web Agency",
-      description: "La pagina richiesta non è disponibile.",
-      canonical: "/local",
+      title: t("Local — pagina non trovata | LS Web Agency"),
+      description: t("La pagina richiesta non è disponibile."),
+      canonical: h("/local"),
       robots: { index: false, follow: true }
     }
   : {
-      title: d?.metadata?.title ?? `${name} — Servizi Local | LS Web Agency`,
+      title: d?.metadata?.title ?? t(`${name} — Servizi Local | LS Web Agency`),
       description:
         d?.metadata?.description ??
-        `Siti web, SEO locale e automazioni AI per attività a ${name}.`,
-      canonical: `/local/${slug}`,
+        t(`Siti web, SEO locale e automazioni AI per attività a ${name}.`),
+      canonical: h(`/local/${slug}`),
       robots: cityRobots ?? { index: true, follow: true }
     };
 
@@ -52,27 +57,27 @@ const schema = notFound
       ? {
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
-          name: "LS Web Agency di Luca Sanna",
+          name: t("LS Web Agency di Luca Sanna"),
           url: `https://lswebagency.com/local/${slug}`,
           telephone: "+39 340 322 3494",
           address: {
             "@type": "PostalAddress",
-            addressLocality: "Sassari",
+            addressLocality: t("Sassari"),
             addressRegion: "SS",
             addressCountry: "IT"
           },
-          areaServed: "Sardegna"
+          areaServed: t("Sardegna")
         }
       : {
           "@context": "https://schema.org",
           "@type": "Service",
-          name: `Servizi Web & AI — ${name}`,
-          provider: { "@type": "Organization", name: "LS Web Agency" },
+          name: t(`Servizi Web & AI — ${name}`),
+          provider: { "@type": "Organization", name: t("LS Web Agency") },
           areaServed: name
         });
 
 /* 5) Servizi consigliati (fallback se non definiti nel JSON) */
-const DEFAULT_SERVICES = [
+const DEFAULT_SERVICES = tr([
   {
     title: "WordPress Slim",
     description: "Siti statici/headless: veloci, sicuri, SEO-ready.",
@@ -88,7 +93,7 @@ const DEFAULT_SERVICES = [
     description: "Risposte automatiche su sito/WhatsApp alle FAQ.",
     href: "/servizi/assistente-ai-sito-whatsapp"
   }
-];
+]);
 const services = Array.isArray(d?.services) && d.services.length ? d.services : DEFAULT_SERVICES;
 ---
 
@@ -99,12 +104,12 @@ const services = Array.isArray(d?.services) && d.services.length ? d.services : 
 
   {notFound ? (
     <section class="container mx-auto px-6 py-16 text-center">
-      <h1 class="text-3xl md:text-5xl font-bold">Pagina non trovata</h1>
+      <h1 class="text-3xl md:text-5xl font-bold">{t('Pagina non trovata')}</h1>
       <p class="mt-4 text-neutral-600 dark:text-neutral-300">
-        La pagina local richiesta non esiste o non è stata pubblicata.
+        {t('La pagina local richiesta non esiste o non è stata pubblicata.')}
       </p>
       <p class="mt-6">
-        <a class="text-emerald-700 underline" href="/servizi/seo-locale">← Torna all’elenco città</a>
+        <a class="text-emerald-700 underline" href={h('/servizi/seo-locale')}>{t('← Torna all’elenco città')}</a>
       </p>
     </section>
   ) : (
@@ -112,32 +117,32 @@ const services = Array.isArray(d?.services) && d.services.length ? d.services : 
       <section class="relative overflow-hidden">
         <div class="container mx-auto px-6 pt-16 pb-10 text-center">
           <span class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm ring-1 ring-emerald-300/60">
-            Servizi Local
+            {t('Servizi Local')}
           </span>
           <h1 class="mt-4 text-3xl md:text-5xl font-bold">
-            Web Design, SEO & AI a {name}
+            {t('Web Design, SEO & AI a')} {name}
           </h1>
           <p class="mx-auto mt-4 max-w-2xl text-lg text-neutral-600 dark:text-neutral-300">
-            {d?.description ?? "Siti veloci, Local SEO e integrazioni AI per aumentare contatti e conversioni."}
+            {d?.description ?? t("Siti veloci, Local SEO e integrazioni AI per aumentare contatti e conversioni.")}
           </p>
           <p class="mx-auto mt-5 max-w-2xl text-sm text-neutral-600 dark:text-neutral-300">
-            LS Web Agency ha sede a Sassari e lavora con attività in tutta la Sardegna, anche da remoto.
+            {t('LS Web Agency ha sede a Sassari e lavora con attività in tutta la Sardegna, anche da remoto.')}
           </p>
-          <nav aria-label="Percorso territoriale" class="mt-5 text-sm">
-            <a href="/local" class="underline underline-offset-4">Servizi nelle città della Sardegna</a>
+          <nav aria-label={t('Percorso territoriale')} class="mt-5 text-sm">
+            <a href={h('/local')} class="underline underline-offset-4">{t('Servizi nelle città della Sardegna')}</a>
             <span aria-hidden="true"> / </span>
             <span aria-current="page">{name}</span>
           </nav>
           <div class="mt-8">
-            <a href="/contatti" class="inline-block rounded-xl px-5 py-3 ring-1 ring-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20">
-              Richiedi una consulenza
+            <a href={h('/contatti')} class="inline-block rounded-xl px-5 py-3 ring-1 ring-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/20">
+              {t('Richiedi una consulenza')}
             </a>
           </div>
         </div>
       </section>
 
       <section class="container mx-auto px-6 py-12 border-t">
-        <h2 class="text-2xl md:text-3xl font-semibold mb-6">Servizi consigliati</h2>
+        <h2 class="text-2xl md:text-3xl font-semibold mb-6">{t('Servizi consigliati')}</h2>
         <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
           {services.map((s) => (
             <a href={s.href ?? "#"} class="block rounded-xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-900/20">
@@ -149,14 +154,14 @@ const services = Array.isArray(d?.services) && d.services.length ? d.services : 
       </section>
 
       <section class="container mx-auto px-6 py-12 border-t">
-        <h2 class="text-2xl md:text-3xl font-semibold mb-4">FAQ rapide</h2>
+        <h2 class="text-2xl md:text-3xl font-semibold mb-4">{t('FAQ rapide')}</h2>
         <details class="mb-3">
-          <summary class="cursor-pointer">Serve un incontro in sede?</summary>
-          <p class="mt-2">Lavoriamo anche da remoto; se utile, organizziamo sopralluoghi e meeting in presenza.</p>
+          <summary class="cursor-pointer">{t('Serve un incontro in sede?')}</summary>
+          <p class="mt-2">{t('Lavoriamo anche da remoto; se utile, organizziamo sopralluoghi e meeting in presenza.')}</p>
         </details>
         <details class="mb-3">
-          <summary class="cursor-pointer">Tempi di consegna?</summary>
-          <p class="mt-2">Progetti snelli in 2–4 settimane; componenti AI in pochi giorni dal brief.</p>
+          <summary class="cursor-pointer">{t('Tempi di consegna?')}</summary>
+          <p class="mt-2">{t('Progetti snelli in 2–4 settimane; componenti AI in pochi giorni dal brief.')}</p>
         </details>
       </section>
     </>

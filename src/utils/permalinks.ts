@@ -85,6 +85,20 @@ export const getHomePermalink = (): string => getPermalink('/');
 /** */
 export const getBlogPermalink = (): string => getPermalink(BLOG_BASE);
 
+/** Percorsi del blog nella lingua richiesta. */
+export const blogPaths = (locale: string) =>
+  locale === 'it'
+    ? {
+        index: getBlogPermalink(),
+        category: (slug: string) => getPermalink(slug, 'category'),
+        tag: (slug: string) => getPermalink(slug, 'tag'),
+      }
+    : {
+        index: `/${locale}/blog`,
+        category: (slug: string) => `/${locale}/blog/category/${slug}`,
+        tag: (slug: string) => `/${locale}/blog/tag/${slug}`,
+      };
+
 /** */
 export const getAsset = (path: string): string =>
   '/' +

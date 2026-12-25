@@ -2,8 +2,11 @@
 import Layout from '@/layouts/PageLayout.astro';
 import Hero from '@/components/widgets/Hero.astro';
 import { Icon } from 'astro-icon/components';
+import { useT } from '@/i18n/t';
 
-const metadata = {
+const { t, h, tr } = useT(Astro.url, 'pages/servizi/sprint-ottimizzazione');
+
+const metadata = tr({
   title: 'Sprint di Ottimizzazione | Performance e conversioni',
   description:
     'Interventi mirati in 10-15 giorni per migliorare conversione, performance e misurazione del tuo sito. Per cliniche, studi e e-commerce.',
@@ -19,36 +22,36 @@ const metadata = {
     handle: '@lswebagency',
     site: '@lswebagency',
   },
-};
+});
 
-const heroImage = {
+const heroImage = tr({
   src: '/images/hero-sprint-ottimizzazione.webp',
   alt: 'Sprint di Ottimizzazione - Dashboard con metriche di performance e conversione',
   width: 1920,
   height: 1080,
-};
+});
 ---
 
 <Layout metadata={metadata}>
   <!-- HERO -->
   <Hero
-    tagline="Intervento mirato · 10-15 giorni"
+    tagline={t('Intervento mirato · 10-15 giorni')}
     image={heroImage}
     actions={[
-      { text: 'Richiedi una valutazione', href: '/contatti', variant: 'primary' },
+      { text: t('Richiedi una valutazione'), href: h('/contatti'), variant: 'primary' },
     ]}
     gradientClass="from-violet-600/15 via-violet-500/10 to-transparent dark:from-violet-500/25 dark:via-violet-400/15"
   >
-    <span slot="title">Sprint di Ottimizzazione</span>
-    <span slot="subtitle">Conversione, performance e misurazione: interventi mirati in 10–15 giorni.</span>
+    <span slot="title">{t('Sprint di Ottimizzazione')}</span>
+    <span slot="subtitle">{t('Conversione, performance e misurazione: interventi mirati in 10–15 giorni.')}</span>
   </Hero>
 
   <!-- PER CHI È -->
   <section class="container mx-auto px-6 py-12">
     <div class="max-w-3xl mb-8">
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">Per chi è</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Per chi è')}</h2>
       <p class="text-neutral-700 dark:text-neutral-300">
-        Sprint di ottimizzazione mirato per <strong>cliniche, studi professionali ed e-commerce</strong> che vogliono migliorare risultati concreti in tempi rapidi.
+        {t('Sprint di ottimizzazione mirato per')} <strong>{t('cliniche, studi professionali ed e-commerce')}</strong> {t('che vogliono migliorare risultati concreti in tempi rapidi.')}
       </p>
     </div>
 
@@ -57,27 +60,27 @@ const heroImage = {
       <article id="cliniche-studi" class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50 shadow-sm">
         <div class="flex items-center gap-3 mb-4">
           <Icon name="tabler:medical-cross" class="w-8 h-8 text-primary dark:text-violet-400" />
-          <h3 class="text-xl font-semibold">Cliniche e Studi</h3>
+          <h3 class="text-xl font-semibold">{t('Cliniche e Studi')}</h3>
         </div>
         <p class="text-neutral-700 dark:text-neutral-300 mb-4">
-          Ottimizzazioni mirate per aumentare prenotazioni online, migliorare l'esperienza utente e misurare l'efficacia del sito.
+          {t("Ottimizzazioni mirate per aumentare prenotazioni online, migliorare l'esperienza utente e misurare l'efficacia del sito.")}
         </p>
         <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
           <li class="flex gap-2">
             <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
-            <span>Ottimizzazione form prenotazioni e CTA</span>
+            <span>{t('Ottimizzazione form prenotazioni e CTA')}</span>
           </li>
           <li class="flex gap-2">
             <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
-            <span>Velocità e Core Web Vitals</span>
+            <span>{t('Velocità e Core Web Vitals')}</span>
           </li>
           <li class="flex gap-2">
             <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
-            <span>Setup tracking conversioni (Google Analytics, pixel)</span>
+            <span>{t('Setup tracking conversioni (Google Analytics, pixel)')}</span>
           </li>
           <li class="flex gap-2">
             <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
-            <span>Ottimizzazione mobile-first</span>
+            <span>{t('Ottimizzazione mobile-first')}</span>
           </li>
         </ul>
       </article>
@@ -86,27 +89,27 @@ const heroImage = {
       <article id="ecommerce" class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50 shadow-sm">
         <div class="flex items-center gap-3 mb-4">
           <Icon name="tabler:shopping-cart" class="w-8 h-8 text-primary dark:text-violet-400" />
-          <h3 class="text-xl font-semibold">E-commerce</h3>
+          <h3 class="text-xl font-semibold">{t('E-commerce')}</h3>
         </div>
         <p class="text-neutral-700 dark:text-neutral-300 mb-4">
-          Interventi mirati su funnel di conversione, performance e misurazione per aumentare vendite e ridurre abbandoni.
+          {t('Interventi mirati su funnel di conversione, performance e misurazione per aumentare vendite e ridurre abbandoni.')}
         </p>
         <ul class="space-y-2 text-sm text-neutral-600 dark:text-neutral-300">
           <li class="flex gap-2">
             <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
-            <span>Ottimizzazione checkout e carrello</span>
+            <span>{t('Ottimizzazione checkout e carrello')}</span>
           </li>
           <li class="flex gap-2">
             <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
-            <span>Performance pagine prodotto e categoria</span>
+            <span>{t('Performance pagine prodotto e categoria')}</span>
           </li>
           <li class="flex gap-2">
             <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
-            <span>Setup e-commerce tracking (GA4, conversioni)</span>
+            <span>{t('Setup e-commerce tracking (GA4, conversioni)')}</span>
           </li>
           <li class="flex gap-2">
             <Icon name="tabler:check" class="w-5 h-5 text-primary dark:text-violet-400 shrink-0" />
-            <span>Ottimizzazione immagini e caricamento</span>
+            <span>{t('Ottimizzazione immagini e caricamento')}</span>
           </li>
         </ul>
       </article>
@@ -117,9 +120,9 @@ const heroImage = {
   <section class="bg-neutral-50 dark:bg-neutral-950/40">
     <div class="container mx-auto px-6 py-12">
       <div class="max-w-3xl mb-8">
-        <h2 class="text-2xl md:text-3xl font-bold mb-4">Cosa ottieni</h2>
+        <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Cosa ottieni')}</h2>
         <p class="text-neutral-700 dark:text-neutral-300">
-          Deliverable concreti e misurabili al termine dello sprint di ottimizzazione.
+          {t('Deliverable concreti e misurabili al termine dello sprint di ottimizzazione.')}
         </p>
       </div>
 
@@ -127,29 +130,29 @@ const heroImage = {
         {[
           {
             icon: 'tabler:chart-line',
-            title: 'Report performance',
+            title: t('Report performance'),
             items: [
-              'Metriche prima/dopo (Core Web Vitals, velocità)',
-              'Analisi conversioni e funnel',
-              'Raccomandazioni prioritarie',
+              t('Metriche prima/dopo (Core Web Vitals, velocità)'),
+              t('Analisi conversioni e funnel'),
+              t('Raccomandazioni prioritarie'),
             ],
           },
           {
             icon: 'tabler:settings',
-            title: 'Ottimizzazioni implementate',
+            title: t('Ottimizzazioni implementate'),
             items: [
-              'Fix tecnici e miglioramenti UX',
-              'Configurazione tracking e analytics',
-              'Documentazione interventi',
+              t('Fix tecnici e miglioramenti UX'),
+              t('Configurazione tracking e analytics'),
+              t('Documentazione interventi'),
             ],
           },
           {
             icon: 'tabler:file-text',
-            title: 'Piano di miglioramento',
+            title: t('Piano di miglioramento'),
             items: [
-              'Roadmap priorità future',
-              'Quick wins identificati',
-              'Linee guida per il team interno',
+              t('Roadmap priorità future'),
+              t('Quick wins identificati'),
+              t('Linee guida per il team interno'),
             ],
           },
         ].map((deliverable) => (
@@ -173,19 +176,19 @@ const heroImage = {
   <!-- COME LAVORO -->
   <section class="container mx-auto px-6 py-12">
     <div class="max-w-3xl mb-8">
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">Come lavoro</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Come lavoro')}</h2>
       <p class="text-neutral-700 dark:text-neutral-300">
-        Processo strutturato in 5 step per massimizzare risultati in 10-15 giorni.
+        {t('Processo strutturato in 5 step per massimizzare risultati in 10-15 giorni.')}
       </p>
     </div>
 
     <div class="grid md:grid-cols-5 gap-4">
       {[
-        { n: '1', title: 'Analisi iniziale', desc: 'Analisi tecnica iniziale: performance, accessibilità e priorità. Identifico i quick wins.' },
-        { n: '2', title: 'Piano d\'azione', desc: 'Roadmap interventi con stima impatto. Approvazione e allineamento obiettivi.' },
-        { n: '3', title: 'Implementazione', desc: 'Ottimizzazioni mirate: fix tecnici, UX, configurazione analytics e tracking.' },
-        { n: '4', title: 'Test e verifica', desc: 'Validazione miglioramenti, test conversioni e verifica metriche.' },
-        { n: '5', title: 'Report finale', desc: 'Documentazione completa: prima/dopo, metriche, raccomandazioni future.' },
+        { n: '1', title: t('Analisi iniziale'), desc: t('Analisi tecnica iniziale: performance, accessibilità e priorità. Identifico i quick wins.') },
+        { n: '2', title: t('Piano d\'azione'), desc: t('Roadmap interventi con stima impatto. Approvazione e allineamento obiettivi.') },
+        { n: '3', title: t('Implementazione'), desc: t('Ottimizzazioni mirate: fix tecnici, UX, configurazione analytics e tracking.') },
+        { n: '4', title: t('Test e verifica'), desc: t('Validazione miglioramenti, test conversioni e verifica metriche.') },
+        { n: '5', title: t('Report finale'), desc: t('Documentazione completa: prima/dopo, metriche, raccomandazioni future.') },
       ].map((step) => (
         <div class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
           <div class="flex items-center gap-2 mb-2">
@@ -204,26 +207,26 @@ const heroImage = {
   <section class="bg-neutral-50 dark:bg-neutral-950/40">
     <div class="container mx-auto px-6 py-12">
       <div class="max-w-3xl">
-        <h2 class="text-2xl md:text-3xl font-bold mb-4">Cosa non include</h2>
+        <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Cosa non include')}</h2>
         <p class="text-neutral-700 dark:text-neutral-300 mb-6">
-          Per trasparenza, ecco cosa <strong>non è incluso</strong> nello sprint di ottimizzazione:
+          {t('Per trasparenza, ecco cosa')} <strong>{t('non è incluso')}</strong> {t('nello sprint di ottimizzazione:')}
         </p>
         <ul class="space-y-3 text-neutral-700 dark:text-neutral-300">
           <li class="flex gap-3">
             <Icon name="tabler:x" class="w-5 h-5 text-neutral-400 shrink-0 mt-0.5" />
-            <span><strong>Consulenza legale o normativa:</strong> non fornisco pareri su GDPR, privacy policy o normative specifiche.</span>
+            <span><strong>{t('Consulenza legale o normativa:')}</strong> {t('non fornisco pareri su GDPR, privacy policy o normative specifiche.')}</span>
           </li>
           <li class="flex gap-3">
             <Icon name="tabler:x" class="w-5 h-5 text-neutral-400 shrink-0 mt-0.5" />
-            <span><strong>Promesse garantite:</strong> miglioramenti basati su best practice, ma non posso garantire risultati specifici (es. "X% conversioni in Y giorni").</span>
+            <span><strong>{t('Promesse garantite:')}</strong> {t('miglioramenti basati su best practice, ma non posso garantire risultati specifici (es. "X% conversioni in Y giorni").')}</span>
           </li>
           <li class="flex gap-3">
             <Icon name="tabler:x" class="w-5 h-5 text-neutral-400 shrink-0 mt-0.5" />
-            <span><strong>Rifacimento completo del sito:</strong> interventi mirati, non redesign totale.</span>
+            <span><strong>{t('Rifacimento completo del sito:')}</strong> {t('interventi mirati, non redesign totale.')}</span>
           </li>
           <li class="flex gap-3">
             <Icon name="tabler:x" class="w-5 h-5 text-neutral-400 shrink-0 mt-0.5" />
-            <span><strong>Supporto continuativo post-sprint:</strong> report e raccomandazioni, ma supporto operativo richiede piano separato.</span>
+            <span><strong>{t('Supporto continuativo post-sprint:')}</strong> {t('report e raccomandazioni, ma supporto operativo richiede piano separato.')}</span>
           </li>
         </ul>
       </div>
@@ -233,26 +236,26 @@ const heroImage = {
   <!-- FAQ -->
   <section class="container mx-auto px-6 py-12">
     <div class="max-w-3xl mb-8">
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">Domande frequenti</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Domande frequenti')}</h2>
     </div>
 
     <div class="grid md:grid-cols-2 gap-4 max-w-5xl">
       {[
         {
-          q: 'Quanto tempo serve per vedere i risultati?',
-          a: 'Performance e velocità: immediati. Conversioni: dipende da traffico e stagionalità, tipicamente 2-4 settimane per trend significativi. Ti fornisco metriche prima/dopo per misurare i miglioramenti.',
+          q: t('Quanto tempo serve per vedere i risultati?'),
+          a: t('Performance e velocità: immediati. Conversioni: dipende da traffico e stagionalità, tipicamente 2-4 settimane per trend significativi. Ti fornisco metriche prima/dopo per misurare i miglioramenti.'),
         },
         {
-          q: 'Serve un audit prima dello sprint?',
-          a: 'Di norma sì: lo sprint interviene su problemi e priorità già individuati. Può partire senza un nuovo audit solo quando questi sono già documentati a sufficienza (ad esempio da un Audit del sito recente). In assenza di priorità chiare, conviene partire dall\'audit.',
+          q: t('Serve un audit prima dello sprint?'),
+          a: t('Di norma sì: lo sprint interviene su problemi e priorità già individuati. Può partire senza un nuovo audit solo quando questi sono già documentati a sufficienza (ad esempio da un Audit del sito recente). In assenza di priorità chiare, conviene partire dall\'audit.'),
         },
         {
-          q: 'Posso scegliere su cosa concentrarmi?',
-          a: 'Sì, possiamo focalizzarci su una sola area (es. solo conversione o solo performance). Il piano si adatta agli obiettivi prioritari del tuo business.',
+          q: t('Posso scegliere su cosa concentrarmi?'),
+          a: t('Sì, possiamo focalizzarci su una sola area (es. solo conversione o solo performance). Il piano si adatta agli obiettivi prioritari del tuo business.'),
         },
         {
-          q: 'Cosa succede dopo lo sprint?',
-          a: 'Ricevi report completo, metriche e raccomandazioni. Se vuoi supporto continuativo o implementazione di ulteriori miglioramenti, possiamo attivare un piano di manutenzione separato.',
+          q: t('Cosa succede dopo lo sprint?'),
+          a: t('Ricevi report completo, metriche e raccomandazioni. Se vuoi supporto continuativo o implementazione di ulteriori miglioramenti, possiamo attivare un piano di manutenzione separato.'),
         },
       ].map((faq) => (
         <details class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
@@ -270,23 +273,23 @@ const heroImage = {
   <section class="container mx-auto px-6 pb-16">
     <div class="rounded-3xl p-8 md:p-12 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-gradient-to-br from-violet-950 via-neutral-900 to-violet-950 text-white">
       <div class="max-w-3xl">
-        <h2 class="text-2xl md:text-3xl font-extrabold mb-4">Pronto a ottimizzare conversione e performance?</h2>
+        <h2 class="text-2xl md:text-3xl font-extrabold mb-4">{t('Pronto a ottimizzare conversione e performance?')}</h2>
         <p class="text-lg text-white/80 leading-relaxed mb-6">
-          Interventi mirati in <strong>10-15 giorni</strong> per migliorare risultati concreti del tuo sito. Analisi, implementazione e misurazione.
+          {t('Interventi mirati in')} <strong>{t('10-15 giorni')}</strong> {t('per migliorare risultati concreti del tuo sito. Analisi, implementazione e misurazione.')}
         </p>
         <div class="flex flex-col sm:flex-row gap-3">
-          <a href="/contatti" class="inline-flex items-center justify-center px-7 py-3 rounded-full font-semibold bg-white text-neutral-900 hover:bg-white/90">
-            Richiedi una valutazione
+          <a href={h('/contatti')} class="inline-flex items-center justify-center px-7 py-3 rounded-full font-semibold bg-white text-neutral-900 hover:bg-white/90">
+            {t('Richiedi una valutazione')}
             <Icon name="tabler:arrow-right" class="w-5 h-5 ml-2" />
           </a>
         </div>
-        <p class="mt-4 text-sm text-white/70">Intervento mirato · Risultati misurabili · 10-15 giorni</p>
+        <p class="mt-4 text-sm text-white/70">{t('Intervento mirato · Risultati misurabili · 10-15 giorni')}</p>
       </div>
     </div>
   </section>
 
   <!-- JSON-LD -->
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" set:html={JSON.stringify(tr({
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Sprint di Ottimizzazione',
@@ -302,5 +305,5 @@ const heroImage = {
       '@type': 'Offer',
       priceCurrency: 'EUR',
     },
-  })} />
+  }))} />
 </Layout>

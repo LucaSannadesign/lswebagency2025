@@ -1,12 +1,15 @@
 ---
 import Layout from '@/layouts/PageLayout.astro';
+import { useT } from '@/i18n/t';
 
-const metadata = {
+const { t, h, tr } = useT(Astro.url, 'pages/servizi/creazione-siti-web-sassari');
+
+const metadata = tr({
   title: 'Realizzazione siti web a Sassari | LS Web Agency',
   description:
     'Realizzo siti web a Sassari per professionisti e attività locali: tipologie di progetto, tempi indicativi, cosa è incluso e preventivo chiaro prima di iniziare.',
   canonical: '/servizi/creazione-siti-web-sassari',
-};
+});
 
 const WHATSAPP =
   'https://wa.me/393403223494?text=Ciao%20LS%20Web%20Agency%2C%20vorrei%20informazioni%20sui%20siti%20web.';
@@ -31,30 +34,28 @@ const WHATSAPP =
           class="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight"
         >
           <span class="block text-neutral-900 dark:text-white">
-            Realizzazione siti web a Sassari
+            {t('Realizzazione siti web a Sassari')}
           </span>
           <span class="block text-primary dark:text-violet-400">
-            per professionisti e attività locali
+            {t('per professionisti e attività locali')}
           </span>
         </h1>
 
         <p class="mt-5 text-base md:text-xl leading-relaxed text-neutral-800 dark:text-neutral-100">
-          Hai un’attività a Sassari e ti serve un sito nuovo o da rifare? Qui trovi le tipologie di progetto che seguo,
-          cosa comprende il lavoro, i tempi indicativi e come arriviamo a un preventivo chiaro. Lavoro da Sassari e
-          seguo i progetti anche interamente da remoto.
+          {t('Hai un’attività a Sassari e ti serve un sito nuovo o da rifare? Qui trovi le tipologie di progetto che seguo, cosa comprende il lavoro, i tempi indicativi e come arriviamo a un preventivo chiaro. Lavoro da Sassari e seguo i progetti anche interamente da remoto.')}
         </p>
 
         <!-- CTA: colonna su mobile, riga in desktop (testo su UNA riga) -->
         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-3">
           <a
-            href="/contatti?servizio=creazione-siti-web-sassari"
+            href={h('/contatti?servizio=creazione-siti-web-sassari')}
             class="inline-flex items-center justify-center rounded-full px-5 py-3
                    text-sm font-medium whitespace-nowrap
                    bg-primary text-white
                    shadow-md hover:bg-secondary hover:shadow-lg
                    transition"
           >
-            Richiedi un preventivo
+            {t('Richiedi un preventivo')}
           </a>
           <a
             href="#tipologie"
@@ -67,7 +68,7 @@ const WHATSAPP =
                    dark:bg-transparent dark:hover:bg-slate-900/60
                    transition"
           >
-            Vedi tipologie sito
+            {t('Vedi tipologie sito')}
           </a>
           <a
             href={WHATSAPP}
@@ -81,19 +82,19 @@ const WHATSAPP =
                    dark:bg-transparent dark:hover:bg-slate-900/60
                    transition"
           >
-            Scrivimi su WhatsApp
+            {t('Scrivimi su WhatsApp')}
           </a>
         </div>
 
         <div class="mt-6 grid grid-cols-3 gap-3 text-sm md:text-base text-neutral-600 dark:text-neutral-300">
           <div class="rounded-xl px-3 py-2 ring-1 ring-neutral-200 dark:ring-neutral-700 text-center">
-            Core Web Vitals
+            {t('Core Web Vitals')}
           </div>
           <div class="rounded-xl px-3 py-2 ring-1 ring-neutral-200 dark:ring-neutral-700 text-center">
-            SEO On-Page
+            {t('SEO On-Page')}
           </div>
           <div class="rounded-xl px-3 py-2 ring-1 ring-neutral-200 dark:ring-neutral-700 text-center">
-            Mobile-First
+            {t('Mobile-First')}
           </div>
         </div>
       </div>
@@ -106,7 +107,7 @@ const WHATSAPP =
         >
           <img
             src="/images/creazione-sito-web-professionale.webp"
-            alt="Siti web moderni, veloci e SEO-friendly a Sassari"
+            alt={t('Siti web moderni, veloci e SEO-friendly a Sassari')}
             class="w-full h-[260px] sm:h-[320px] md:h-[380px] lg:h-[420px] object-cover object-top"
             loading="eager" decoding="async" fetchpriority="high"
             width="800" height="600"
@@ -124,18 +125,15 @@ const WHATSAPP =
       <div class="grid gap-10 md:grid-cols-2 md:items-start">
         <div>
           <h2 class="text-2xl md:text-3xl font-bold mb-4">
-            Perché non trovi <span class="whitespace-nowrap">“sito vetrina 350€”</span> in questa pagina
+            {t('Perché non trovi')} <span class="whitespace-nowrap">{t('“sito vetrina 350€”')}</span> {t('in questa pagina')}
           </h2>
 
           <p class="text-base md:text-lg text-neutral-700 dark:text-neutral-200 mb-3">
-            Ogni attività ha bisogni diversi: c’è chi deve solo farsi trovare con poche
-            pagine chiare e chi ha bisogno di blog, cataloghi, integrazioni e tracciamenti
-            avanzati.
+            {t('Ogni attività ha bisogni diversi: c’è chi deve solo farsi trovare con poche pagine chiare e chi ha bisogno di blog, cataloghi, integrazioni e tracciamenti avanzati.')}
           </p>
 
           <p class="text-base md:text-lg text-neutral-700 dark:text-neutral-200 mb-3">
-            Un listino rigido rischia di spingerti verso un pacchetto che non ti serve,
-            o che non regge nel tempo. Preferisco partire da tre cose:
+            {t('Un listino rigido rischia di spingerti verso un pacchetto che non ti serve, o che non regge nel tempo. Preferisco partire da tre cose:')}
           </p>
 
           <ul
@@ -143,22 +141,22 @@ const WHATSAPP =
                    text-base md:text-lg text-neutral-700 dark:text-neutral-200"
           >
             <li>
-              <span class="font-semibold">Obiettivi:</span>
-              cosa deve fare davvero il sito (informare, farti contattare, vendere, raccogliere lead).
+              <span class="font-semibold">{t('Obiettivi:')}</span>
+              {t('cosa deve fare davvero il sito (informare, farti contattare, vendere, raccogliere lead).')}
             </li>
             <li>
-              <span class="font-semibold">Risorse:</span>
-              tempo, contenuti, materiali esistenti e
-              <span class="font-semibold"> budget realistico</span> con cui possiamo lavorare.
+              <span class="font-semibold">{t('Risorse:')}</span>
+              {t('tempo, contenuti, materiali esistenti e')}
+              <span class="font-semibold"> {t('budget realistico')}</span> {t('con cui possiamo lavorare.')}
             </li>
             <li>
-              <span class="font-semibold">Fase in cui ti trovi:</span>
-              nuovo progetto, restyling di un sito vecchio o crescita di qualcosa che già funziona.
+              <span class="font-semibold">{t('Fase in cui ti trovi:')}</span>
+              {t('nuovo progetto, restyling di un sito vecchio o crescita di qualcosa che già funziona.')}
             </li>
           </ul>
 
           <p class="mt-4 text-base md:text-lg text-neutral-700 dark:text-neutral-200">
-            Da lì definiamo insieme la soluzione più sensata, con un preventivo chiaro prima di partire.
+            {t('Da lì definiamo insieme la soluzione più sensata, con un preventivo chiaro prima di partire.')}
           </p>
         </div>
 
@@ -169,44 +167,44 @@ const WHATSAPP =
                  dark:from-violet-950/70 dark:via-neutral-900 dark:to-fuchsia-950/60"
         >
           <h3 class="text-xl font-semibold mb-3">
-            Per chi è questo servizio
+            {t('Per chi è questo servizio')}
           </h3>
           <ul
             class="space-y-2 list-disc pl-5
                    text-base text-neutral-700 dark:text-neutral-200 mb-6"
           >
             <li>
-              <span class="font-semibold">Freelance e piccole imprese</span>
-              che vogliono un sito snello ma credibile, non un template qualunque.
+              <span class="font-semibold">{t('Freelance e piccole imprese')}</span>
+              {t('che vogliono un sito snello ma credibile, non un template qualunque.')}
             </li>
             <li>
-              <span class="font-semibold">Chi ha un sito lento o vecchio</span>
-              e vuole rifarlo con un approccio più tecnico e orientato ai risultati.
+              <span class="font-semibold">{t('Chi ha un sito lento o vecchio')}</span>
+              {t('e vuole rifarlo con un approccio più tecnico e orientato ai risultati.')}
             </li>
             <li>
-              <span class="font-semibold">Chi sta valutando uno stack moderno</span>
-              (Astro, headless, ecc.) e vuole capire pro e contro prima di investire.
+              <span class="font-semibold">{t('Chi sta valutando uno stack moderno')}</span>
+              {t('(Astro, headless, ecc.) e vuole capire pro e contro prima di investire.')}
             </li>
           </ul>
 
           <h3 class="text-xl font-semibold mb-2">
-            Per chi non è
+            {t('Per chi non è')}
           </h3>
           <ul
             class="space-y-2 list-disc pl-5
                    text-base text-neutral-700 dark:text-neutral-200"
           >
             <li>
-              <span class="font-semibold">Chi cerca solo “il prezzo più basso possibile”</span>
-              e valuta il sito solo in base al listino.
+              <span class="font-semibold">{t('Chi cerca solo “il prezzo più basso possibile”')}</span>
+              {t('e valuta il sito solo in base al listino.')}
             </li>
             <li>
-              <span class="font-semibold">Chi vuole un sito pieno di effetti</span>
-              ma non è disposto a lavorare su contenuti e struttura.
+              <span class="font-semibold">{t('Chi vuole un sito pieno di effetti')}</span>
+              {t('ma non è disposto a lavorare su contenuti e struttura.')}
             </li>
             <li>
-              <span class="font-semibold">Chi non vuole prendersi il tempo</span>
-              per raccontare il proprio progetto e confrontarsi sui passi successivi.
+              <span class="font-semibold">{t('Chi non vuole prendersi il tempo')}</span>
+              {t('per raccontare il proprio progetto e confrontarsi sui passi successivi.')}
             </li>
           </ul>
         </div>
@@ -218,11 +216,10 @@ const WHATSAPP =
   <section>
     <div class="container mx-auto px-6 py-12 md:py-16">
       <h2 class="text-2xl md:text-3xl font-bold mb-4">
-        Cosa ottieni, oltre alle pagine del sito
+        {t('Cosa ottieni, oltre alle pagine del sito')}
       </h2>
       <p class="text-base md:text-lg text-neutral-700 dark:text-neutral-200 max-w-3xl mb-8">
-        Un sito non è solo un insieme di schermate. È un sistema fatto di struttura, contenuti,
-        performance e strumenti di analisi. Qui sotto trovi alcuni elementi che curo in ogni progetto.
+        {t('Un sito non è solo un insieme di schermate. È un sistema fatto di struttura, contenuti, performance e strumenti di analisi. Qui sotto trovi alcuni elementi che curo in ogni progetto.')}
       </p>
 
       <div class="grid md:grid-cols-3 gap-6">
@@ -235,14 +232,13 @@ const WHATSAPP =
           <span class="inline-flex mb-3 px-2.5 py-1 rounded-full text-xs font-semibold
                        bg-violet-100 text-primary
                        dark:bg-violet-900/70 dark:text-violet-100">
-            Velocità & stabilità
+            {t('Velocità & stabilità')}
           </span>
           <h3 class="font-semibold text-lg mb-2 text-neutral-900 dark:text-neutral-50">
-            Performance reali, non solo “test”
+            {t('Performance reali, non solo “test”')}
           </h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            Architettura pulita, immagini ottimizzate, JS essenziale: siti che caricano in un lampo
-            e non “saltano” mentre scorri, con un occhio ai dati reali (CrUX).
+            {t('Architettura pulita, immagini ottimizzate, JS essenziale: siti che caricano in un lampo e non “saltano” mentre scorri, con un occhio ai dati reali (CrUX).')}
           </p>
         </div>
 
@@ -255,14 +251,13 @@ const WHATSAPP =
           <span class="inline-flex mb-3 px-2.5 py-1 rounded-full text-xs font-semibold
                        bg-fuchsia-100 text-fuchsia-800
                        dark:bg-fuchsia-900/70 dark:text-fuchsia-100">
-            SEO tecnico & on-page
+            {t('SEO tecnico & on-page')}
           </span>
           <h3 class="font-semibold text-lg mb-2 text-neutral-900 dark:text-neutral-50">
-            Struttura pensata per Google
+            {t('Struttura pensata per Google')}
           </h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            Heading, meta, schema, sitemap, contenuti e interlink studiati per farti trovare
-            sui motori di ricerca, non solo per “stare online”.
+            {t('Heading, meta, schema, sitemap, contenuti e interlink studiati per farti trovare sui motori di ricerca, non solo per “stare online”.')}
           </p>
         </div>
 
@@ -275,14 +270,13 @@ const WHATSAPP =
           <span class="inline-flex mb-3 px-2.5 py-1 rounded-full text-xs font-semibold
                        bg-violet-100 text-secondary
                        dark:bg-violet-900/70 dark:text-violet-100">
-            UX & conversioni
+            {t('UX & conversioni')}
           </span>
           <h3 class="font-semibold text-lg mb-2 text-neutral-900 dark:text-neutral-50">
-            Percorsi chiari per l’utente
+            {t('Percorsi chiari per l’utente')}
           </h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            User journey lineari, call to action visibili, moduli e WhatsApp sempre a portata.
-            L’obiettivo non è “solo bello”, ma far arrivare il contatto giusto.
+            {t('User journey lineari, call to action visibili, moduli e WhatsApp sempre a portata. L’obiettivo non è “solo bello”, ma far arrivare il contatto giusto.')}
           </p>
         </div>
       </div>
@@ -292,16 +286,14 @@ const WHATSAPP =
   <!-- TIPI DI PROGETTO (ex pacchetti, senza prezzi) -->
   <section id="tipologie" class="bg-neutral-50 dark:bg-neutral-950/40">
     <div class="container mx-auto px-6 py-12 md:py-16">
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">Tipi di progetto web a Sassari che seguo più spesso</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Tipi di progetto web a Sassari che seguo più spesso')}</h2>
       <p class="text-base md:text-lg text-neutral-700 dark:text-neutral-200 max-w-3xl mb-8">
-        Non sono pacchetti rigidi, ma punti di partenza. In base a dove ti trovi oggi,
-        scegliamo insieme il formato più sensato e lo adattiamo al tuo contesto.
-        Per farti un’idea concreta del risultato,
+        {t('Non sono pacchetti rigidi, ma punti di partenza. In base a dove ti trovi oggi, scegliamo insieme il formato più sensato e lo adattiamo al tuo contesto. Per farti un’idea concreta del risultato,')}
         <a
-          href="/portfolio"
+          href={h('/portfolio')}
           class="font-medium text-primary hover:text-secondary dark:text-violet-300 dark:hover:text-violet-200 underline underline-offset-2"
         >
-          guarda alcuni lavori realizzati
+          {t('guarda alcuni lavori realizzati')}
         </a>.
       </p>
 
@@ -311,29 +303,28 @@ const WHATSAPP =
           class="rounded-2xl p-6 bg-white/90 dark:bg-neutral-900/80
                  ring-1 ring-neutral-200 dark:ring-neutral-800 flex flex-col gap-4"
         >
-          <h3 class="font-semibold text-lg">Sito vetrina essenziale</h3>
+          <h3 class="font-semibold text-lg">{t('Sito vetrina essenziale')}</h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            Poche pagine chiare per presentarti, farti trovare e ricevere contatti
-            senza complicazioni. Ideale se stai iniziando o devi sostituire un sito vecchio.
+            {t('Poche pagine chiare per presentarti, farti trovare e ricevere contatti senza complicazioni. Ideale se stai iniziando o devi sostituire un sito vecchio.')}
           </p>
           <ul class="text-base text-neutral-700 dark:text-neutral-200 space-y-1">
-            <li>• home, chi sei, servizi, contatti;</li>
-            <li>• design su misura e mobile-first;</li>
-            <li>• SEO on-page di base e tracciamento essenziale.</li>
+            <li>{t('• home, chi sei, servizi, contatti;')}</li>
+            <li>{t('• design su misura e mobile-first;')}</li>
+            <li>{t('• SEO on-page di base e tracciamento essenziale.')}</li>
           </ul>
           <p class="text-sm text-neutral-500 dark:text-neutral-400">
-            Ne parliamo in call e valutiamo insieme se è sufficiente o se ti serve qualcosa in più.
+            {t('Ne parliamo in call e valutiamo insieme se è sufficiente o se ti serve qualcosa in più.')}
           </p>
           <div class="pt-1">
             <a
-              href="/contatti?tipo=sito-vetrina"
+              href={h('/contatti?tipo=sito-vetrina')}
               class="inline-flex items-center justify-center rounded-full px-6 py-3
                      text-sm md:text-base font-medium
                      bg-primary text-white
                      shadow-md hover:bg-secondary hover:shadow-lg
                      transition"
             >
-              Chiedi se fa al caso tuo
+              {t('Chiedi se fa al caso tuo')}
             </a>
           </div>
         </article>
@@ -345,31 +336,30 @@ const WHATSAPP =
                  shadow-md flex flex-col gap-4"
         >
           <span class="self-start text-xs font-semibold px-2 py-1 rounded-full bg-primary text-white">
-            Più richiesto
+            {t('Più richiesto')}
           </span>
-          <h3 class="font-semibold text-lg">Sito con blog e contenuti</h3>
+          <h3 class="font-semibold text-lg">{t('Sito con blog e contenuti')}</h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            Per chi vuole lavorare su SEO e contenuti nel tempo: articoli, casi studio,
-            guide pratiche e pagine strutturate per intercettare ricerche specifiche.
+            {t('Per chi vuole lavorare su SEO e contenuti nel tempo: articoli, casi studio, guide pratiche e pagine strutturate per intercettare ricerche specifiche.')}
           </p>
           <ul class="text-base text-neutral-700 dark:text-neutral-200 space-y-1">
-            <li>• blog integrato o sezione news;</li>
-            <li>• architettura pensata per crescere con i contenuti;</li>
-            <li>• report base su performance e parole chiave.</li>
+            <li>{t('• blog integrato o sezione news;')}</li>
+            <li>{t('• architettura pensata per crescere con i contenuti;')}</li>
+            <li>{t('• report base su performance e parole chiave.')}</li>
           </ul>
           <p class="text-sm text-neutral-500 dark:text-neutral-400">
-            Utile se vuoi che il sito diventi un canale di acquisizione, non solo un biglietto da visita.
+            {t('Utile se vuoi che il sito diventi un canale di acquisizione, non solo un biglietto da visita.')}
           </p>
           <div class="pt-1">
             <a
-              href="/contatti?tipo=sito-contenuti"
+              href={h('/contatti?tipo=sito-contenuti')}
               class="inline-flex items-center justify-center rounded-full px-6 py-3
                      text-sm md:text-base font-medium
                      bg-primary text-white
                      shadow-md hover:bg-secondary hover:shadow-lg
                      transition"
             >
-              Parliamone in call
+              {t('Parliamone in call')}
             </a>
           </div>
         </article>
@@ -379,29 +369,28 @@ const WHATSAPP =
           class="rounded-2xl p-6 bg-white/90 dark:bg-neutral-900/80
                  ring-1 ring-neutral-200 dark:ring-neutral-800 flex flex-col gap-4"
         >
-          <h3 class="font-semibold text-lg">Progetto avanzato / headless</h3>
+          <h3 class="font-semibold text-lg">{t('Progetto avanzato / headless')}</h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            Quando servono integrazioni, cataloghi, multi-lingua o stack moderni
-            (Astro, Next.js, headless CMS) per prestazioni e scalabilità.
+            {t('Quando servono integrazioni, cataloghi, multi-lingua o stack moderni (Astro, Next.js, headless CMS) per prestazioni e scalabilità.')}
           </p>
           <ul class="text-base text-neutral-700 dark:text-neutral-200 space-y-1">
-            <li>• architettura headless o statico-ibrida;</li>
-            <li>• componenti su misura e flussi complessi;</li>
-            <li>• audit tecnico e SEO avanzato.</li>
+            <li>{t('• architettura headless o statico-ibrida;')}</li>
+            <li>{t('• componenti su misura e flussi complessi;')}</li>
+            <li>{t('• audit tecnico e SEO avanzato.')}</li>
           </ul>
           <p class="text-sm text-neutral-500 dark:text-neutral-400">
-            In questi casi il preventivo è sempre su misura: definiamo insieme funzionalità e priorità.
+            {t('In questi casi il preventivo è sempre su misura: definiamo insieme funzionalità e priorità.')}
           </p>
           <div class="pt-1">
             <a
-              href="/contatti?tipo=sito-avanzato"
+              href={h('/contatti?tipo=sito-avanzato')}
               class="inline-flex items-center justify-center rounded-full px-6 py-3
                      text-sm md:text-base font-medium
                      bg-primary text-white
                      shadow-md hover:bg-secondary hover:shadow-lg
                      transition"
             >
-              Richiedi una valutazione gratuita
+              {t('Richiedi una valutazione gratuita')}
             </a>
           </div>
         </article>
@@ -412,10 +401,9 @@ const WHATSAPP =
   <!-- TEMPI E PREVENTIVO -->
   <section>
     <div class="container mx-auto px-6 py-12 md:py-16">
-      <h2 class="text-2xl md:text-3xl font-bold mb-4">Tempi e preventivo: cosa sapere prima di iniziare</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Tempi e preventivo: cosa sapere prima di iniziare')}</h2>
       <p class="text-base md:text-lg text-neutral-700 dark:text-neutral-200 max-w-3xl mb-8">
-        Due domande arrivano quasi sempre per prime: quanto tempo serve e da cosa dipende il costo.
-        Ecco come rispondo di solito, prima ancora di entrare nel dettaglio del progetto.
+        {t('Due domande arrivano quasi sempre per prime: quanto tempo serve e da cosa dipende il costo. Ecco come rispondo di solito, prima ancora di entrare nel dettaglio del progetto.')}
       </p>
 
       <div class="grid md:grid-cols-2 gap-6">
@@ -424,15 +412,12 @@ const WHATSAPP =
           class="rounded-2xl p-6 md:p-7 bg-white/90 dark:bg-neutral-900/80
                  ring-1 ring-neutral-200 dark:ring-neutral-800"
         >
-          <h3 class="font-semibold text-lg mb-3">Tempi indicativi</h3>
+          <h3 class="font-semibold text-lg mb-3">{t('Tempi indicativi')}</h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200 mb-3">
-            Per un sito essenziale i tempi medi possono andare da 2 a 4 settimane, in base alla disponibilità di
-            testi, immagini, materiali e feedback.
+            {t('Per un sito essenziale i tempi medi possono andare da 2 a 4 settimane, in base alla disponibilità di testi, immagini, materiali e feedback.')}
           </p>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            I progetti con blog, migrazioni, più lingue o integrazioni richiedono tempi maggiori, che vengono
-            definiti prima di iniziare. Sono stime di riferimento, non scadenze garantite: la variabile che pesa
-            di più è quasi sempre il tempo di risposta sui contenuti e sulle revisioni.
+            {t('I progetti con blog, migrazioni, più lingue o integrazioni richiedono tempi maggiori, che vengono definiti prima di iniziare. Sono stime di riferimento, non scadenze garantite: la variabile che pesa di più è quasi sempre il tempo di risposta sui contenuti e sulle revisioni.')}
           </p>
         </article>
 
@@ -443,22 +428,21 @@ const WHATSAPP =
                  bg-gradient-to-br from-violet-50 via-white to-fuchsia-50
                  dark:from-violet-950/70 dark:via-neutral-900 dark:to-fuchsia-950/60"
         >
-          <h3 class="font-semibold text-lg mb-3">Come si forma il preventivo</h3>
+          <h3 class="font-semibold text-lg mb-3">{t('Come si forma il preventivo')}</h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200 mb-3">
-            Non esiste un prezzo unico perché non esiste un progetto unico. Il preventivo dipende da:
+            {t('Non esiste un prezzo unico perché non esiste un progetto unico. Il preventivo dipende da:')}
           </p>
           <ul class="space-y-1.5 list-disc pl-5 text-base text-neutral-700 dark:text-neutral-200 mb-4">
-            <li>numero e complessità delle pagine;</li>
-            <li>contenuti già disponibili oppure da organizzare;</li>
-            <li>design e componenti su misura;</li>
-            <li>moduli, integrazioni e automazioni;</li>
-            <li>eventuale migrazione da un sito esistente;</li>
-            <li>multilingua, cataloghi o funzionalità avanzate;</li>
-            <li>supporto richiesto dopo la pubblicazione.</li>
+            <li>{t('numero e complessità delle pagine;')}</li>
+            <li>{t('contenuti già disponibili oppure da organizzare;')}</li>
+            <li>{t('design e componenti su misura;')}</li>
+            <li>{t('moduli, integrazioni e automazioni;')}</li>
+            <li>{t('eventuale migrazione da un sito esistente;')}</li>
+            <li>{t('multilingua, cataloghi o funzionalità avanzate;')}</li>
+            <li>{t('supporto richiesto dopo la pubblicazione.')}</li>
           </ul>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            Prima di avviare il lavoro mettiamo per iscritto le attività comprese, le eventuali esclusioni, i tempi,
-            il costo complessivo e le modalità di pagamento. Così sai cosa aspettarti prima di dire sì.
+            {t('Prima di avviare il lavoro mettiamo per iscritto le attività comprese, le eventuali esclusioni, i tempi, il costo complessivo e le modalità di pagamento. Così sai cosa aspettarti prima di dire sì.')}
           </p>
         </article>
       </div>
@@ -469,40 +453,38 @@ const WHATSAPP =
   <section>
     <div class="container mx-auto px-6 py-12 md:py-16">
       <div class="rounded-2xl p-6 md:p-7 ring-1 ring-violet-200 dark:ring-violet-800/60 bg-violet-50/60 dark:bg-violet-900/20">
-        <h2 class="text-xl md:text-2xl font-bold mb-3">Core Web Vitals: tradotto in parole semplici</h2>
+        <h2 class="text-xl md:text-2xl font-bold mb-3">{t('Core Web Vitals: tradotto in parole semplici')}</h2>
         <p class="text-base md:text-lg text-neutral-800 dark:text-neutral-100 mb-4 max-w-3xl">
-          Google misura come gli utenti reali vivono il tuo sito: quanto ci mette a comparire,
-          se risponde ai click, se “salta” mentre scorri. Non è teoria: influisce su SEO e conversioni.
+          {t('Google misura come gli utenti reali vivono il tuo sito: quanto ci mette a comparire, se risponde ai click, se “salta” mentre scorri. Non è teoria: influisce su SEO e conversioni.')}
         </p>
         <div class="grid md:grid-cols-4 gap-4">
           <div>
-            <div class="font-semibold">LCP &lt; 2.5s</div>
+            <div class="font-semibold">{t('LCP < 2.5s')}</div>
             <p class="text-sm md:text-base text-neutral-700 dark:text-neutral-300">
-              Il contenuto principale appare rapidamente, soprattutto da mobile.
+              {t('Il contenuto principale appare rapidamente, soprattutto da mobile.')}
             </p>
           </div>
           <div>
-            <div class="font-semibold">INP &lt; 200ms</div>
+            <div class="font-semibold">{t('INP < 200ms')}</div>
             <p class="text-sm md:text-base text-neutral-700 dark:text-neutral-300">
-              Il sito risponde subito ai tuoi click e alle azioni dell’utente.
+              {t('Il sito risponde subito ai tuoi click e alle azioni dell’utente.')}
             </p>
           </div>
           <div>
-            <div class="font-semibold">CLS &lt; 0.1</div>
+            <div class="font-semibold">{t('CLS < 0.1')}</div>
             <p class="text-sm md:text-base text-neutral-700 dark:text-neutral-300">
-              Layout stabile: niente pulsanti che si spostano mentre stai per cliccare.
+              {t('Layout stabile: niente pulsanti che si spostano mentre stai per cliccare.')}
             </p>
           </div>
           <div>
-            <div class="font-semibold">TTFB &lt; 0.8s</div>
+            <div class="font-semibold">{t('TTFB < 0.8s')}</div>
             <p class="text-sm md:text-base text-neutral-700 dark:text-neutral-300">
-              Server e rete ottimizzati per partire subito, anche con connessioni non perfette.
+              {t('Server e rete ottimizzati per partire subito, anche con connessioni non perfette.')}
             </p>
           </div>
         </div>
         <p class="mt-4 text-sm md:text-base text-neutral-700 dark:text-neutral-300 max-w-3xl">
-          Nei progetti lavoriamo con report <em>pre/post</em> e monitoraggio nel tempo, così non ti affidi
-          solo a una “pagella” presa il giorno della consegna.
+          {t('Nei progetti lavoriamo con report')} <em>{t('pre/post')}</em> {t('e monitoraggio nel tempo, così non ti affidi solo a una “pagella” presa il giorno della consegna.')}
         </p>
       </div>
     </div>
@@ -511,14 +493,14 @@ const WHATSAPP =
   <!-- PROCESSO -->
   <section class="bg-neutral-50 dark:bg-neutral-950/40">
     <div class="container mx-auto px-6 py-12 md:py-16">
-      <h2 class="text-2xl md:text-3xl font-bold mb-6">Come lavoriamo, in pratica</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-6">{t('Come lavoriamo, in pratica')}</h2>
       <div class="grid md:grid-cols-5 gap-4 md:gap-5">
         {[
-          ['Analisi', 'Capire da dove parti, cosa non funziona oggi e quali obiettivi hai sul medio periodo.'],
-          ['Architettura', 'Definire mappa del sito, contenuti e priorità di navigazione.'],
-          ['Design', 'Progettare layout e componenti in linea con il tuo brand e il tuo pubblico.'],
-          ['Sviluppo & test', 'Mettere online il sito, ottimizzare performance e testare su dispositivi reali.'],
-          ['Lancio & supporto', 'Affiancarti nei primi mesi con piccoli aggiustamenti e lettura dei dati.'],
+          [t('Analisi'), t('Capire da dove parti, cosa non funziona oggi e quali obiettivi hai sul medio periodo.')],
+          [t('Architettura'), t('Definire mappa del sito, contenuti e priorità di navigazione.')],
+          [t('Design'), t('Progettare layout e componenti in linea con il tuo brand e il tuo pubblico.')],
+          [t('Sviluppo & test'), t('Mettere online il sito, ottimizzare performance e testare su dispositivi reali.')],
+          [t('Lancio & supporto'), t('Affiancarti nei primi mesi con piccoli aggiustamenti e lettura dei dati.')],
         ].map(([t, d], i) => (
           <div
             class="rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800
@@ -537,15 +519,13 @@ const WHATSAPP =
       </div>
 
       <p class="mt-8 text-sm md:text-base text-neutral-600 dark:text-neutral-300 max-w-3xl">
-        Prima di parlare di preventivo, facciamo sempre una valutazione iniziale gratuita:
-        mi racconti il tuo progetto, ti restituisco una proposta di strada possibile.
-        È lo stesso metodo che applico ovunque: se vuoi vedere nel dettaglio
+        {t('Prima di parlare di preventivo, facciamo sempre una valutazione iniziale gratuita: mi racconti il tuo progetto, ti restituisco una proposta di strada possibile. È lo stesso metodo che applico ovunque: se vuoi vedere nel dettaglio')}
         <a
-          href="/servizi/siti-web"
+          href={h('/servizi/siti-web')}
           class="font-medium text-primary hover:text-secondary dark:text-violet-300 dark:hover:text-violet-200 underline underline-offset-2"
         >
-          come progetto i siti web professionali
-        </a>, trovi tutto nella pagina del servizio.
+          {t('come progetto i siti web professionali')}
+        </a>{t(', trovi tutto nella pagina del servizio.')}
       </p>
     </div>
   </section>
@@ -555,16 +535,12 @@ const WHATSAPP =
     <div class="container mx-auto px-6 py-12 md:py-16">
       <div class="grid gap-8 md:grid-cols-2 md:items-start">
         <div>
-          <h2 class="text-2xl md:text-3xl font-bold mb-4">Da Sassari, anche da remoto</h2>
+          <h2 class="text-2xl md:text-3xl font-bold mb-4">{t('Da Sassari, anche da remoto')}</h2>
           <p class="text-base md:text-lg text-neutral-700 dark:text-neutral-200 mb-3">
-            Lavoro da Sassari e conosco il contesto in cui si muovono le attività del territorio.
-            Non è però necessario trovarsi in città per lavorare insieme: seguo i progetti anche
-            interamente da remoto, con la stessa organizzazione.
+            {t('Lavoro da Sassari e conosco il contesto in cui si muovono le attività del territorio. Non è però necessario trovarsi in città per lavorare insieme: seguo i progetti anche interamente da remoto, con la stessa organizzazione.')}
           </p>
           <p class="text-base md:text-lg text-neutral-700 dark:text-neutral-200">
-            Confronti iniziali, raccolta dei materiali, revisioni e passaggi intermedi si gestiscono
-            con videochiamate, email e strumenti condivisi, così ogni decisione resta tracciata e
-            recuperabile anche a distanza di mesi.
+            {t('Confronti iniziali, raccolta dei materiali, revisioni e passaggi intermedi si gestiscono con videochiamate, email e strumenti condivisi, così ogni decisione resta tracciata e recuperabile anche a distanza di mesi.')}
           </p>
         </div>
 
@@ -572,12 +548,12 @@ const WHATSAPP =
           class="rounded-2xl p-6 md:p-7 bg-white/90 dark:bg-neutral-900/80
                  ring-1 ring-neutral-200 dark:ring-neutral-800"
         >
-          <h3 class="font-semibold text-lg mb-3">Come ci organizziamo</h3>
+          <h3 class="font-semibold text-lg mb-3">{t('Come ci organizziamo')}</h3>
           <ul class="space-y-2 list-disc pl-5 text-base text-neutral-700 dark:text-neutral-200">
-            <li>un confronto iniziale per capire progetto, obiettivi e materiali disponibili;</li>
-            <li>una cartella condivisa per testi, immagini e documenti;</li>
-            <li>revisioni raccolte in momenti definiti, non sparse tra messaggi diversi;</li>
-            <li>aggiornamenti sullo stato del lavoro nei passaggi principali.</li>
+            <li>{t('un confronto iniziale per capire progetto, obiettivi e materiali disponibili;')}</li>
+            <li>{t('una cartella condivisa per testi, immagini e documenti;')}</li>
+            <li>{t('revisioni raccolte in momenti definiti, non sparse tra messaggi diversi;')}</li>
+            <li>{t('aggiornamenti sullo stato del lavoro nei passaggi principali.')}</li>
           </ul>
         </div>
       </div>
@@ -587,61 +563,48 @@ const WHATSAPP =
   <!-- FAQ -->
   <section class="bg-neutral-50 dark:bg-neutral-950/40">
     <div class="container mx-auto px-6 py-12 md:py-16">
-      <h2 class="text-2xl md:text-3xl font-bold mb-8">Domande frequenti</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-8">{t('Domande frequenti')}</h2>
 
       <div class="grid md:grid-cols-2 gap-6 md:gap-8 max-w-6xl">
         <div>
-          <h3 class="font-semibold text-lg mb-2">Quanto costa realizzare un sito web a Sassari?</h3>
+          <h3 class="font-semibold text-lg mb-2">{t('Quanto costa realizzare un sito web a Sassari?')}</h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            Dipende dal progetto: numero di pagine, contenuti già pronti o da organizzare, design su misura,
-            integrazioni ed eventuale migrazione da un sito esistente. Per questo non trovi un listino in questa
-            pagina: dopo il confronto iniziale ricevi un preventivo scritto con attività comprese, esclusioni,
-            tempi e costo complessivo.
+            {t('Dipende dal progetto: numero di pagine, contenuti già pronti o da organizzare, design su misura, integrazioni ed eventuale migrazione da un sito esistente. Per questo non trovi un listino in questa pagina: dopo il confronto iniziale ricevi un preventivo scritto con attività comprese, esclusioni, tempi e costo complessivo.')}
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-lg mb-2">Quanto tempo serve per mettere online il sito?</h3>
+          <h3 class="font-semibold text-lg mb-2">{t('Quanto tempo serve per mettere online il sito?')}</h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            Per un sito essenziale i tempi medi possono andare da 2 a 4 settimane; blog, migrazioni, più lingue o
-            integrazioni richiedono di più. Sono stime indicative, non scadenze garantite: molto dipende da quanto
-            velocemente arrivano materiali e feedback. I tempi del tuo progetto vengono definiti prima di iniziare.
+            {t('Per un sito essenziale i tempi medi possono andare da 2 a 4 settimane; blog, migrazioni, più lingue o integrazioni richiedono di più. Sono stime indicative, non scadenze garantite: molto dipende da quanto velocemente arrivano materiali e feedback. I tempi del tuo progetto vengono definiti prima di iniziare.')}
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-lg mb-2">Devo avere già testi e immagini?</h3>
+          <h3 class="font-semibold text-lg mb-2">{t('Devo avere già testi e immagini?')}</h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            Non è indispensabile averli pronti. Nel confronto iniziale vediamo cosa esiste già e cosa manca, poi
-            concordiamo chi si occupa di cosa: puoi fornire tu i materiali oppure possiamo organizzarli insieme.
-            La scelta incide su tempi e preventivo, quindi la definiamo prima di partire.
+            {t('Non è indispensabile averli pronti. Nel confronto iniziale vediamo cosa esiste già e cosa manca, poi concordiamo chi si occupa di cosa: puoi fornire tu i materiali oppure possiamo organizzarli insieme. La scelta incide su tempi e preventivo, quindi la definiamo prima di partire.')}
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-lg mb-2">Lavori soltanto con attività di Sassari?</h3>
+          <h3 class="font-semibold text-lg mb-2">{t('Lavori soltanto con attività di Sassari?')}</h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            No. Lavoro da Sassari e seguo volentieri le attività del territorio, ma i progetti possono essere
-            gestiti interamente da remoto con videochiamate e strumenti condivisi. Non serve trovarsi in città
-            per lavorare insieme.
+            {t('No. Lavoro da Sassari e seguo volentieri le attività del territorio, ma i progetti possono essere gestiti interamente da remoto con videochiamate e strumenti condivisi. Non serve trovarsi in città per lavorare insieme.')}
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-lg mb-2">Dopo la pubblicazione posso gestire il sito?</h3>
+          <h3 class="font-semibold text-lg mb-2">{t('Dopo la pubblicazione posso gestire il sito?')}</h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            Sì, se è quello che vuoi. Definiamo prima quali parti devi poter aggiornare in autonomia — testi,
-            immagini, articoli, schede — così il sito viene predisposto di conseguenza e ricevi le indicazioni
-            per usarlo. Se preferisci non occupartene, possiamo concordare che me ne occupi io.
+            {t('Sì, se è quello che vuoi. Definiamo prima quali parti devi poter aggiornare in autonomia — testi, immagini, articoli, schede — così il sito viene predisposto di conseguenza e ricevi le indicazioni per usarlo. Se preferisci non occupartene, possiamo concordare che me ne occupi io.')}
           </p>
         </div>
 
         <div>
-          <h3 class="font-semibold text-lg mb-2">È prevista assistenza dopo la messa online?</h3>
+          <h3 class="font-semibold text-lg mb-2">{t('È prevista assistenza dopo la messa online?')}</h3>
           <p class="text-base text-neutral-700 dark:text-neutral-200">
-            Ogni progetto comprende un periodo di affiancamento per sistemare quanto emerge subito dopo la
-            pubblicazione, con durata e perimetro indicati nel preventivo. La manutenzione continuativa —
-            aggiornamenti, monitoraggio e interventi nel tempo — è una cosa diversa e si concorda a parte.
+            {t('Ogni progetto comprende un periodo di affiancamento per sistemare quanto emerge subito dopo la pubblicazione, con durata e perimetro indicati nel preventivo. La manutenzione continuativa — aggiornamenti, monitoraggio e interventi nel tempo — è una cosa diversa e si concorda a parte.')}
           </p>
         </div>
       </div>
@@ -660,39 +623,38 @@ const WHATSAPP =
       >
         <div class="max-w-2xl">
           <h3 class="text-xl md:text-2xl font-semibold mb-2">
-            Non sai se è il momento giusto per rifare il sito?
+            {t('Non sai se è il momento giusto per rifare il sito?')}
           </h3>
           <p class="text-base md:text-lg text-neutral-700 dark:text-neutral-300">
-            Raccontami in poche righe cosa fai, che sito hai oggi (se ce l’hai) e cosa ti manca.
-            Ti rispondo con un feedback onesto e, se ha senso, una proposta di prossimi passi.
+            {t('Raccontami in poche righe cosa fai, che sito hai oggi (se ce l’hai) e cosa ti manca. Ti rispondo con un feedback onesto e, se ha senso, una proposta di prossimi passi.')}
           </p>
           <p class="mt-3 text-sm md:text-base text-neutral-600 dark:text-neutral-400">
-            Non sei ancora pronto per un preventivo? Puoi
+            {t('Non sei ancora pronto per un preventivo? Puoi')}
             <a
-              href="/mini-analisi"
+              href={h('/mini-analisi')}
               class="font-medium text-primary hover:text-secondary dark:text-violet-300 dark:hover:text-violet-200 underline underline-offset-2"
             >
-              richiedere la valutazione iniziale gratuita
+              {t('richiedere la valutazione iniziale gratuita')}
             </a>
-            oppure
+            {t('oppure')}
             <a
-              href="/servizi"
+              href={h('/servizi')}
               class="font-medium text-primary hover:text-secondary dark:text-violet-300 dark:hover:text-violet-200 underline underline-offset-2"
             >
-              scoprire tutti i servizi
+              {t('scoprire tutti i servizi')}
             </a>.
           </p>
         </div>
         <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
           <a
-            href="/contatti?servizio=creazione-siti-web-sassari"
+            href={h('/contatti?servizio=creazione-siti-web-sassari')}
             class="inline-flex items-center justify-center rounded-full px-6 py-3
                    text-base font-medium
                    bg-primary text-white
                    shadow-md hover:bg-secondary hover:shadow-lg
                    transition"
           >
-            Richiedi un preventivo
+            {t('Richiedi un preventivo')}
           </a>
           <a
             href={WHATSAPP}
@@ -706,7 +668,7 @@ const WHATSAPP =
                    dark:bg-neutral-900/70 dark:hover:bg-slate-900/60
                    transition"
           >
-            Oppure su WhatsApp
+            {t('Oppure su WhatsApp')}
           </a>
         </div>
       </div>
@@ -714,8 +676,7 @@ const WHATSAPP =
   </section>
 
   <!-- JSON-LD: Service + FAQPage (nessun Offer, nessun prezzo, nessun rating) -->
-  <script type="application/ld+json" is:inline>
-  [{
+  <script type="application/ld+json" set:html={JSON.stringify(tr([{
     "@context":"https://schema.org",
     "@type":"Service",
     "name":"Realizzazione siti web a Sassari",
@@ -734,6 +695,5 @@ const WHATSAPP =
       {"@type":"Question","name":"Dopo la pubblicazione posso gestire il sito?","acceptedAnswer":{"@type":"Answer","text":"Sì, se è quello che vuoi. Definiamo prima quali parti devi poter aggiornare in autonomia — testi, immagini, articoli, schede — così il sito viene predisposto di conseguenza e ricevi le indicazioni per usarlo. Se preferisci non occupartene, possiamo concordare che me ne occupi io."}},
       {"@type":"Question","name":"È prevista assistenza dopo la messa online?","acceptedAnswer":{"@type":"Answer","text":"Ogni progetto comprende un periodo di affiancamento per sistemare quanto emerge subito dopo la pubblicazione, con durata e perimetro indicati nel preventivo. La manutenzione continuativa — aggiornamenti, monitoraggio e interventi nel tempo — è una cosa diversa e si concorda a parte."}}
     ]
-  }]
-  </script>
+  }]))} />
 </Layout>

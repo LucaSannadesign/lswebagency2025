@@ -6,6 +6,9 @@
  * Più un rimando per agenzie e partner (white label, pagina esistente).
  */
 import C3Section from './C3Section.astro';
+import { useT } from '@/i18n/t';
+
+const { t, h } = useT(Astro.url, 'components/c3/page/C3Paths');
 
 export interface Props {
   tone?: 'dark' | 'deep' | 'anth' | 'ivory';
@@ -15,26 +18,26 @@ export interface Props {
 const { tone = 'deep', index, title = 'Come vuoi iniziare?' } = Astro.props;
 ---
 
-<C3Section tone={tone} id="percorsi" index={index} kicker="Due percorsi" title={title} accent="iniziare?" glow>
+<C3Section tone={tone} id="percorsi" index={index} kicker={t('Due percorsi')} title={title} accent={t('iniziare?')} glow>
   <div class="c3-paths">
-    <a class="c3-path c3-up" href="/mini-analisi">
-      <span class="c3-path-k">Per orientarti · gratuita</span>
-      <h3>Valutazione iniziale</h3>
-      <p>Rispondi a poche domande sul sito o sulla tua idea per individuare le priorità e capire quale intervento valutare.</p>
-      <span class="c3-path-go">Avvia la valutazione <span aria-hidden="true">→</span></span>
+    <a class="c3-path c3-up" href={h('/mini-analisi')}>
+      <span class="c3-path-k">{t('Per orientarti · gratuita')}</span>
+      <h3>{t('Valutazione iniziale')}</h3>
+      <p>{t('Rispondi a poche domande sul sito o sulla tua idea per individuare le priorità e capire quale intervento valutare.')}</p>
+      <span class="c3-path-go">{t('Avvia la valutazione')} <span aria-hidden="true">→</span></span>
     </a>
-    <a class="c3-path c3-path--accent c3-up" href="/contatti#progetto-strutturato">
-      <span class="c3-path-k">Per nuovi progetti e collaborazioni</span>
-      <h3>Parliamo del tuo progetto</h3>
-      <p>Un nuovo sito, un prodotto digitale o un’interfaccia da progettare e sviluppare su misura, con obiettivi, tempi e budget da definire insieme.</p>
+    <a class="c3-path c3-path--accent c3-up" href={h('/contatti#progetto-strutturato')}>
+      <span class="c3-path-k">{t('Per nuovi progetti e collaborazioni')}</span>
+      <h3>{t('Parliamo del tuo progetto')}</h3>
+      <p>{t('Un nuovo sito, un prodotto digitale o un’interfaccia da progettare e sviluppare su misura, con obiettivi, tempi e budget da definire insieme.')}</p>
       <ul>
-        <li>Brief e obiettivi, anche in forma di bozza</li>
-        <li>Proposta con fasi, tempi e preventivo</li>
+        <li>{t('Brief e obiettivi, anche in forma di bozza')}</li>
+        <li>{t('Proposta con fasi, tempi e preventivo')}</li>
       </ul>
-      <span class="c3-path-go">Descrivi il progetto <span aria-hidden="true">→</span></span>
+      <span class="c3-path-go">{t('Descrivi il progetto')} <span aria-hidden="true">→</span></span>
     </a>
   </div>
   <p class="c3-paths-note c3-up">
-    Sei un’agenzia o un partner tecnologico? <a href="/servizi/sviluppo-web-white-label">Collaborazioni e sviluppo white label</a>
+    {t('Sei un’agenzia o un partner tecnologico?')} <a href={h('/servizi/sviluppo-web-white-label')}>{t('Collaborazioni e sviluppo white label')}</a>
   </p>
 </C3Section>

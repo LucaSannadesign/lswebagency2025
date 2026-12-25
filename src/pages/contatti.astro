@@ -4,6 +4,9 @@ import Button from '@/components/ui/Button.astro';
 import { Icon } from 'astro-icon/components';
 import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import { getService, serviceByCtaSlug, serviceName } from '@/config/services';
+import { useT } from '@/i18n/t';
+
+const { t, h, tr } = useT(Astro.url, 'pages/contatti');
 
 /*
  * Etichette degli slug di CTA che NON corrispondono a un servizio del catalogo:
@@ -74,7 +77,8 @@ const isAuditRapido = requestedServizioSlug === 'audit-rapido';
 // una stringa ricopiata a mano.
 const auditService = getService('audit-sito');
 const auditPriceLine = [`${auditService.priceLabel} complessivi`, auditService.note?.replace(/\.$/, '')]
-  .filter(Boolean)
+  .filter((part): part is string => Boolean(part))
+  .map((part) => t(part))
   .join(' · ');
 
 const SERVICE_SELECT_VALUES = new Set([
@@ -103,6 +107,7 @@ const SERVICE_SELECT_VALUES = new Set([
  * Voci del menu a tendina. Dove esiste un servizio in catalogo il nome arriva da
  * lì: se un giorno cambia, cambia in un punto solo. Le voci trasversali riusano
  * le stesse etichette esplicite del banner.
+ * Restano in italiano: sono i valori inviati al CRM. Si traduce solo il testo mostrato.
  */
 const SERVICE_CATEGORIES = [
   {
@@ -166,7 +171,7 @@ for (const category of SERVICE_CATEGORIES) {
 const preselectedService = SERVICE_SELECT_VALUES.has(requestedServizioSlug) ? requestedServizioSlug : '';
 const preselectedCategory = preselectedService ? (SERVICE_TO_CATEGORY[preselectedService] ?? '') : '';
 
-const metadata = {
+const metadata = tr({
   title: 'Parliamo del tuo sito | LS Web Agency',
   description:
     'Contattami per capire come rendere il tuo sito più chiaro, più credibile e più utile per ricevere contatti. Lavoro da Sassari e anche da remoto in tutta Italia.',
@@ -178,9 +183,9 @@ const metadata = {
   twitter: {
     cardType: 'summary',
   },
-};
+});
 
-const AGENCY = {
+const AGENCY = tr({
   name: 'LS Web Agency',
   person: 'Luca Sanna',
   street: 'Via Alcide De Gasperi, 3',
@@ -199,49 +204,49 @@ const AGENCY = {
     'https://t.me/lswebagency',
     'https://wa.me/393403223494',
   ],
-};
+});
 ---
 
 <Layout metadata={metadata} headerTone="dark">
   <!-- HERO / INTRO · Redesign C.3.4: testata editoriale; H1, testi, link e contatti rapidi invariati -->
   <div class="c3 c3p">
     <C3PageHero visual="flow"
-      kicker="Contatti"
-      title={isAuditRapido ? 'Richiedi disponibilità per l’audit del sito' : 'Parliamo del tuo progetto'}
-      accent={isAuditRapido ? 'audit del sito' : 'tuo progetto'}
+      kicker={t('Contatti')}
+      title={isAuditRapido ? t('Richiedi disponibilità per l’audit del sito') : t('Parliamo del tuo progetto')}
+      accent={isAuditRapido ? t('audit del sito') : t('tuo progetto')}
       size="l"
       lead={isAuditRapido
-        ? 'Invia i dati del sito da analizzare. Verificherò la disponibilità e ti confermerò l’avvio dell’audit del sito fino a 10 pagine, su UX, SEO tecnica, performance e accessibilità.'
-        : 'Lavoro a Sassari e da remoto in tutta Italia. Raccontami le esigenze della tua attività: possiamo partire da una prima valutazione gratuita del sito oppure confrontarci su un nuovo progetto.'}
+        ? t('Invia i dati del sito da analizzare. Verificherò la disponibilità e ti confermerò l’avvio dell’audit del sito fino a 10 pagine, su UX, SEO tecnica, performance e accessibilità.')
+        : t('Lavoro a Sassari e da remoto in tutta Italia. Raccontami le esigenze della tua attività: possiamo partire da una prima valutazione gratuita del sito oppure confrontarci su un nuovo progetto.')}
       actions={[
-        { text: isAuditRapido ? 'Vai al modulo dell’audit' : 'Descrivi la tua richiesta', href: '#contact' },
-        { text: 'Scopri i servizi principali', href: '/servizi', variant: 'secondary' },
+        { text: isAuditRapido ? t('Vai al modulo dell’audit') : t('Descrivi la tua richiesta'), href: '#contact' },
+        { text: t('Scopri i servizi principali'), href: h('/servizi'), variant: 'secondary' },
       ]}
     >
       <!-- Contatti rapidi -->
-      <ul class="c3-qc" slot="aside" aria-label="Contatti rapidi">
+      <ul class="c3-qc" slot="aside" aria-label={t('Contatti rapidi')}>
         <li>
           <a href={`tel:${AGENCY.phoneIntl}`}>
             <Icon name="tabler:phone" aria-hidden="true" />
-            <span><small>Telefono</small>{AGENCY.phoneHuman}</span>
+            <span><small>{t('Telefono')}</small>{AGENCY.phoneHuman}</span>
           </a>
         </li>
         <li>
           <a href="https://wa.me/393403223494" target="_blank" rel="noopener noreferrer nofollow">
             <Icon name="tabler:brand-whatsapp" aria-hidden="true" />
-            <span><small>WhatsApp</small>Scrivimi su WhatsApp</span>
+            <span><small>{t('WhatsApp')}</small>{t('Scrivimi su WhatsApp')}</span>
           </a>
         </li>
         <li>
           <a href="https://t.me/lswebagency" target="_blank" rel="noopener noreferrer nofollow">
             <Icon name="tabler:brand-telegram" aria-hidden="true" />
-            <span><small>Telegram</small>Messaggia su Telegram</span>
+            <span><small>{t('Telegram')}</small>{t('Messaggia su Telegram')}</span>
           </a>
         </li>
         <li>
           <a href={`mailto:${AGENCY.email}`}>
             <Icon name="tabler:mail" aria-hidden="true" />
-            <span><small>Email</small>{AGENCY.email}</span>
+            <span><small>{t('Email')}</small>{AGENCY.email}</span>
           </a>
         </li>
       </ul>
@@ -250,34 +255,31 @@ const AGENCY = {
     <!-- DUE PERCORSI: valutazione iniziale (ex blocco mini-analisi) e progetto strutturato -->
     <section class="c3-sec c3-sec--deep c3-sec--tight" id="progetto-strutturato" aria-labelledby="percorsi-contatto-h">
       <div class="c3-sec-in">
-        <h2 id="percorsi-contatto-h" class="c3-sr">Come iniziare</h2>
+        <h2 id="percorsi-contatto-h" class="c3-sr">{t('Come iniziare')}</h2>
         <div class="c3-paths">
           <article class:list={['c3-path', { hidden: isAuditRapido }]}>
-            <p class="c3-path-k">Per orientarti · gratuita</p>
-            <h3>Non sai da dove partire?</h3>
+            <p class="c3-path-k">{t('Per orientarti · gratuita')}</p>
+            <h3>{t('Non sai da dove partire?')}</h3>
             <p>
-              Rispondi a poche domande e ricevi una prima lettura del progetto: priorità, servizio consigliato e
-              prossimo passo utile.
+              {t('Rispondi a poche domande e ricevi una prima lettura del progetto: priorità, servizio consigliato e prossimo passo utile.')}
             </p>
-            <a class="c3-btn c3-btn--p" href="/mini-analisi">Avvia la valutazione iniziale gratuita</a>
+            <a class="c3-btn c3-btn--p" href={h('/mini-analisi')}>{t('Avvia la valutazione iniziale gratuita')}</a>
           </article>
           <article class="c3-path c3-path--accent">
-            <p class="c3-path-k">Per progetti definiti</p>
-            <h3>Hai un progetto da realizzare?</h3>
+            <p class="c3-path-k">{t('Per progetti definiti')}</p>
+            <h3>{t('Hai un progetto da realizzare?')}</h3>
             <p>
-              Un nuovo sito, un prodotto digitale o un’interfaccia da progettare e sviluppare su misura. Indica nel
-              modulo obiettivi, tempi indicativi e budget, anche in forma di bozza: rispondo con le domande utili e,
-              quando il quadro è chiaro, con una proposta divisa in fasi.
+              {t('Un nuovo sito, un prodotto digitale o un’interfaccia da progettare e sviluppare su misura. Indica nel modulo obiettivi, tempi indicativi e budget, anche in forma di bozza: rispondo con le domande utili e, quando il quadro è chiaro, con una proposta divisa in fasi.')}
             </p>
             <div class="c3-feat-links">
-              <a class="c3-btn c3-btn--p" href="#contact">Descrivi il progetto nel modulo</a>
+              <a class="c3-btn c3-btn--p" href="#contact">{t('Descrivi il progetto nel modulo')}</a>
               <a class="c3-btn c3-btn--s" href={`mailto:${AGENCY.email}?subject=${encodeURIComponent('Progetto strutturato')}`}>
-                Invia un brief via email
+                {t('Invia un brief via email')}
               </a>
             </div>
             <p class="c3-note">
-              Agenzia o partner tecnologico? <a class="c3-link" href="/servizi/sviluppo-web-white-label">Collaborazioni white label</a>.
-              <span lang="en">Based abroad? You can write to me in English.</span>
+              {t('Agenzia o partner tecnologico?')} <a class="c3-link" href={h('/servizi/sviluppo-web-white-label')}>{t('Collaborazioni white label')}</a>.
+              <span lang="en">{t('Based abroad? You can write to me in English.')}</span>
             </p>
           </article>
         </div>
@@ -291,10 +293,10 @@ const AGENCY = {
   <section id="contact" class="scroll-mt-24 container mx-auto px-6 py-10">
     <div class="max-w-4xl mx-auto rounded-3xl ring-1 ring-neutral-200 dark:ring-neutral-700 bg-white/80 dark:bg-neutral-900/75 shadow-sm dark:shadow-xl dark:shadow-black/30 p-6 md:p-8">
       <h2 class="text-2xl md:text-3xl font-bold mb-1 dark:text-neutral-100">
-        {isAuditRapido ? 'Richiedi disponibilità per l’audit' : 'Raccontami il tuo progetto'}
+        {isAuditRapido ? t('Richiedi disponibilità per l’audit') : t('Raccontami il tuo progetto')}
       </h2>
       <p class="text-neutral-600 dark:text-neutral-200 mb-6">
-        {isAuditRapido ? auditPriceLine : 'Tempo di compilazione: 2–3 minuti • Nessun impegno'}
+        {isAuditRapido ? auditPriceLine : t('Tempo di compilazione: 2–3 minuti • Nessun impegno')}
       </p>
 
       {showServizioBanner && (
@@ -302,14 +304,14 @@ const AGENCY = {
           <p class="text-sm md:text-base leading-relaxed">
             {isAuditRapido ? (
               <>
-                Stai richiedendo l’<strong>{serviceName('audit-sito')}</strong>. Compila il modulo con l’URL e il problema principale: ti confermerò disponibilità e tempi di avvio.
+                {t('Stai richiedendo l’')}<strong>{t(serviceName('audit-sito'))}</strong>{t('. Compila il modulo con l’URL e il problema principale: ti confermerò disponibilità e tempi di avvio.')}
               </>
             ) : (
               <>
-                Stai richiedendo informazioni su: <strong>{requestedServizioLabel}</strong>
+                {t('Stai richiedendo informazioni su:')} <strong>{t(requestedServizioLabel)}</strong>
                 {requestedPacchettoLabel && (
-                  <> — <strong>{requestedPacchettoLabel}</strong></>
-                )}. Compila il modulo e ti ricontatterò con disponibilità, tempi e preventivo.
+                  <> — <strong>{t(requestedPacchettoLabel)}</strong></>
+                )}{t('. Compila il modulo e ti ricontatterò con disponibilità, tempi e preventivo.')}
               </>
             )}
           </p>
@@ -349,7 +351,7 @@ const AGENCY = {
 
         <div class="col-span-1 min-w-0">
           <label for="name" class="block text-sm font-medium mb-1">
-            Nome e cognome <span class="text-red-500">*</span>
+            {t('Nome e cognome')} <span class="text-red-500">*</span>
           </label>
           <input
             id="name"
@@ -365,7 +367,7 @@ const AGENCY = {
 
         <div class="col-span-1 min-w-0">
           <label for="email" class="block text-sm font-medium mb-1">
-            Email <span class="text-red-500">*</span>
+            {t('Email')} <span class="text-red-500">*</span>
           </label>
           <input
             id="email"
@@ -382,7 +384,7 @@ const AGENCY = {
 
         <div class="col-span-1 min-w-0">
           <label for="phone" class="block text-sm font-medium mb-1">
-            Telefono (opzionale)
+            {t('Telefono (opzionale)')}
           </label>
           <input
             id="phone"
@@ -397,7 +399,7 @@ const AGENCY = {
         {isAuditRapido && (
           <div class="col-span-1 md:col-span-2 min-w-0">
             <label for="website-url" class="block text-sm font-medium mb-1">
-              URL del sito da analizzare <span class="text-red-500">*</span>
+              {t('URL del sito da analizzare')} <span class="text-red-500">*</span>
             </label>
             <input
               id="website-url"
@@ -406,7 +408,7 @@ const AGENCY = {
               required
               inputmode="url"
               autocomplete="url"
-              placeholder="https://www.esempio.it"
+              placeholder={t('https://www.esempio.it')}
               class="w-full min-w-0 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-violet-500 invalid:border-red-500"
               aria-describedby="website-url-error"
             />
@@ -416,17 +418,17 @@ const AGENCY = {
 
         <div class="col-span-1 min-w-0">
           <label for="service-category" class="block text-sm font-medium mb-1">
-            Di cosa hai bisogno?
+            {t('Di cosa hai bisogno?')}
           </label>
           <select
             id="service-category"
             name="serviceCategory"
             class="w-full min-w-0 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-violet-500"
           >
-            <option value="" selected={preselectedCategory === ''}>Seleziona un'area</option>
+            <option value="" selected={preselectedCategory === ''}>{t("Seleziona un'area")}</option>
             {SERVICE_CATEGORIES.map((category) => (
               <option value={category.id} selected={preselectedCategory === category.id}>
-                {category.label}
+                {t(category.label)}
               </option>
             ))}
           </select>
@@ -440,9 +442,9 @@ const AGENCY = {
           ]}
         >
           <fieldset id="service-options" class="min-w-0 border-0 p-0 m-0">
-            <legend class="block text-sm font-medium mb-1">Servizi di interesse</legend>
+            <legend class="block text-sm font-medium mb-1">{t('Servizi di interesse')}</legend>
             <p class="text-sm text-neutral-600 dark:text-neutral-300 mb-3">
-              Puoi selezionare più opzioni. Se hai dubbi, scegli “Non sono sicuro / voglio un consiglio”.
+              {t('Puoi selezionare più opzioni. Se hai dubbi, scegli “Non sono sicuro / voglio un consiglio”.')}
             </p>
 
             {SERVICE_CATEGORIES.map((category) => (
@@ -464,7 +466,7 @@ const AGENCY = {
                       checked={preselectedService === service.slug}
                       class="size-4 shrink-0 rounded accent-violet-600"
                     />
-                    <span class="text-sm leading-snug">{service.label}</span>
+                    <span class="text-sm leading-snug">{t(service.label)}</span>
                   </label>
                 ))}
               </div>
@@ -474,10 +476,10 @@ const AGENCY = {
 
         <fieldset id="web-project-options" class="col-span-1 md:col-span-2 min-w-0 hidden">
           <legend class="block text-sm font-medium mb-2">
-            Tipo di progetto web <span class="text-neutral-500 font-normal">(opzionale)</span>
+            {t('Tipo di progetto web')} <span class="text-neutral-500 font-normal">{t('(opzionale)')}</span>
           </legend>
           <p class="text-sm text-neutral-600 dark:text-neutral-300 mb-3">
-            Se stai richiedendo un sito web, indica il tipo di progetto per aiutarci a capire meglio da dove partire.
+            {t('Se stai richiedendo un sito web, indica il tipo di progetto per aiutarci a capire meglio da dove partire.')}
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -489,8 +491,8 @@ const AGENCY = {
                 class="mt-1 size-4 rounded accent-violet-600"
               />
               <span class="text-sm">
-                <span class="font-medium block">Nuovo sito vetrina</span>
-                <span class="text-neutral-600 dark:text-neutral-300">Per presentare attività, servizi, contatti e presenza online in modo chiaro.</span>
+                <span class="font-medium block">{t('Nuovo sito vetrina')}</span>
+                <span class="text-neutral-600 dark:text-neutral-300">{t('Per presentare attività, servizi, contatti e presenza online in modo chiaro.')}</span>
               </span>
             </label>
 
@@ -502,8 +504,8 @@ const AGENCY = {
                 class="mt-1 size-4 rounded accent-violet-600"
               />
               <span class="text-sm">
-                <span class="font-medium block">Landing page</span>
-                <span class="text-neutral-600 dark:text-neutral-300">Pagina focalizzata su un obiettivo preciso, una campagna o una richiesta contatti.</span>
+                <span class="font-medium block">{t('Landing page')}</span>
+                <span class="text-neutral-600 dark:text-neutral-300">{t('Pagina focalizzata su un obiettivo preciso, una campagna o una richiesta contatti.')}</span>
               </span>
             </label>
 
@@ -515,8 +517,8 @@ const AGENCY = {
                 class="mt-1 size-4 rounded accent-violet-600"
               />
               <span class="text-sm">
-                <span class="font-medium block">Sito multipagina / business</span>
-                <span class="text-neutral-600 dark:text-neutral-300">Per aziende o professionisti che hanno bisogno di più pagine e una struttura più completa.</span>
+                <span class="font-medium block">{t('Sito multipagina / business')}</span>
+                <span class="text-neutral-600 dark:text-neutral-300">{t('Per aziende o professionisti che hanno bisogno di più pagine e una struttura più completa.')}</span>
               </span>
             </label>
 
@@ -528,8 +530,8 @@ const AGENCY = {
                 class="mt-1 size-4 rounded accent-violet-600"
               />
               <span class="text-sm">
-                <span class="font-medium block">Restyling sito esistente</span>
-                <span class="text-neutral-600 dark:text-neutral-300">Per migliorare design, chiarezza, conversione o struttura di un sito già online.</span>
+                <span class="font-medium block">{t('Restyling sito esistente')}</span>
+                <span class="text-neutral-600 dark:text-neutral-300">{t('Per migliorare design, chiarezza, conversione o struttura di un sito già online.')}</span>
               </span>
             </label>
           </div>
@@ -537,7 +539,7 @@ const AGENCY = {
 
         <div class="col-span-1 md:col-span-2 min-w-0 pt-1">
           <label for="message" class="block text-sm font-medium mb-1">
-            {isAuditRapido ? 'Problema principale o obiettivo' : 'Messaggio'} <span class="text-red-500">*</span>
+            {isAuditRapido ? t('Problema principale o obiettivo') : t('Messaggio')} <span class="text-red-500">*</span>
           </label>
           <textarea
             id="message"
@@ -545,7 +547,7 @@ const AGENCY = {
             rows="6"
             required
             minlength="10"
-            placeholder={isAuditRapido ? 'Descrivi il problema più urgente, cosa non sta funzionando o il risultato che vuoi ottenere.' : undefined}
+            placeholder={isAuditRapido ? t('Descrivi il problema più urgente, cosa non sta funzionando o il risultato che vuoi ottenere.') : undefined}
             class="w-full min-w-0 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-violet-500 invalid:border-red-500 resize-y"
             aria-describedby="message-error"
           ></textarea>
@@ -575,13 +577,13 @@ const AGENCY = {
               aria-describedby="privacy-error"
             />
             <span class="text-sm">
-              Ho letto e accetto la
+              {t('Ho letto e accetto la')}
               <a
-                href="/privacy"
+                href={h('/privacy')}
                 class="font-medium underline decoration-2 underline-offset-2 decoration-violet-500 hover:decoration-violet-600"
                 target="_blank"
               >
-                Privacy Policy
+                {t('Privacy Policy')}
               </a>.
               <span class="text-red-500">*</span>
             </span>
@@ -591,15 +593,15 @@ const AGENCY = {
 
         <div class="col-span-1 md:col-span-2 mt-2">
           <Button type="submit" variant="primary" id="submit-btn" class="w-full sm:w-auto min-h-[44px]">
-            <span id="submit-text">{isAuditRapido ? 'Invia la richiesta per l’audit del sito' : 'Richiedi la valutazione iniziale gratuita'}</span>
+            <span id="submit-text">{isAuditRapido ? t('Invia la richiesta per l’audit del sito') : t('Richiedi la valutazione iniziale gratuita')}</span>
             <span id="submit-loading" class="hidden">
-              Invio in corso...
+              {t('Invio in corso...')}
             </span>
           </Button>
         </div>
       </form>
 
-      <p class="text-neutral-600 dark:text-neutral-200 mt-6">Ti rispondo entro 24–48 ore</p>
+      <p class="text-neutral-600 dark:text-neutral-200 mt-6">{t('Ti rispondo entro 24–48 ore')}</p>
     </div>
   </section>
 
@@ -607,17 +609,17 @@ const AGENCY = {
   <section class="container mx-auto px-6 pb-14">
     <div class="grid md:grid-cols-2 gap-6 items-start">
       <div class="rounded-2xl p-6 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/80 dark:bg-neutral-900/50">
-        <h3 class="text-xl font-semibold">Dove siamo</h3>
+        <h3 class="text-xl font-semibold">{t('Dove siamo')}</h3>
         <address class="not-italic mt-2 text-neutral-700 dark:text-neutral-300">
           <strong>{AGENCY.name}</strong><br />
-          di {AGENCY.person}<br />
+          {t('di')} {AGENCY.person}<br />
           {AGENCY.street}<br />
-          {AGENCY.postal} {AGENCY.city}, {AGENCY.region}, Italia
+          {AGENCY.postal} {AGENCY.city}, {AGENCY.region}{t(', Italia')}
         </address>
 
         <ul class="mt-4 space-y-2 text-neutral-700 dark:text-neutral-300">
           <li>
-            <strong>Tel:</strong>{' '}
+            <strong>{t('Tel:')}</strong>{' '}
             <a
               href={`tel:${AGENCY.phoneIntl}`}
               class="underline decoration-violet-500 underline-offset-2"
@@ -626,7 +628,7 @@ const AGENCY = {
             </a>
           </li>
           <li>
-            <strong>Email:</strong>{' '}
+            <strong>{t('Email:')}</strong>{' '}
             <a
               href={`mailto:${AGENCY.email}`}
               class="underline decoration-violet-500 underline-offset-2"
@@ -635,7 +637,7 @@ const AGENCY = {
             </a>
           </li>
           <li>
-            <strong>Orari:</strong> Lun–Ven 9:30–18:30
+            <strong>{t('Orari:')}</strong> {t('Lun–Ven 9:30–18:30')}
           </li>
         </ul>
 
@@ -646,7 +648,7 @@ const AGENCY = {
             rel="noopener noreferrer nofollow"
             class="inline-flex items-center gap-2 rounded-full px-4 py-2 bg-emerald-600 text-white hover:bg-emerald-700 transition"
           >
-            <Icon name="tabler:brand-whatsapp" class="text-xl" /> WhatsApp
+            <Icon name="tabler:brand-whatsapp" class="text-xl" /> {t('WhatsApp')}
           </a>
           <a
             href="https://t.me/lswebagency"
@@ -654,7 +656,7 @@ const AGENCY = {
             rel="noopener noreferrer nofollow"
             class="inline-flex items-center gap-2 rounded-full px-4 py-2 bg-fuchsia-600 text-white hover:bg-fuchsia-700 transition"
           >
-            <Icon name="tabler:brand-telegram" class="text-xl" /> Telegram
+            <Icon name="tabler:brand-telegram" class="text-xl" /> {t('Telegram')}
           </a>
         </div>
       </div>
@@ -668,7 +670,7 @@ const AGENCY = {
             loading="lazy"
             allowfullscreen
             referrerpolicy="no-referrer-when-downgrade"
-            title="Mappa — LS Web Agency, Sassari"
+            title={t('Mappa — LS Web Agency, Sassari')}
           >
           </iframe>
         </div>
@@ -680,7 +682,7 @@ const AGENCY = {
             rel="noopener noreferrer"
             class="underline"
           >
-            Apri su Google Maps
+            {t('Apri su Google Maps')}
           </a>
         </p>
       </div>
@@ -691,7 +693,7 @@ const AGENCY = {
   <!-- JSON-LD LocalBusiness -->
   <script
     type="application/ld+json"
-    set:html={JSON.stringify({
+    set:html={JSON.stringify(tr({
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
       name: AGENCY.name,
@@ -709,16 +711,18 @@ const AGENCY = {
       },
       areaServed: ['Sassari', 'Sardegna', 'Italia'],
       sameAs: AGENCY.sameAs,
-    })}
+    }))}
   />
 
   <!-- Contatti: ingresso animato dal principio della pagina al modulo. -->
   <script>
+    import { tc } from '@/i18n/client';
+
     let cancelContactScroll: (() => void) | undefined;
 
     function startContactScroll() {
       cancelContactScroll?.();
-      if (window.location.pathname.replace(/\/+$/, '') !== '/contatti' || window.location.hash) return;
+      if (window.location.pathname.replace(/\/+$/, '') !== tc('/contatti') || window.location.hash) return;
       const section = document.getElementById('contact');
       if (!section) return;
 
@@ -784,6 +788,7 @@ const AGENCY = {
   <!-- Form handling script -->
   <script>
     import { createLeadTracker } from '@/lib/trackLead';
+    import { tc } from '@/i18n/client';
 
     function initContactForm() {
       const form = document.querySelector<HTMLFormElement>('form[data-lead-form="contatti"]');
@@ -855,7 +860,7 @@ const AGENCY = {
         feedback.classList.remove('hidden');
         feedback.classList.remove('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
         feedback.classList.add('bg-red-50', 'border-red-200', 'text-red-800', 'dark:bg-red-900/20', 'dark:border-red-800', 'dark:text-red-200');
-        feedbackText.textContent = message;
+        feedbackText.textContent = tc(message);
         const iconEl = document.getElementById('form-feedback-icon');
         if (iconEl) {
           iconEl.innerHTML = '<svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>';
@@ -869,7 +874,7 @@ const AGENCY = {
         feedback.classList.remove('hidden');
         feedback.classList.remove('bg-red-50', 'border-red-200', 'text-red-800');
         feedback.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'dark:bg-emerald-900/20', 'dark:border-emerald-800', 'dark:text-emerald-200');
-        feedbackText.textContent = message;
+        feedbackText.textContent = tc(message);
         feedbackContent.innerHTML = '<svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>' + message + '</span>';
         feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
@@ -895,15 +900,15 @@ const AGENCY = {
           if (errorEl) {
             errorEl.classList.remove('hidden');
             if (field.validity.valueMissing) {
-              errorEl.textContent = 'Campo obbligatorio';
+              errorEl.textContent = tc('Campo obbligatorio');
             } else if (field.validity.tooShort) {
-              errorEl.textContent = field.id === 'message' ? 'Il messaggio deve contenere almeno 10 caratteri' : 'Troppo corto';
+              errorEl.textContent = field.id === 'message' ? tc('Il messaggio deve contenere almeno 10 caratteri') : tc('Troppo corto');
             } else if (field.validity.typeMismatch) {
               errorEl.textContent = field.type === 'url'
-                ? 'Inserisci un URL valido (es. https://www.esempio.it)'
-                : 'Email non valida';
+                ? tc('Inserisci un URL valido (es. https://www.esempio.it)')
+                : tc('Email non valida');
             } else {
-              errorEl.textContent = 'Valore non valido';
+              errorEl.textContent = tc('Valore non valido');
             }
           }
           return false;
@@ -935,7 +940,7 @@ const AGENCY = {
           const errorEl = document.getElementById('privacy-error');
           if (errorEl) {
             errorEl.classList.remove('hidden');
-            errorEl.textContent = 'Devi accettare la privacy policy';
+            errorEl.textContent = tc('Devi accettare la privacy policy');
           }
         }
 
@@ -1030,6 +1035,7 @@ const AGENCY = {
             requestedPacchettoSlug,
             requestedServizioLabel,
             requestedPacchettoLabel,
+            ...(document.documentElement.lang === 'en' && { locale: 'en' }),
           };
           
           // Log diagnostico (solo in dev)
@@ -1113,7 +1119,7 @@ const AGENCY = {
           
           // Redirect dopo 2 secondi
           setTimeout(() => {
-            window.location.href = '/grazie';
+            window.location.href = tc('/grazie');
           }, 2000);
 
         } catch (error) {

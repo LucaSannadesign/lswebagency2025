@@ -1,0 +1,130 @@
+---
+title: 'Technical SEO: a complete guide to optimising your website for Google'
+description: What technical SEO is and which improvements help a website become faster, easier to read and easier to crawl.
+excerpt: What technical SEO is and which improvements help a website become faster, easier to read and easier to crawl.
+publishDate: '2025-03-19T00:00:00Z'
+author: LS Web Agency
+tags:
+  - SEO
+  - website optimisation
+  - Google ranking
+  - technical SEO
+  - schema markup
+slug: technical-seo-guide
+focusKeyword: technical SEO
+ogTitle: 'Technical SEO: optimise your website for Google'
+ogDescription: What technical SEO is and which improvements help a website become faster, easier to read and easier to crawl.
+ogImage: '@/assets/images/Ottimizzazione-Sito-Web-SEO.webp'
+ogType: article
+twitterCard: summary_large_image
+twitterCreator: '@lswebagency'
+twitterTitle: 'Technical SEO: optimise your website for Google'
+twitterDescription: What technical SEO is and which improvements help a website become faster, easier to read and easier to crawl.
+twitterImage: '@/assets/images/Ottimizzazione-Sito-Web-SEO.webp'
+robots: index, follow
+canonical: https://www.lswebagency.com/en/blog/technical-seo-guide
+category: SEO
+image: '@/assets/images/Ottimizzazione-Sito-Web-SEO.webp'
+imageAlt: 'Technical SEO: a complete guide'
+---
+
+**Technical SEO** is one of the most critical aspects of ranking a website on Google. Unlike **on-page SEO** (content and keywords) and **off-page SEO** (link building and external signals), technical SEO is about optimising the website’s structure, code, loading speed and other fundamental elements that affect indexing and ranking.
+
+If your website isn’t technically well optimised, Google may not be able to crawl it properly, which can slow down rankings or leave important pages out of search results.
+
+This guide covers **the main aspects of technical SEO**, with strategies and practical tools to optimise your website and improve its online visibility.
+
+## 📌 1. Site structure and optimised URLs
+
+The structure of a website and the organisation of its URLs influence how Google and users move between pages.
+
+### **Best practice for an SEO-friendly structure:**
+✅ **Clear hierarchy**: use a well-defined logic for the sections of the website. For example:
+```
+Homepage
+ ├── Blog
+ │    ├── Article 1
+ │    ├── Article 2
+ ├── Services
+ │    ├── SEO
+ │    ├── Web Design
+```
+✅ **Short, descriptive URLs**: avoid URLs with numbers or special characters. For example:
+   - ❌ `www.site.com/p=1234`
+   - ✅ `www.site.com/website-development`
+
+✅ **Breadcrumbs**: they help users and Google understand where a page sits within the website.
+
+✅ **No duplicate content**: use **canonical tags** to indicate the main version of a page.
+
+```html
+<link rel="canonical" href="https://www.yoursite.com/optimised-page" />
+```
+
+## ⚡ 2. Loading speed and performance
+
+Website speed is one of the **ranking factors** used by Google. If a website is slow, users abandon it, and results suffer.
+
+### **How to improve website speed:**
+1️⃣ **Image compression**: use **WebP** instead of PNG/JPEG.
+2️⃣ **Browser caching**: set a long-lasting cache to reduce the loading time of pages visited more than once.
+3️⃣ **CSS and JavaScript minification**: remove unnecessary code.
+4️⃣ **A CDN** (Content Delivery Network) to serve content faster around the world.
+
+🔍 **Useful tools for measuring speed:**
+- [Google PageSpeed Insights](https://pagespeed.web.dev/)
+- [GTmetrix](https://www.gtmetrix.com/)
+- [Lighthouse in Chrome DevTools](https://developers.google.com/web/tools/lighthouse/)
+
+## 📱 3. Mobile-first indexing and user experience
+
+Google uses **mobile-first indexing**: it considers the **mobile** version of a website when indexing and ranking it.
+
+### **How to optimise your website for mobile:**
+✅ **Use a responsive design** with CSS flexbox and grid.
+✅ **Keep fonts readable** (min. 16px).
+✅ **Avoid intrusive pop-ups** that harm the user experience.
+✅ **Test on real devices** and with Lighthouse.
+
+## 🔍 4. Schema markup and structured data
+
+Adding **schema markup** helps Google understand content better and can improve visibility through **rich snippets**.
+
+### **Example of a JSON-LD schema for an article:**
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Technical SEO: a complete guide to optimising your website for Google",
+  "author": {
+    "@type": "Organization",
+    "name": "LS Web Agency"
+  },
+  "datePublished": "2025-03-07",
+  "description": "How to improve your website’s technical SEO: speed, mobile optimisation, URL structure and more.",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.lswebagency.com/en/blog/technical-seo-guide"
+  }
+}
+```
+
+## 🚀 5. Crawl budget and indexing
+
+Google assigns every website a **crawl budget**, i.e. a limit to the pages it crawls in a given period. **Optimising the crawl budget** means preventing Google from wasting resources on irrelevant pages. It matters above all for large websites.
+
+### **Best practice:**
+- **Block unnecessary pages with robots.txt**
+```txt
+User-agent: *
+Disallow: /wp-admin/
+Disallow: /cart/
+```
+- **Use an up-to-date sitemap.xml and submit it to Google Search Console.**
+- **Remove links to 404 or obsolete pages.**
+
+## 🔚 Conclusion
+
+Improving your website’s technical SEO is a fundamental step towards greater visibility and authority on Google. By applying these suggestions you can improve **speed, UX and indexing**, and gain an advantage in search results.
+
+🚀 **Would you like to optimise your website’s technical SEO? [Get in touch](/en/contact).**

@@ -1,0 +1,36 @@
+---
+/** Pagina di conferma, condivisa da /grazie e /en/thank-you. */
+import Layout from '@/layouts/PageLayout.astro';
+import { localeFromPath, localizeHref } from '@/i18n/routes';
+import copy from './ThankYou.copy';
+
+const locale = localeFromPath(Astro.url.pathname);
+const t = copy[locale];
+
+const metadata = {
+  title: t.title,
+  description: t.description,
+  canonical: localizeHref('/grazie', locale),
+  // 👇 evita indicizzazione e follow dei link
+  robots: { index: false, follow: false },
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="max-w-2xl mx-auto text-center py-24">
+    <h1 class="text-4xl font-bold mb-4">{t.title}</h1>
+    <p class="text-xl text-gray-600 dark:text-gray-300">
+      {t.text}
+    </p>
+
+    <!-- CTA utili -->
+    <div class="mt-8 flex flex-wrap gap-3 justify-center">
+      <a href={localizeHref('/', locale)} class="inline-flex items-center justify-center rounded-full px-5 py-3 bg-black text-white hover:opacity-90 transition">
+        {t.home}
+      </a>
+      <a href={localizeHref('/servizi', locale)} class="inline-flex items-center justify-center rounded-full px-5 py-3 border border-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition">
+        {t.services}
+      </a>
+    </div>
+  </section>
+</Layout>

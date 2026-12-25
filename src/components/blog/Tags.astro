@@ -1,5 +1,6 @@
 ---
-import { getPermalink } from '@/utils/permalinks';
+import { blogPaths } from '@/utils/permalinks';
+import { localeFromPath } from '@/i18n/routes';
 
 import { APP_BLOG } from 'astrowind:config';
 import type { Post } from '@/types';
@@ -12,6 +13,7 @@ export interface Props {
 }
 
 const { tags, class: className = 'text-sm', title = undefined, isCategory = false } = Astro.props;
+const paths = blogPaths(localeFromPath(Astro.url.pathname));
 ---
 
 {
@@ -29,7 +31,7 @@ const { tags, class: className = 'text-sm', title = undefined, isCategory = fals
               tag.title
             ) : (
               <a
-                href={getPermalink(tag.slug, isCategory ? 'category' : 'tag')}
+                href={isCategory ? paths.category(tag.slug) : paths.tag(tag.slug)}
                 class="text-muted dark:text-slate-300 hover:text-primary dark:hover:text-gray-200"
               >
                 {tag.title}

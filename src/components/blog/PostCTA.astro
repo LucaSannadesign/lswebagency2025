@@ -1,5 +1,8 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { useT } from '@/i18n/t';
+
+const { t, h, tr } = useT(Astro.url, 'components/blog/PostCTA');
 
 export interface Props {
   title?: string;
@@ -12,17 +15,17 @@ export interface Props {
 }
 
 const {
-  title = 'Vuoi ottenere più contatti dal tuo sito?',
-  subtitle = 'Rispondi a poche domande sul progetto e ricevi un primo orientamento sulle priorità e sul prossimo passo utile.',
-  bullets = [
+  title = t('Vuoi ottenere più contatti dal tuo sito?'),
+  subtitle = t('Rispondi a poche domande sul progetto e ricevi un primo orientamento sulle priorità e sul prossimo passo utile.'),
+  bullets = tr([
     'Prima lettura della situazione',
     'Priorità e prossimo passo',
     'Nessuna promessa irrealistica',
-  ],
-  primaryLabel = 'Valutazione iniziale gratuita',
-  primaryHref = '/mini-analisi',
-  secondaryLabel = 'Scopri i servizi',
-  secondaryHref = '/servizi',
+  ]),
+  primaryLabel = t('Valutazione iniziale gratuita'),
+  primaryHref = h('/mini-analisi'),
+  secondaryLabel = t('Scopri i servizi'),
+  secondaryHref = h('/servizi'),
 } = Astro.props;
 ---
 

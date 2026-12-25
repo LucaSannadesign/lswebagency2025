@@ -445,15 +445,16 @@ function normalize(s: string): string {
 /**
  * Riconosce una FAQ dal testo libero con matching deterministico per parole chiave.
  * Restituisce la FAQ con più corrispondenze (>0), altrimenti null.
+ * `translatedKeywords`: per le altre lingue, id della FAQ → parole chiave separate da «|».
  */
-export function findFaqAnswer(text: string): AssistantFaq | null {
+export function findFaqAnswer(text: string, translatedKeywords?: Record<string, string>): AssistantFaq | null {
   const t = normalize(text);
   if (!t) return null;
 
   let best: { faq: AssistantFaq; score: number } | null = null;
   for (const faq of ASSISTANT_FAQ) {
     let score = 0;
-    for (const kw of faq.keywords) {
+    for (const kw of translatedKeywords?.[faq.id]?.split('|') ?? faq.keywords) {
       if (t.includes(normalize(kw))) score += 1;
     }
     if (score > 0 && (!best || score > best.score)) {

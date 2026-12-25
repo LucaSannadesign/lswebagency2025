@@ -1,0 +1,78 @@
+---
+title: 'Speeding up WordPress in 2025: a technical guide'
+description: How to speed up a WordPress website in 2025 with advanced techniques, PageSpeed optimisation, caching, WebP images and SEO best practice.
+publishDate: '2025-05-04'
+author: LS Web Agency
+tags:
+  - WordPress
+  - optimisation
+  - website speed
+  - technical SEO
+  - PageSpeed
+slug: speed-up-wordpress
+focusKeyword: speed up WordPress
+ogTitle: 'Speeding up WordPress in 2025: a technical guide'
+ogDescription: How to speed up a WordPress website in 2025 with advanced techniques, PageSpeed optimisation, caching, WebP images and SEO best practice.
+ogImage: '@/assets/images/Velocizzare-Wordpress-2025.webp'
+ogType: article
+twitterCard: summary_large_image
+twitterCreator: '@lswebagency'
+twitterTitle: 'Speeding up WordPress in 2025: a technical guide'
+twitterDescription: How to speed up a WordPress website in 2025 with advanced techniques, PageSpeed optimisation, caching, WebP images and SEO best practice.
+twitterImage: '@/assets/images/Velocizzare-Wordpress-2025.webp'
+robots: index, follow
+category: WordPress
+image: '@/assets/images/Velocizzare-Wordpress-2025.webp'
+excerpt: How to speed up a WordPress website in 2025 with advanced techniques, PageSpeed optimisation, caching, WebP images and SEO best practice.
+imageAlt: 'Speeding up WordPress: a technical guide'
+canonical: https://www.lswebagency.com/en/blog/speed-up-wordpress
+---
+
+The **loading speed** of a WordPress website is crucial to online success. In 2025, with users increasingly impatient and Google’s algorithms taking speed into account, **targeted technical optimisation** is essential.
+
+This guide looks at the main techniques for **speeding up WordPress** using plugins, code, optimised images and advanced configuration.
+
+## ⚙️ 1. Analyse the current situation
+
+Before you change anything, measure current performance with:
+
+- [PageSpeed Insights](https://pagespeed.web.dev/)
+- [GTmetrix](https://gtmetrix.com)
+- [Pingdom Tools](https://tools.pingdom.com)
+
+Look above all at:
+- **LCP (Largest Contentful Paint)**
+- **CLS (Cumulative Layout Shift)**
+- **TTFB (Time to First Byte)**
+
+## 🧰 2. Caching and optimisation plugins
+
+Avoid installing too many plugins: use one, properly configured.
+
+### 🔧 Recommended plugins in 2025:
+
+- **LiteSpeed Cache** (if you use a compatible server)
+- **WP Rocket** (paid, but very effective)
+- **FlyingPress** (lightweight and powerful)
+
+Make sure you enable:
+- **CSS/JS/HTML minification**
+- **Lazy loading for images and iframes**
+- **Page and browser caching**
+
+## 🌐 3. Image optimisation
+
+Images are often what makes a page load slowly.
+
+### 📦 Best practice:
+- Convert everything to **WebP**
+- Reduce file size with [TinyPNG](https://tinypng.com) or [Squoosh](https://squoosh.app)
+- Use dimensions that suit the container
+
+### Example code for a responsive `<picture>`:
+```html
+<picture>
+  <source srcset="/images/hero.webp" type="image/webp">
+  <img src="/images/hero.jpg" alt="Image description" width="600" height="400">
+</picture>
+```

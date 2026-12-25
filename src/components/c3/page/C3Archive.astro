@@ -2,7 +2,12 @@
 /** Archivio del portfolio: legenda degli stati, griglia e paginazione. */
 import C3Section from './C3Section.astro';
 import C3WorkCard from './C3WorkCard.astro';
-import { STATUS_LABEL, type StatusKey, type PortfolioCardData } from '@/data/c3/portfolio-status';
+import { STATUS_LABEL as STATUS_LABEL_IT, type StatusKey, type PortfolioCardData } from '@/data/c3/portfolio-status';
+import { portfolioBase } from '@/data/c3/portfolio-archive';
+import { useT } from '@/i18n/t';
+
+const { t, h, tr, locale } = useT(Astro.url, 'components/c3/page/C3Archive');
+const STATUS_LABEL = tr(STATUS_LABEL_IT);
 
 export interface Props {
   items: { id: string; data: PortfolioCardData }[];
@@ -12,18 +17,18 @@ export interface Props {
   index?: string;
 }
 const { items, counts, currentPage, totalPages, index } = Astro.props;
-const pageHref = (n: number) => (n === 1 ? '/portfolio#archivio' : `/portfolio/page/${n}`);
+const pageHref = (n: number) => (n === 1 ? h('/portfolio#archivio') : `${portfolioBase(locale)}/page/${n}`);
 ---
 
 <C3Section
   tone="ivory"
   id="archivio"
   index={index}
-  kicker="Archivio"
-  title="Tutti i lavori, con lo stato dichiarato."
-  lead="Ogni scheda distingue i siti cliente attivi, i progetti indipendenti online o in sviluppo, la grafica editoriale e i lavori storici."
+  kicker={t('Archivio')}
+  title={t('Tutti i lavori, con lo stato dichiarato.')}
+  lead={t('Ogni scheda distingue i siti cliente attivi, i progetti indipendenti online o in sviluppo, la grafica editoriale e i lavori storici.')}
 >
-  <ul class="c3-legend c3-up" aria-label="Legenda degli stati dei progetti">
+  <ul class="c3-legend c3-up" aria-label={t('Legenda degli stati dei progetti')}>
     {
       counts.map(([s, n]) => (
         <li>
@@ -34,19 +39,19 @@ const pageHref = (n: number) => (n === 1 ? '/portfolio#archivio' : `/portfolio/p
       ))
     }
   </ul>
-  {items.length === 0 ? <p>Nessun progetto pubblicato al momento.</p> : <div class="c3-wgrid">{items.map((item) => <C3WorkCard item={item} />)}</div>}
+  {items.length === 0 ? <p>{t('Nessun progetto pubblicato al momento.')}</p> : <div class="c3-wgrid">{items.map((item) => <C3WorkCard item={item} />)}</div>}
   {
     totalPages > 1 && (
-      <nav aria-label="Paginazione portfolio">
+      <nav aria-label={t('Paginazione portfolio')}>
         <ul class="c3-pager">
           <li>
             {currentPage > 1 ? (
               <a href={pageHref(currentPage - 1)} rel="prev">
-                ← Precedente
+                {t('← Precedente')}
               </a>
             ) : (
               <span class="is-off" aria-hidden="true">
-                ← Precedente
+                {t('← Precedente')}
               </span>
             )}
           </li>
@@ -60,11 +65,11 @@ const pageHref = (n: number) => (n === 1 ? '/portfolio#archivio' : `/portfolio/p
           <li>
             {currentPage < totalPages ? (
               <a href={pageHref(currentPage + 1)} rel="next">
-                Successiva →
+                {t('Successiva →')}
               </a>
             ) : (
               <span class="is-off" aria-hidden="true">
-                Successiva →
+                {t('Successiva →')}
               </span>
             )}
           </li>

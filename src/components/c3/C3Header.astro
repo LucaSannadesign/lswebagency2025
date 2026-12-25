@@ -16,6 +16,9 @@ import { headerData } from '@/navigation';
 import ToggleTheme from '@/components/common/ToggleTheme.astro';
 import { Icon } from 'astro-icon/components';
 import { UI } from 'astrowind:config';
+import LanguageSwitcher from '@/components/c3/LanguageSwitcher.astro';
+import { localeFromPath, localizeHref } from '@/i18n/routes';
+import { getUi, navDesc, navText } from '@/i18n/ui';
 
 export interface Props {
   /** 'home': sopra la hero scura, toggle Movimento e tema. 'page': toggle tema. */
@@ -23,8 +26,17 @@ export interface Props {
 }
 const { mode = 'home' } = Astro.props;
 const isHome = mode === 'home';
+const locale = localeFromPath(Astro.url.pathname);
+const t = getUi(locale).header;
+// Voci e link nella lingua corrente; la struttura resta quella di navigation.ts
+const h = (href?: string) => (href ? localizeHref(href, locale) : href);
+const tx = (l: NavLink) => navText(l.href, l.text, locale);
+const dx = (href = '') => navDesc(href, DESC[href], locale);
 const current = '/' + Astro.url.pathname.replace(/^\/+|\/+$/g, '');
-const isCurrent = (href = '') => href !== '/' && (current === href || current.startsWith(href + '/'));
+const isCurrent = (href = '') => {
+  const local = localizeHref(href, locale);
+  return href !== '/' && (current === local || current.startsWith(local + '/'));
+};
 const isExternal = (href = '') => /^https?:\/\//.test(href);
 
 type NavLink = { text?: string; href?: string; links?: NavLink[] };
@@ -50,8 +62,8 @@ const subs = (services?.links ?? []).filter((l) => l.text !== 'divider');
 const allServices = subs.find((l) => /tutti i servizi/i.test(l.text ?? ''));
 const items = subs.filter((l) => l !== allServices);
 const groups = [
-  { title: 'Siti, ottimizzazione e social', items: items.slice(0, 4) },
-  { title: 'AI e strumenti', items: items.slice(4) },
+  { title: t.groupSites, items: items.slice(0, 4) },
+  { title: t.groupAi, items: items.slice(4) },
 ];
 const ext = (href = '') => (isExternal(href) ? { target: '_blank', rel: 'noopener' } : {});
 const clean = (t = '') => t.replace(' ↗', '');
@@ -59,12 +71,12 @@ const clean = (t = '') => t.replace(' ↗', '');
 
 <header class:list={['c3-top', isHome ? 'c3-top--home' : 'c3-top--page']} id="c3-header" data-c3-header>
   <div class="c3-top-in" {...(isHome ? { 'data-veil': '0.2', 'data-veil-box': 'element' } : {})}>
-    <a class="c3-brand" href="/" aria-label="LS Web Agency, torna alla home">
+    <a class="c3-brand" href={h('/')} aria-label={t.homeLink}>
       <img class="c3-logo" src="/images/logo-ls-webdesignagency-2025-bn.svg" alt="" width="168" height="30" />
       <span class="c3-sr">LS Web Agency</span>
     </a>
 
-    <nav class="c3-nav" aria-label="Navigazione principale">
+    <nav class="c3-nav" aria-label={t.mainNav}>
       <ul>
         {
           services && (
@@ -77,7 +89,7 @@ const clean = (t = '') => t.replace(' ↗', '');
                 data-c3-dd-btn
                 {...(isCurrent(services.href) ? { 'data-current': 'true' } : {})}
               >
-                {services.text}
+                {tx(services)}
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                   <path d="m6 9 6 6 6-6" />
                 </svg>
@@ -90,11 +102,11 @@ const clean = (t = '') => t.replace(' ↗', '');
             <li>
               <a
                 class="c3-nav-link"
-                href={l.href}
+                href={h(l.href)}
                 {...(isCurrent(l.href) ? { 'aria-current': 'page' } : {})}
                 {...(l.href === '/blog' ? { 'data-astro-reload': true } : {})}
               >
-                {l.text}
+                {tx(l)}
               </a>
             </li>
           ))
@@ -103,18 +115,19 @@ const clean = (t = '') => t.replace(' ↗', '');
     </nav>
 
     <div class="c3-actions">
+      <LanguageSwitcher class="c3-lang--bar" />
       {
         isHome && (
           <button
             class="c3-quiet-btn c3-motion-btn"
             type="button"
             aria-pressed="false"
-            title="Riduci il movimento della pagina"
+            title={t.motionTitle}
             data-c3-motion
           >
             <i aria-hidden="true" />
             <span class="c3-sr">
-              Movimento<span data-c3-motion-label>: attivo</span>
+              {t.motion}<span data-c3-motion-label {...(locale !== 'it' ? { 'data-on': t.motionOn, 'data-off': t.motionOff } : {})}>{t.motionOn}</span>
             </span>
           </button>
         )
@@ -122,20 +135,20 @@ const clean = (t = '') => t.replace(' ↗', '');
       <span class="c3-theme">
         {isHome ? (
           !(UI.theme && UI.theme.endsWith(':only')) && (
-            <button class="c3-quiet-btn" type="button" data-c3-home-theme aria-label="Tema home: Editoriale. Passa a Chiaro" title="Tema home: Editoriale. Passa a Chiaro">
+            <button class="c3-quiet-btn" type="button" data-c3-home-theme aria-label={t.homeTheme} title={t.homeTheme}>
               <Icon name="tabler:contrast" class="c3-ico c3-home-theme-editorial" aria-hidden="true" />
               <Icon name="tabler:sun" class="c3-ico c3-home-theme-light" aria-hidden="true" />
               <Icon name="tabler:moon" class="c3-ico c3-home-theme-dark" aria-hidden="true" />
             </button>
           )
         ) : (
-          <ToggleTheme label="Tema scuro" class="c3-quiet-btn" iconClass="c3-ico" />
+          <ToggleTheme label={t.darkTheme} class="c3-quiet-btn" iconClass="c3-ico" />
         )}
       </span>
       {
         cta && (
-          <a class="c3-navcta" href={cta.href}>
-            {cta.text}
+          <a class="c3-navcta" href={h(cta.href)}>
+            {tx(cta)}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
@@ -143,7 +156,7 @@ const clean = (t = '') => t.replace(' ↗', '');
         )
       }
       <button class="c3-menu-btn" type="button" aria-expanded="false" aria-controls="c3-overlay" data-c3-menu>
-        <span class="c3-menu-label" data-c3-menu-label>Menu</span>
+        <span class="c3-menu-label" data-c3-menu-label {...(locale !== 'it' ? { 'data-open': t.menu, 'data-close': t.close } : {})}>{t.menu}</span>
         <span class="c3-menu-ico" aria-hidden="true"><i></i><i></i></span>
       </button>
     </div>
@@ -160,12 +173,12 @@ const clean = (t = '') => t.replace(' ↗', '');
                 <ul>
                   {g.items.map((s) => (
                     <li>
-                      <a href={s.href} {...ext(s.href)} {...(isCurrent(s.href) ? { 'aria-current': 'page' } : {})}>
+                      <a href={h(s.href)} {...ext(s.href)} {...(isCurrent(s.href) ? { 'aria-current': 'page' } : {})}>
                         <span class="c3-mega-name">
-                          {clean(s.text)}
+                          {clean(tx(s))}
                           {isExternal(s.href) && <span aria-hidden="true"> ↗</span>}
                         </span>
-                        {s.href && DESC[s.href] && <span class="c3-mega-desc">{DESC[s.href]}</span>}
+                        {dx(s.href) && <span class="c3-mega-desc">{dx(s.href)}</span>}
                       </a>
                     </li>
                   ))}
@@ -173,17 +186,17 @@ const clean = (t = '') => t.replace(' ↗', '');
               </div>
             ) : null
           )}
-          <a class="c3-mega-card" href="/mini-analisi">
-            <span class="c3-mega-t">Non sai da dove partire?</span>
-            <span class="c3-mega-card-h">Valutazione iniziale gratuita</span>
-            <span class="c3-mega-desc">Poche domande, una prima lettura del progetto e il passo successivo più utile.</span>
-            <span class="c3-mega-go" aria-hidden="true">Inizia →</span>
+          <a class="c3-mega-card" href={h('/mini-analisi')}>
+            <span class="c3-mega-t">{t.cardKicker}</span>
+            <span class="c3-mega-card-h">{t.cardTitle}</span>
+            <span class="c3-mega-desc">{t.cardText}</span>
+            <span class="c3-mega-go" aria-hidden="true">{t.cardGo}</span>
           </a>
         </div>
         {
           allServices && (
-            <a class="c3-mega-all" href={allServices.href}>
-              {allServices.text} <span aria-hidden="true">→</span>
+            <a class="c3-mega-all" href={h(allServices.href)}>
+              {tx(allServices)} <span aria-hidden="true">→</span>
             </a>
           )
         }
@@ -192,29 +205,30 @@ const clean = (t = '') => t.replace(' ↗', '');
   }
 </header>
 
-<div class="c3-overlay" id="c3-overlay" role="dialog" aria-modal="true" aria-label="Menu" data-c3-overlay>
-  <nav aria-label="Menu mobile">
+<div class="c3-overlay" id="c3-overlay" role="dialog" aria-modal="true" aria-label={t.menu} data-c3-overlay>
+  <LanguageSwitcher class="c3-lang--menu" />
+  <nav aria-label={t.mobileNav}>
     <ul class="c3-overlay-main">
       {
         services && (
           <li style="--n:0">
             <button type="button" class="c3-acc-btn" aria-expanded="false" aria-controls="c3-acc-servizi" data-c3-acc>
-              {services.text}
+              {tx(services)}
               <span class="c3-acc-ico" aria-hidden="true" />
             </button>
             <ul class="c3-overlay-sub" id="c3-acc-servizi" hidden>
               {items.map((s) => (
                 <li>
-                  <a href={s.href} {...ext(s.href)}>
-                    <span class="c3-mega-name">{s.text}</span>
-                    {s.href && DESC[s.href] && <span class="c3-mega-desc">{DESC[s.href]}</span>}
+                  <a href={h(s.href)} {...ext(s.href)}>
+                    <span class="c3-mega-name">{tx(s)}</span>
+                    {dx(s.href) && <span class="c3-mega-desc">{dx(s.href)}</span>}
                   </a>
                 </li>
               ))}
               {allServices && (
                 <li>
-                  <a href={allServices.href} class="c3-overlay-all">
-                    {allServices.text} →
+                  <a href={h(allServices.href)} class="c3-overlay-all">
+                    {tx(allServices)} →
                   </a>
                 </li>
               )}
@@ -225,8 +239,8 @@ const clean = (t = '') => t.replace(' ↗', '');
       {
         others.map((l, i) => (
           <li style={`--n:${i + 1}`}>
-            <a href={l.href} {...(isCurrent(l.href) ? { 'aria-current': 'page' } : {})}>
-              {l.text}
+            <a href={h(l.href)} {...(isCurrent(l.href) ? { 'aria-current': 'page' } : {})}>
+              {tx(l)}
             </a>
           </li>
         ))
@@ -234,12 +248,12 @@ const clean = (t = '') => t.replace(' ↗', '');
     </ul>
   </nav>
   <div class="c3-overlay-foot">
-    {cta && <a class="c3-btn c3-btn--p" href={cta.href}>{cta.text}</a>}
+    {cta && <a class="c3-btn c3-btn--p" href={h(cta.href)}>{tx(cta)}</a>}
     <p class="c3-overlay-contacts">
       <a href="https://wa.me/393403223494" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <a href="mailto:info@lswebagency.com">info@lswebagency.com</a>
     </p>
-    <p class="c3-overlay-addr">LS Web Agency di Luca Sanna · Via Alcide De Gasperi 3, Sassari</p>
+    <p class="c3-overlay-addr">{t.address}</p>
   </div>
 </div>
 

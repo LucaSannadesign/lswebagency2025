@@ -36,85 +36,85 @@ export const metadataDefinition = () =>
     }).optional(),
   }).optional();
 
-const postCollection = defineCollection({
-  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/data/post' }),
-  schema: z.object({
-    title: z.string(),
-    publishDate: z.union([z.string(), z.coerce.date()]).optional(),
-    updateDate: z.union([z.string(), z.coerce.date()]).optional(),
-    pubDate: z.union([z.string(), z.coerce.date()]).optional(),
-    updatedDate: z.union([z.string(), z.coerce.date()]).optional(),
-    draft: z.boolean().optional(),
-    slug: z.string().optional(),
-    excerpt: z.string().optional(),
-    description: z.string().optional(),
-    image: z.union([
-      z.string(),
-      z.object({ src: z.string(), alt: z.string().optional(), width: z.number().optional(), height: z.number().optional() }),
-    ]).optional(),
-    imageAlt: z.string().optional(),
-    category: z.string().optional(),
-    tags: z.array(z.string()).optional(),
-    author: z.string().optional(),
-    focusKeyword: z.string().optional(),
-    canonical: z.union([z.string().url(), z.string()]).optional(),
-    robots: z.union([
-      z.string(),
-      z.object({ index: z.boolean().optional(), follow: z.boolean().optional() }),
-    ]).optional(),
-    og: z.union([
-      z.object({
-        title: z.string().optional(),
-        description: z.string().optional(),
-        image: z.string().optional(),
-        url: z.string().optional(),
-        siteName: z.string().optional(),
-        type: z.string().optional(),
-      }),
-      z.record(z.any()),
-    ]).optional(),
-    ogTitle: z.string().optional(),
-    ogDescription: z.string().optional(),
-    ogImage: z.union([z.string(), z.array(z.any())]).optional(),
-    ogType: z.string().optional(),
-    twitter: z.union([
-      z.object({
-        card: z.string().optional(),
-        title: z.string().optional(),
-        description: z.string().optional(),
-        image: z.string().optional(),
-        handle: z.string().optional(),
-        site: z.string().optional(),
-      }),
-      z.record(z.any()),
-    ]).optional(),
-    twitterCard: z.string().optional(),
-    twitterTitle: z.string().optional(),
-    twitterDescription: z.string().optional(),
-    twitterImage: z.string().optional(),
-    twitterCreator: z.string().optional(),
-    metadata: metadataDefinition(),
-  }).passthrough(), // Consente campi extra non definiti nello schema
+const postSchema = z.object({
+  title: z.string(),
+  publishDate: z.union([z.string(), z.coerce.date()]).optional(),
+  updateDate: z.union([z.string(), z.coerce.date()]).optional(),
+  pubDate: z.union([z.string(), z.coerce.date()]).optional(),
+  updatedDate: z.union([z.string(), z.coerce.date()]).optional(),
+  draft: z.boolean().optional(),
+  slug: z.string().optional(),
+  excerpt: z.string().optional(),
+  description: z.string().optional(),
+  image: z.union([
+    z.string(),
+    z.object({ src: z.string(), alt: z.string().optional(), width: z.number().optional(), height: z.number().optional() }),
+  ]).optional(),
+  imageAlt: z.string().optional(),
+  category: z.string().optional(),
+  tags: z.array(z.string()).optional(),
+  author: z.string().optional(),
+  focusKeyword: z.string().optional(),
+  canonical: z.union([z.string().url(), z.string()]).optional(),
+  robots: z.union([
+    z.string(),
+    z.object({ index: z.boolean().optional(), follow: z.boolean().optional() }),
+  ]).optional(),
+  og: z.union([
+    z.object({
+      title: z.string().optional(),
+      description: z.string().optional(),
+      image: z.string().optional(),
+      url: z.string().optional(),
+      siteName: z.string().optional(),
+      type: z.string().optional(),
+    }),
+    z.record(z.any()),
+  ]).optional(),
+  ogTitle: z.string().optional(),
+  ogDescription: z.string().optional(),
+  ogImage: z.union([z.string(), z.array(z.any())]).optional(),
+  ogType: z.string().optional(),
+  twitter: z.union([
+    z.object({
+      card: z.string().optional(),
+      title: z.string().optional(),
+      description: z.string().optional(),
+      image: z.string().optional(),
+      handle: z.string().optional(),
+      site: z.string().optional(),
+    }),
+    z.record(z.any()),
+  ]).optional(),
+  twitterCard: z.string().optional(),
+  twitterTitle: z.string().optional(),
+  twitterDescription: z.string().optional(),
+  twitterImage: z.string().optional(),
+  twitterCreator: z.string().optional(),
+  metadata: metadataDefinition(),
+}).passthrough(); // Consente campi extra non definiti nello schema
+
+const posts = (base: string) =>
+  defineCollection({ loader: glob({ pattern: ['*.md', '*.mdx'], base }), schema: postSchema });
+
+const portfolioSchema = z.object({
+  publishDate: z.date().optional(),
+  updateDate: z.date().optional(),
+  title: z.string(),
+  slug: z.string(),
+  permalink: z.string(),
+  description: z.string().optional(),
+  category: z.string().optional(),
+  projectStatus: z.enum(['live_client', 'independent_active', 'independent_pilot', 'editorial_project', 'historical']).optional(),
+  statusNote: z.string().optional(),
+  stageLabel: z.string().optional(),
+  technologies: z.array(z.string()).optional(),
+  image: z.object({ src: z.string(), alt: z.string().optional(), width: z.number().optional(), height: z.number().optional(), fit: z.enum(['cover', 'contain']).optional() }).optional(),
+  metadata: metadataDefinition(),
 });
 
-const portfolioCollection = defineCollection({
-  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/content/data/portfolio' }),
-  schema: z.object({
-    publishDate: z.date().optional(),
-    updateDate: z.date().optional(),
-    title: z.string(),
-    slug: z.string(),
-    permalink: z.string(),
-    description: z.string().optional(),
-    category: z.string().optional(),
-    projectStatus: z.enum(['live_client', 'independent_active', 'independent_pilot', 'editorial_project', 'historical']).optional(),
-    statusNote: z.string().optional(),
-    stageLabel: z.string().optional(),
-    technologies: z.array(z.string()).optional(),
-    image: z.object({ src: z.string(), alt: z.string().optional(), width: z.number().optional(), height: z.number().optional(), fit: z.enum(['cover', 'contain']).optional() }).optional(),
-    metadata: metadataDefinition(),
-  }),
-});
+const portfolio = (base: string) =>
+  defineCollection({ loader: glob({ pattern: ['*.md', '*.mdx'], base }), schema: portfolioSchema });
 
 const reviewsCollection = defineCollection({
   loader: glob({ pattern: ['*.json'], base: 'src/content/data/reviews' }),
@@ -153,8 +153,10 @@ const citiesCollection = defineCollection({
 });
 
 export const collections = {
-  post: postCollection,
-  portfolio: portfolioCollection,
+  post: posts('src/content/data/post'),
+  postEn: posts('src/content/data/post-en'),
+  portfolio: portfolio('src/content/data/portfolio'),
+  portfolioEn: portfolio('src/content/data/portfolio-en'),
   reviews: reviewsCollection,
   cities: citiesCollection,
 };

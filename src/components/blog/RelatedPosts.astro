@@ -4,7 +4,10 @@ import { APP_BLOG } from 'astrowind:config';
 import { getRelatedPosts } from '@/utils/blog';
 import BlogHighlightedPosts from '../widgets/BlogHighlightedPosts.astro';
 import type { Post } from '@/types';
-import { getBlogPermalink } from '@/utils/permalinks';
+import { blogPaths } from '@/utils/permalinks';
+import { useT } from '@/i18n/t';
+
+const { t, locale } = useT(Astro.url, 'components/blog/RelatedPosts');
 
 export interface Props {
   post: Post;
@@ -12,7 +15,7 @@ export interface Props {
 
 const { post } = Astro.props;
 
-const relatedPosts = post.tags ? await getRelatedPosts(post, 4) : [];
+const relatedPosts = post.tags ? await getRelatedPosts(post, 4, locale) : [];
 ---
 
 {
@@ -22,9 +25,9 @@ const relatedPosts = post.tags ? await getRelatedPosts(post, 4) : [];
         container:
           'pt-0 lg:pt-0 md:pt-0 intersect-once intersect-quarter motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade',
       }}
-      title="Post correlati"
-      linkText="Vedi tutti i post"
-      linkUrl={getBlogPermalink()}
+      title={t('Post correlati')}
+      linkText={t('Vedi tutti i post')}
+      linkUrl={blogPaths(locale).index}
       postIds={relatedPosts.map((post) => post.id)}
     />
   ) : null

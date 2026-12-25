@@ -30,7 +30,7 @@ import { randomUUID } from "node:crypto";
           }));
           b.onLoad({ filter: /.*/, namespace: "mock" }, () => ({
             contents:
-              "export const useState=(v)=>globalThis.__hooks.state(v); export const useEffect=()=>{}; export const useRef=(v)=>({current:v});",
+              "export const useState=(v)=>globalThis.__hooks.state(v); export const useEffect=()=>{}; export const useRef=(v)=>({current:v}); export const useMemo=(f)=>f();",
           }));
         },
       },
