@@ -24,7 +24,7 @@ const it = {
     motionTitle: 'Riduci il movimento della pagina',
     motion: 'Movimento',
     motionOn: ': attivo',
-    groupSites: 'Siti e ottimizzazione',
+    groupSites: 'Siti, ottimizzazione e social',
     groupAi: 'AI e strumenti',
     cardKicker: 'Non sai da dove partire?',
     cardTitle: 'Valutazione iniziale gratuita',
@@ -106,7 +106,7 @@ const en: Ui = {
     motionTitle: 'Reduce motion on this page',
     motion: 'Motion',
     motionOn: ': on',
-    groupSites: 'Websites and optimisation',
+    groupSites: 'Websites, optimisation and social',
     groupAi: 'AI and tools',
     cardKicker: 'Not sure where to start?',
     cardTitle: 'Free website review',
@@ -196,6 +196,10 @@ export const NAV_EN: Record<string, { text: string; desc?: string }> = {
   '/servizi/sprint-ottimizzazione': {
     text: 'Optimisation sprint',
     desc: 'Targeted, verifiable improvements on the priorities found in the audit.',
+  },
+  '/servizi/social-media-marketing': {
+    text: 'Social Media Marketing and Meta Ads',
+    desc: 'Strategy, Facebook and Instagram content, and Meta Ads campaigns.',
   },
   '/servizi/ai-operations-pmi': {
     text: 'AI Operations for SMEs',

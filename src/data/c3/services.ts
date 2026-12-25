@@ -72,12 +72,13 @@ export const PRACTICES: Practice[] = [
 
 export const SECONDARY: SecondaryPath[] = [
   {
-    title: 'Visibilità e SEO',
-    desc: 'Farsi trovare su Google e su Maps, con interventi tecnici e contenuti.',
+    title: 'Visibilità, SEO e social',
+    desc: 'Farsi trovare sui motori di ricerca e costruire una presenza social coerente, con contenuti e campagne mirate.',
     links: [
       { label: 'Ottimizzazione SEO', href: '/servizi/ottimizzazione-seo-siti-web' },
       { label: 'SEO locale', href: '/servizi/seo-locale' },
       { label: 'Local SEO Booster', href: '/servizi/local-seo-booster' },
+      { label: 'Social Media Marketing e Meta Ads', href: '/servizi/social-media-marketing' },
     ],
   },
   {

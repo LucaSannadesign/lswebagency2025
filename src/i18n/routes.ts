@@ -46,6 +46,7 @@ export const ROUTES: RoutePair[] = [
   { it: '/servizi/pre-accoglienza-digitale', en: '/en/services/digital-pre-arrival' },
   { it: '/servizi/seo-locale', en: '/en/services/local-seo' },
   { it: '/servizi/siti-web', en: '/en/services/websites' },
+  { it: '/servizi/social-media-marketing', en: '/en/services/social-media-marketing' },
   { it: '/servizi/sprint-ottimizzazione', en: '/en/services/optimisation-sprint' },
   { it: '/servizi/sviluppo-web-white-label', en: '/en/services/white-label-web-development' },
   { it: '/local/alghero', en: '/en/local/alghero', noindex: true },
