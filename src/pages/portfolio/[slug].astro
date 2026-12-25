@@ -14,11 +14,12 @@ import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import C3Section from '@/components/c3/page/C3Section.astro';
 import C3Paths from '@/components/c3/page/C3Paths.astro';
 import MdxH1AsH2 from '@/components/c3/page/MdxH1AsH2.astro';
+import { portfolioBase, portfolioCollection } from '@/data/c3/portfolio-archive';
 import { statusOf, statusLabel } from '@/data/c3/portfolio-status';
 import { PORTFOLIO as PORTFOLIO_IT, shotSrcset } from '@/data/c3/home';
 import { useT } from '@/i18n/t';
 
-const { t, h, tr } = useT(Astro.url, 'pages/portfolio/slug');
+const { t, h, tr, locale } = useT(Astro.url, 'pages/portfolio/slug');
 const PORTFOLIO = tr(PORTFOLIO_IT);
 export const prerender = true;
 
@@ -30,7 +31,8 @@ export async function getStaticPaths() {
 }
 
 const { slug } = Astro.params;
-const all = await getCollection('portfolio');
+const all = await getCollection(portfolioCollection(locale));
+const base = portfolioBase(locale);
 const ordered = all.slice().sort((a, b) => {
   const byDate = toDate(b.data?.publishDate).getTime() - toDate(a.data?.publishDate).getTime();
   if (byDate !== 0) return byDate;
@@ -166,7 +168,7 @@ const cover = x
         <nav class="c3-pnav" aria-label={t('Progetto precedente e successivo')}>
           {
             prev ? (
-              <a href={h(`/portfolio/${prev.data.slug}`)}>
+              <a href={`${base}/${prev.data.slug}`}>
                 <small>{t('← Progetto più recente')}</small>
                 <strong>{prev.data.title}</strong>
               </a>
@@ -179,7 +181,7 @@ const cover = x
           }
           {
             next ? (
-              <a class="is-next" href={h(`/portfolio/${next.data.slug}`)}>
+              <a class="is-next" href={`${base}/${next.data.slug}`}>
                 <small>{t('Progetto precedente →')}</small>
                 <strong>{next.data.title}</strong>
               </a>

@@ -11,12 +11,12 @@ import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import C3Section from '@/components/c3/page/C3Section.astro';
 import C3Archive from '@/components/c3/page/C3Archive.astro';
 import C3Paths from '@/components/c3/page/C3Paths.astro';
-import { getPortfolio, PER_PAGE } from '@/data/c3/portfolio-archive';
+import { getPortfolio, PER_PAGE, portfolioBase } from '@/data/c3/portfolio-archive';
 import { statusOf, statusLabel, type PortfolioCardData } from '@/data/c3/portfolio-status';
 import { PORTFOLIO as PORTFOLIO_IT, shotSrcset } from '@/data/c3/home';
 import { useT } from '@/i18n/t';
 
-const { t, h, tr } = useT(Astro.url, 'pages/portfolio/index');
+const { t, tr, locale } = useT(Astro.url, 'pages/portfolio/index');
 const PORTFOLIO = tr(PORTFOLIO_IT);
 
 const metadata = tr({
@@ -26,7 +26,7 @@ const metadata = tr({
   openGraph: { url: '/portfolio', type: 'website' },
 });
 
-const { all, featured, archive, totalPages, counts } = await getPortfolio();
+const { all, featured, archive, totalPages, counts } = await getPortfolio(locale);
 const pageItems = archive.slice(0, PER_PAGE);
 const extra = new Map(PORTFOLIO.map((p) => [p.id, p]));
 const featuredView = featured.map((e) => ({ id: e.id, d: e.data as PortfolioCardData, x: extra.get(e.id) }));
@@ -98,7 +98,7 @@ const featuredView = featured.map((e) => ({ id: e.id, d: e.data as PortfolioCard
                     </p>
                   )}
                   <div class="c3-feat-links">
-                    <a class="c3-btn c3-btn--p" href={h(`/portfolio/${d.slug}`)}>
+                    <a class="c3-btn c3-btn--p" href={`${portfolioBase(locale)}/${d.slug}`}>
                       {t('Leggi il case study')}
                     </a>
                     {x?.url && (

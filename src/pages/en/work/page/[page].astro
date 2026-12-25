@@ -1,0 +1,13 @@
+---
+import View from '@/pages/portfolio/page/[page].astro';
+import { getPortfolio } from '@/data/c3/portfolio-archive';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  const { totalPages } = await getPortfolio('en');
+  return Array.from({ length: totalPages - 1 }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+---
+
+<View />

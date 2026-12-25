@@ -3,6 +3,7 @@ const TAU = Math.PI * 2;
 const desktop = matchMedia('(min-width: 1024px)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 import { previewAutoplay } from './motion-preference';
+import { tc } from '@/i18n/client';
 const KEY = 'ls-motion-v2';
 type MotionChoice = 'full' | 'reduced' | null;
 function readMotion(): MotionChoice {
@@ -116,8 +117,8 @@ function mount(el: HTMLElement): () => void {
     btn.hidden = !eligible();
     btn.setAttribute('aria-pressed', String(isPaused));
     const label = isPaused ? 'Attiva animazione' : 'Pausa animazione';
-    btn.setAttribute('aria-label', label + ' della testata');
-    btn.title = label;
+    btn.setAttribute('aria-label', tc(label + ' della testata'));
+    btn.title = tc(label);
     el.dataset.c4State = !eligible() ? 'static' : isPaused ? (choice === null ? 'reduced' : 'paused') : enabled() ? 'live' : 'offscreen';
     if (enabled()) { if (!raf) { last = 0; raf = requestAnimationFrame(frame); } }
     else if (raf) { cancelAnimationFrame(raf); raf = 0; }

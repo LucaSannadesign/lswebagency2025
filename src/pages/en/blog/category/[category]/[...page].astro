@@ -1,0 +1,11 @@
+---
+import type { GetStaticPaths } from 'astro';
+import View from '@/pages/[...blog]/[category]/[...page].astro';
+import { getStaticPathsBlogCategory } from '@/utils/blog';
+
+export const prerender = true;
+
+export const getStaticPaths = (({ paginate }) => getStaticPathsBlogCategory({ paginate, locale: 'en' })) satisfies GetStaticPaths;
+---
+
+<View {...Astro.props} />

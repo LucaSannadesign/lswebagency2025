@@ -10,6 +10,7 @@ import '@/styles/c3/tokens.css';
 import '@/styles/c3/chrome.css';
 import type { MetaData } from '@/types';
 import { localeFromPath } from '@/i18n/routes';
+import { clientDict } from '@/i18n/t';
 import { getUi } from '@/i18n/ui';
 
 export interface Props {
@@ -39,9 +40,9 @@ const locale = localeFromPath(pathname);
 const t = getUi(locale).layout;
 const hideSiteAssistant =
   // L'assistente parla solo italiano: resta fuori dalle pagine inglesi finché non è tradotto.
-  locale !== 'it' ||
-  pathname === '/servizi/assistente-ai-sito-whatsapp' ||
-  pathname === '/servizi/assistente-ai-sito-whatsapp/';
+  ['/servizi/assistente-ai-sito-whatsapp', '/en/services/ai-assistant-website-whatsapp'].includes(
+    pathname.replace(/\/$/, ''),
+  );
 // WhatsApp: solo la variabile PUBLIC_ già usata nel progetto (SiteAssistant, pagina servizio).
 // Se assente, il componente funziona senza WhatsApp (nessun numero hardcoded, nessuna env server).
 const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || undefined;
@@ -147,5 +148,5 @@ const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || undefined;
   <!-- Assistente di sito: una sola istanza, idratazione lazy (client:idle). Non montato sulla
        pagina che ha già demo + assistente inline. Re-mount alla navigazione ClientRouter accettato
        (la conversazione è volutamente solo nello stato React). -->
-  {!hideSiteAssistant && <SiteAssistant client:idle whatsappNumber={whatsappNumber} />}
+  {!hideSiteAssistant && <SiteAssistant client:idle whatsappNumber={whatsappNumber} dict={clientDict('SiteAssistant', locale)} />}
 </Document>

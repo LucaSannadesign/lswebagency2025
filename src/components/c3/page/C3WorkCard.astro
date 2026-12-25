@@ -1,16 +1,17 @@
 ---
 /** Card di un progetto nell'archivio del portfolio (indice e paginazione). */
 import { statusOf, statusLabel, type PortfolioCardData } from '@/data/c3/portfolio-status';
+import { portfolioBase } from '@/data/c3/portfolio-archive';
 import { useT } from '@/i18n/t';
 
-const { t, h } = useT(Astro.url, 'components/c3/page/C3WorkCard');
+const { t, locale } = useT(Astro.url, 'components/c3/page/C3WorkCard');
 
 export interface Props {
   item: { id: string; data: PortfolioCardData };
 }
 const { item } = Astro.props;
 const d = item.data;
-const href = String(d.permalink ?? h(`/portfolio/${d.slug}`)).replace(/\/+$/, '');
+const href = String(d.permalink ?? `${portfolioBase(locale)}/${d.slug}`).replace(/\/+$/, '');
 const img = d.image;
 const s = statusOf(d);
 ---

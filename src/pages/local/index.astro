@@ -197,6 +197,7 @@ const metadata = tr({
   {/* Script ricerca client-side (accent-insensitive) */}
   <script is:inline>
     document.addEventListener("DOMContentLoaded", () => {
+      const translate = (text) => window.__lsT?.(text) ?? text;
       const input = document.getElementById("citySearch");
       const grid = document.getElementById("citiesGrid");
       const announcer = document.getElementById("cityResults");
@@ -225,8 +226,8 @@ const metadata = tr({
         if (announcer) {
           announcer.textContent =
             visible === cards.length
-              ? "Mostrate tutte le città."
-              : `Risultati: ${visible} città.`;
+              ? translate("Mostrate tutte le città.")
+              : `${translate("Risultati:")} ${visible} ${translate("città.")}`;
         }
       };
 

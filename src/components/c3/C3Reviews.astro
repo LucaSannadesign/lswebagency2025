@@ -3,8 +3,9 @@
 import { REVIEWS as REVIEWS_IT, GOOGLE_REVIEWS_URL } from '@/data/c3/home';
 import { useT } from '@/i18n/t';
 
-const { t, tr } = useT(Astro.url, 'components/c3/C3Reviews');
+const { t, tr, locale } = useT(Astro.url, 'components/c3/C3Reviews');
 const REVIEWS = tr(REVIEWS_IT);
+const quote = locale === 'it' ? '«»' : '“”';
 ---
 
 <section class="c3-band c3-revs-band" id="recensioni" data-c3-chapter="dark" aria-labelledby="c3-h-rec">
@@ -36,7 +37,7 @@ const REVIEWS = tr(REVIEWS_IT);
               ★★★★★
             </span>
             <blockquote {...(r.lang ? { lang: r.lang } : {})}>
-              <p>«{r.text}»</p>
+              <p>{quote[0]}{r.text}{quote[1]}</p>
             </blockquote>
             <p class="c3-rev-a"><strong>{r.author}</strong>{r.context && <>, {r.context}</>}</p>
           </li>

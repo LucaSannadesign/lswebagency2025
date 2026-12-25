@@ -2,9 +2,9 @@
 // src/pages/servizi/assistente-ai-sito-whatsapp.astro
 import Layout from '@/layouts/PageLayout.astro';
 import AssistantDemo from '@/components/AssistantDemo';
-import { useT } from '@/i18n/t';
+import { clientDict, useT } from '@/i18n/t';
 
-const { t, h, tr } = useT(Astro.url, 'pages/servizi/assistente-ai-sito-whatsapp');
+const { t, h, tr, locale } = useT(Astro.url, 'pages/servizi/assistente-ai-sito-whatsapp');
 
 const metadata = tr({
   title: 'Assistente AI per sito e WhatsApp — LS Web Agency',
@@ -57,7 +57,7 @@ const metadata = tr({
       </p>
     </div>
     <div class="max-w-2xl mx-auto">
-      <AssistantDemo client:visible />
+      <AssistantDemo client:visible dict={clientDict('AssistantDemo', locale)} />
     </div>
   </section>
 

@@ -9,12 +9,13 @@
  */
 import { getCollection } from 'astro:content';
 import { PORTFOLIO as PORTFOLIO_IT, shotSrcset } from '@/data/c3/home';
+import { portfolioCollection } from '@/data/c3/portfolio-archive';
 import { useT } from '@/i18n/t';
 
-const { t, h, tr } = useT(Astro.url, 'components/c3/C3Portfolio');
+const { t, h, tr, locale } = useT(Astro.url, 'components/c3/C3Portfolio');
 const PORTFOLIO = tr(PORTFOLIO_IT);
 
-const entries = await getCollection('portfolio');
+const entries = await getCollection(portfolioCollection(locale));
 const byId = new Map(entries.map((e) => [e.id, e.data]));
 
 const items = PORTFOLIO.map((p) => {

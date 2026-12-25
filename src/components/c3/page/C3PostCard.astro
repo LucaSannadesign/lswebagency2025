@@ -14,7 +14,7 @@ import { getPostImageForComponent } from '@/utils/blog';
 import { getFormattedDate } from '@/utils/utils';
 import { useT } from '@/i18n/t';
 
-const { t } = useT(Astro.url, 'components/c3/page/C3PostCard');
+const { t, locale } = useT(Astro.url, 'components/c3/page/C3PostCard');
 
 export interface Props {
   post: Post;
@@ -50,7 +50,7 @@ const Tag = featured ? 'h2' : 'h3';
     <span class="c3-post-body">
       <span class="c3-post-meta">
         {post.category && <span class="c3-post-cat">{post.category.title}</span>}
-        <time datetime={new Date(post.publishDate).toISOString()}>{getFormattedDate(post.publishDate)}</time>
+        <time datetime={new Date(post.publishDate).toISOString()}>{getFormattedDate(post.publishDate, locale)}</time>
         {post.readingTime && <span>{post.readingTime} {t('min')}</span>}
       </span>
       <Tag class="c3-post-title">{post.title}</Tag>

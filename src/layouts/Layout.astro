@@ -19,6 +19,7 @@ import type { MetaData as MetaDataType } from "@/types";
 import { isPreviewDeployment } from "@/lib/deployEnv";
 import { OG_LOCALE } from "@/i18n/config";
 import { alternatesFor, isIndexable, localeFromPath } from "@/i18n/routes";
+import { clientDict } from "@/i18n/t";
 import { getUi } from "@/i18n/ui";
 
 export interface Props {
@@ -45,6 +46,7 @@ const md = (Astro.props.metadata ?? {}) as Props["metadata"];
 /* ------------------------------ Lingua ---------------------------------- */
 const locale = localeFromPath(Astro.url.pathname);
 const alternates = alternatesFor(Astro.url.pathname);
+const scriptDict = clientDict("scripts", locale);
 
 /* ------------------------------ Title ----------------------------------- */
 const rawTitle = (md?.title ?? SITE_TITLE).trim();
@@ -247,6 +249,18 @@ const jsonLdBlocks = md?.jsonLd
   </head>
 
   <body class="antialiased text-default bg-page tracking-tight overflow-x-hidden">
+    {scriptDict && (
+      <Fragment>
+        <script type="application/json" id="i18n-client" is:inline set:html={JSON.stringify(scriptDict).replace(/</g, '\\u003c')} />
+        <script is:inline>
+          // Per gli script inline; quelli importati usano tc() da @/i18n/client.
+          window.__lsT = (text) => {
+            const dict = document.getElementById('i18n-client');
+            return (dict && JSON.parse(dict.textContent)[text]) || text;
+          };
+        </script>
+      </Fragment>
+    )}
     <!-- Google Tag Manager (noscript) -->
     {!isPreview && (
     <noscript>

@@ -3,9 +3,10 @@
 import C3Section from './C3Section.astro';
 import C3WorkCard from './C3WorkCard.astro';
 import { STATUS_LABEL as STATUS_LABEL_IT, type StatusKey, type PortfolioCardData } from '@/data/c3/portfolio-status';
+import { portfolioBase } from '@/data/c3/portfolio-archive';
 import { useT } from '@/i18n/t';
 
-const { t, h, tr } = useT(Astro.url, 'components/c3/page/C3Archive');
+const { t, h, tr, locale } = useT(Astro.url, 'components/c3/page/C3Archive');
 const STATUS_LABEL = tr(STATUS_LABEL_IT);
 
 export interface Props {
@@ -16,7 +17,7 @@ export interface Props {
   index?: string;
 }
 const { items, counts, currentPage, totalPages, index } = Astro.props;
-const pageHref = (n: number) => (n === 1 ? h('/portfolio#archivio') : h(`/portfolio/page/${n}`));
+const pageHref = (n: number) => (n === 1 ? h('/portfolio#archivio') : `${portfolioBase(locale)}/page/${n}`);
 ---
 
 <C3Section

@@ -23,6 +23,10 @@ const { h } = useT(Astro.url, 'components/ux/PersonalizedCta');
 
 <script is:inline>
   (function () {
+    // Sulle pagine inglesi __lsT traduce testi e link; altrove li restituisce invariati.
+    var translate = function (text) {
+      return window.__lsT ? window.__lsT(text) : text;
+    };
     var STORAGE_KEY = 'lswa_last_service_interest';
 
     var CTA_BY_SERVICE = {
@@ -96,10 +100,10 @@ const { h } = useT(Astro.url, 'components/ux/PersonalizedCta');
           return;
         }
 
-        titleEl.textContent = content.title;
-        textEl.textContent = content.text;
-        linkEl.textContent = content.cta;
-        linkEl.setAttribute('href', content.href);
+        titleEl.textContent = translate(content.title);
+        textEl.textContent = translate(content.text);
+        linkEl.textContent = translate(content.cta);
+        linkEl.setAttribute('href', translate(content.href));
         el.classList.remove('hidden');
       } catch {
         hideCta(el);

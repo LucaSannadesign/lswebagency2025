@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { translator, type ClientDict } from '@/i18n/client';
 import { createLeadTracker } from '@/lib/trackLead';
 import { trackMetaLead } from '@/lib/metaPixel';
 import questionsData from '@/utils/mini-analisi/questions.json';
@@ -52,6 +53,8 @@ type Props = {
   context?: string;
   /** Link WhatsApp per il passaggio umano: mostrato solo se valorizzato. */
   whatsappUrl?: string;
+  /** Traduzione dei testi mostrati (solo pagine inglesi). Le risposte inviate restano in italiano. */
+  dict?: ClientDict;
 };
 
 /**
@@ -61,7 +64,8 @@ type Props = {
  * a una persona. Il calcolo resta deterministico (computeProfile/buildSummary) e il
  * salvataggio avviene server‑side via /api/mini-analisi.
  */
-export default function MiniAnalisi({ variant = 'mini', source, context, whatsappUrl }: Props) {
+export default function MiniAnalisi({ variant = 'mini', source, context, whatsappUrl, dict }: Props) {
+  const t = useMemo(() => translator(dict), [dict]);
   const isAssistant = variant === 'assistant';
 
   // Stato condiviso
@@ -278,6 +282,7 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
           message: message.trim(),
           privacyConsent,
           honeypot,
+          locale: dict ? 'en' : undefined,
           answers,
           profile,
           summary: result,
@@ -327,19 +332,17 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
   if (result) {
     return (
       <div className="rounded-2xl p-6 md:p-8 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 shadow-sm">
-        <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-200 ring-1 ring-violet-200/60 dark:ring-violet-700/50">
-          Valutazione completata
-        </span>
-        <h3 className="mt-4 text-2xl md:text-3xl font-bold">{result.headline}</h3>
-        <p className="mt-3 text-neutral-600 dark:text-neutral-300">{result.intro}</p>
+        <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-200 ring-1 ring-violet-200/60 dark:ring-violet-700/50">{t('Valutazione completata')}</span>
+        <h3 className="mt-4 text-2xl md:text-3xl font-bold">{t(result.headline)}</h3>
+        <p className="mt-3 text-neutral-600 dark:text-neutral-300">{t(result.intro)}</p>
 
         {result.topPriorities.length > 0 && (
           <ul className="mt-5 space-y-3">
             {result.topPriorities.map((p) => (
               <li key={p.key} className="rounded-xl p-4 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/60 dark:bg-neutral-900/40">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-semibold text-neutral-800 dark:text-neutral-100">{p.label}</span>
-                  <span className="shrink-0 text-xs font-semibold text-violet-700 dark:text-violet-300">Priorità {p.score}</span>
+                  <span className="font-semibold text-neutral-800 dark:text-neutral-100">{t(p.label)}</span>
+                  <span className="shrink-0 text-xs font-semibold text-violet-700 dark:text-violet-300">{t('Priorità')}{' '}{p.score}</span>
                 </div>
                 <div className="mt-2 h-2 w-full rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
                   <div
@@ -354,14 +357,14 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
 
         <div className="mt-5 grid sm:grid-cols-2 gap-4">
           <div className="rounded-xl p-4 ring-1 ring-violet-200 dark:ring-violet-800/60 bg-violet-50/70 dark:bg-violet-900/20">
-            <div className="text-xs font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300">Servizio consigliato</div>
-            <div className="mt-1 text-lg font-bold text-neutral-900 dark:text-white">{result.service}</div>
-            <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-300">Perché {result.reason}.</p>
+            <div className="text-xs font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300">{t('Servizio consigliato')}</div>
+            <div className="mt-1 text-lg font-bold text-neutral-900 dark:text-white">{t(result.service)}</div>
+            <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-300">{t('Perché')}{' '}{t(result.reason)}.</p>
           </div>
           <div className="rounded-xl p-4 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/60 dark:bg-neutral-900/40">
-            <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">Livello del progetto</div>
-            <div className="mt-1 text-lg font-bold text-neutral-900 dark:text-white">{result.level}</div>
-            <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-300">{result.levelNote}</p>
+            <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">{t('Livello del progetto')}</div>
+            <div className="mt-1 text-lg font-bold text-neutral-900 dark:text-white">{t(result.level)}</div>
+            <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-300">{t(result.levelNote)}</p>
           </div>
         </div>
 
@@ -369,15 +372,15 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
         {isAssistant && (
           <div className="mt-4 grid sm:grid-cols-2 gap-4">
             <div className="rounded-xl p-4 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/60 dark:bg-neutral-900/40">
-              <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">Fascia orientativa</div>
-              <div className="mt-1 text-base font-semibold text-neutral-900 dark:text-white">{result.priceBand}</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">{t('Fascia orientativa')}</div>
+              <div className="mt-1 text-base font-semibold text-neutral-900 dark:text-white">{t(result.priceBand)}</div>
               {result.priceDisclaimer && (
-                <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-300">{result.priceDisclaimer}</p>
+                <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-300">{t(result.priceDisclaimer)}</p>
               )}
             </div>
             <div className="rounded-xl p-4 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/60 dark:bg-neutral-900/40">
-              <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">Tempi indicativi</div>
-              <p className="mt-1 text-sm text-neutral-700 dark:text-neutral-200">{result.timeline}</p>
+              <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">{t('Tempi indicativi')}</div>
+              <p className="mt-1 text-sm text-neutral-700 dark:text-neutral-200">{t(result.timeline)}</p>
             </div>
           </div>
         )}
@@ -385,12 +388,12 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
         {/* Riepilogo delle risposte (assistente) */}
         {isAssistant && recap.length > 0 && (
           <div className="mt-4 rounded-xl p-4 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/60 dark:bg-neutral-900/40">
-            <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">Cosa ci hai detto</div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-400">{t('Cosa ci hai detto')}</div>
             <dl className="mt-2 grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
               {recap.map((r) => (
                 <div key={r.label} className="flex justify-between gap-3">
-                  <dt className="text-neutral-500 dark:text-neutral-400">{r.label}</dt>
-                  <dd className="font-medium text-neutral-800 dark:text-neutral-100 text-right">{r.value}</dd>
+                  <dt className="text-neutral-500 dark:text-neutral-400">{t(r.label)}</dt>
+                  <dd className="font-medium text-neutral-800 dark:text-neutral-100 text-right">{t(r.value)}</dd>
                 </div>
               ))}
             </dl>
@@ -401,22 +404,19 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
           <div role="status" aria-live="polite" className="mt-6 rounded-xl p-5 ring-1 ring-emerald-200 dark:ring-emerald-800/60 bg-emerald-50/70 dark:bg-emerald-900/20">
             <p className="font-semibold text-emerald-800 dark:text-emerald-200">
               {clientReportExpected
-                ? 'Richiesta ricevuta. Stiamo preparando la valutazione del tuo sito: riceverai un riepilogo via email quando sarà pronto.'
-                : 'Richiesta inviata correttamente. Ti ricontatterò entro 24–48 ore.'}
+                ? t('Richiesta ricevuta. Stiamo preparando la valutazione del tuo sito: riceverai un riepilogo via email quando sarà pronto.')
+                : t('Richiesta inviata correttamente. Ti ricontatterò entro 24–48 ore.')}
             </p>
             {isAssistant && (
-              <p className="mt-2 text-sm text-emerald-800/80 dark:text-emerald-200/80">
-                Se preferisci, puoi anche{' '}
-                <a href="/contatti?servizio=assistente-ai" className="underline font-semibold">parlare con una persona</a>.
+              <p className="mt-2 text-sm text-emerald-800/80 dark:text-emerald-200/80">{t('Se preferisci, puoi anche')}{' '}
+                <a href={t('/contatti?servizio=assistente-ai')} className="underline font-semibold">{t('parlare con una persona')}</a>.
               </p>
             )}
             <button
               type="button"
               onClick={restart}
               className="mt-4 inline-flex items-center justify-center rounded-full px-5 py-2.5 ring-1 ring-neutral-300 dark:ring-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
-            >
-              Ricomincia
-            </button>
+            >{t('Ricomincia')}</button>
           </div>
         ) : (
           <div className="mt-6 border-t border-neutral-200 dark:border-neutral-800 pt-6">
@@ -427,26 +427,18 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                   ref={stepTitleRef}
                   tabIndex={-1}
                   className="text-xl md:text-2xl font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
-                >
-                  Vuoi approfondire questa valutazione?
-                </h4>
-                <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">
-                  Posso esaminare il tuo caso e indicarti i prossimi passi più utili.
-                </p>
+                >{t('Vuoi approfondire questa valutazione?')}</h4>
+                <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">{t('Posso esaminare il tuo caso e indicarti i prossimi passi più utili.')}</p>
                 <div className="mt-4 flex flex-col sm:flex-row sm:flex-wrap gap-3">
                   <button
                     type="button"
                     onClick={() => { setFormError(null); setContactStep('essential'); }}
                     className="inline-flex items-center justify-center rounded-full px-5 py-3 bg-violet-600 text-white hover:bg-violet-700 transition text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
-                  >
-                    Sì, vorrei un approfondimento
-                  </button>
+                  >{t('Sì, vorrei un approfondimento')}</button>
                   <a
-                    href={isAssistant ? '/contatti?servizio=assistente-ai' : '/contatti'}
+                    href={isAssistant ? t('/contatti?servizio=assistente-ai') : t('/contatti')}
                     className="inline-flex items-center justify-center rounded-full px-5 py-3 ring-1 ring-neutral-300 dark:ring-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
-                  >
-                    Parla con una persona
-                  </a>
+                  >{t('Parla con una persona')}</a>
                 </div>
                 {isAssistant && whatsappUrl && (
                   <a
@@ -454,18 +446,14 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-3 inline-flex text-sm font-semibold text-emerald-700 dark:text-emerald-300 underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
-                  >
-                    oppure scrivici su WhatsApp
-                  </a>
+                  >{t('oppure scrivici su WhatsApp')}</a>
                 )}
                 <div>
                   <button
                     type="button"
                     onClick={restart}
                     className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-neutral-500 dark:text-neutral-400 hover:text-violet-700 dark:hover:text-violet-300 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
-                  >
-                    Ricomincia la valutazione
-                  </button>
+                  >{t('Ricomincia la valutazione')}</button>
                 </div>
               </div>
             )}
@@ -473,21 +461,17 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
             {/* STATO 2 — CONTATTO ESSENZIALE */}
             {contactStep === 'essential' && (
               <form onSubmit={handleContinue}>
-                <p className="text-xs font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300" aria-current="step">Passaggio 1 di 2</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300" aria-current="step">{t('Passaggio 1 di 2')}</p>
                 <h4
                   ref={stepTitleRef}
                   tabIndex={-1}
                   className="mt-1 text-xl md:text-2xl font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
-                >
-                  Come posso ricontattarti?
-                </h4>
-                <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">
-                  Ho già le informazioni principali. Servono soltanto nome ed email.
-                </p>
+                >{t('Come posso ricontattarti?')}</h4>
+                <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">{t('Ho già le informazioni principali. Servono soltanto nome ed email.')}</p>
 
                 <div className="mt-4 grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="ma-name" className="text-sm font-medium">Nome*</label>
+                    <label htmlFor="ma-name" className="text-sm font-medium">{t('Nome*')}</label>
                     <input
                       id="ma-name"
                       type="text"
@@ -498,7 +482,7 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                     />
                   </div>
                   <div>
-                    <label htmlFor="ma-email" className="text-sm font-medium">Email*</label>
+                    <label htmlFor="ma-email" className="text-sm font-medium">{t('Email*')}</label>
                     <input
                       id="ma-email"
                       type="email"
@@ -518,13 +502,12 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                     onChange={(e) => setPrivacyConsent(e.target.checked)}
                     className="mt-0.5 h-5 w-5 shrink-0 p-0 rounded accent-violet-600 focus:outline-none focus:ring-2 focus:ring-violet-500"
                   />
-                  <span>
-                    Accetto la <a href="/privacy" className="underline">Privacy & Cookie Policy</a>.*
+                  <span>{t('Accetto la')}{' '}<a href={t('/privacy')} className="underline">{t('Privacy & Cookie Policy')}</a>.*
                   </span>
                 </label>
 
                 {formError && (
-                  <p role="alert" aria-live="assertive" className="mt-3 text-sm font-medium text-red-600 dark:text-red-400">{formError}</p>
+                  <p role="alert" aria-live="assertive" className="mt-3 text-sm font-medium text-red-600 dark:text-red-400">{t(formError)}</p>
                 )}
 
                 <div className="mt-5 flex flex-wrap gap-3">
@@ -532,15 +515,11 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                     type="button"
                     onClick={() => { setFormError(null); setContactStep('invite'); }}
                     className="inline-flex items-center justify-center rounded-full px-5 py-3 ring-1 ring-neutral-300 dark:ring-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
-                  >
-                    ← Indietro
-                  </button>
+                  >{t('← Indietro')}</button>
                   <button
                     type="submit"
                     className="inline-flex items-center justify-center rounded-full px-5 py-3 bg-violet-600 text-white hover:bg-violet-700 transition text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
-                  >
-                    Continua
-                  </button>
+                  >{t('Continua')}</button>
                 </div>
               </form>
             )}
@@ -548,18 +527,16 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
             {/* STATO 3 — DETTAGLI FACOLTATIVI */}
             {contactStep === 'details' && (
               <form onSubmit={handleSubmit}>
-                <p className="text-xs font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300" aria-current="step">Passaggio 2 di 2</p>
+                <p className="text-xs font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300" aria-current="step">{t('Passaggio 2 di 2')}</p>
                 <h4
                   ref={stepTitleRef}
                   tabIndex={-1}
                   className="mt-1 text-xl md:text-2xl font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
-                >
-                  Vuoi aggiungere qualche dettaglio?
-                </h4>
+                >{t('Vuoi aggiungere qualche dettaglio?')}</h4>
                 <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">
                   {isAssistant
-                    ? 'Puoi aggiungere il sito, il telefono o una nota, oppure inviare subito.'
-                    : 'Puoi inviare la richiesta anche senza un sito. Se ne hai già uno, puoi aggiungere una verifica tecnica facoltativa.'}
+                    ? t('Puoi aggiungere il sito, il telefono o una nota, oppure inviare subito.')
+                    : t('Puoi inviare la richiesta anche senza un sito. Se ne hai già uno, puoi aggiungere una verifica tecnica facoltativa.')}
                 </p>
 
                 {/* La verifica tecnica è una scelta esplicita, separata dalla richiesta di contatto. */}
@@ -577,10 +554,7 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                         }}
                         className="mt-0.5 h-5 w-5 shrink-0 p-0 rounded accent-violet-600 focus:outline-none focus:ring-2 focus:ring-violet-500"
                       />
-                      <span>
-                        Desidero anche una verifica tecnica del mio sito
-                        (facoltativa).
-                      </span>
+                      <span>{t('Desidero anche una verifica tecnica del mio sito (facoltativa).')}</span>
                     </label>
                     {requestAudit && (
                       <div id="ma-audit-fields" className="space-y-4">
@@ -588,15 +562,13 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                           <label
                             htmlFor="ma-website"
                             className="text-sm font-medium"
-                          >
-                            Sito web da analizzare*
-                          </label>
+                          >{t('Sito web da analizzare*')}</label>
                           <input
                             id="ma-website"
                             type="text"
                             inputMode="url"
                             required
-                            placeholder="esempio.it"
+                            placeholder={t('esempio.it')}
                             value={websiteUrl}
                             onChange={(e) => setWebsiteUrl(e.target.value)}
                             className="mt-1 w-full rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
@@ -610,16 +582,9 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                             onChange={(e) => setAuditConsent(e.target.checked)}
                             className="mt-0.5 h-5 w-5 shrink-0 p-0 rounded accent-violet-600 focus:outline-none focus:ring-2 focus:ring-violet-500"
                           />
-                          <span>
-                            Confermo di essere titolare del sito indicato o
-                            autorizzato a richiederne l’analisi tecnica
-                            automatizzata.*
-                          </span>
+                          <span>{t('Confermo di essere titolare del sito indicato o autorizzato a richiederne l’analisi tecnica automatizzata.*')}</span>
                         </label>
-                        <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                          L’analisi non modifica il sito. Se la consegna del report
-                          è attiva, riceverai il riepilogo via email al termine.
-                        </p>
+                        <p className="text-xs text-neutral-500 dark:text-neutral-400">{t('L’analisi non modifica il sito. Se la consegna del report è attiva, riceverai il riepilogo via email al termine.')}</p>
                       </div>
                     )}
                   </div>
@@ -630,18 +595,15 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                   <div className="mt-4 flex flex-wrap gap-2">
                     {isAssistant && !showSite && (
                       <button type="button" onClick={() => setShowSite(true)} className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-neutral-300 dark:ring-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500">
-                        <span aria-hidden="true">+</span> Aggiungi sito
-                      </button>
+                        <span aria-hidden="true">+</span>{' '}{t('Aggiungi sito')}</button>
                     )}
                     {!showPhone && (
                       <button type="button" onClick={() => setShowPhone(true)} className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-neutral-300 dark:ring-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500">
-                        <span aria-hidden="true">+</span> Aggiungi telefono
-                      </button>
+                        <span aria-hidden="true">+</span>{' '}{t('Aggiungi telefono')}</button>
                     )}
                     {!showNote && (
                       <button type="button" onClick={() => setShowNote(true)} className="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-neutral-300 dark:ring-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500">
-                        <span aria-hidden="true">+</span> Aggiungi una nota
-                      </button>
+                        <span aria-hidden="true">+</span>{' '}{t('Aggiungi una nota')}</button>
                     )}
                   </div>
                 )}
@@ -649,12 +611,12 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                 <div className="mt-4 space-y-4">
                   {isAssistant && showSite && (
                     <div>
-                      <label htmlFor="ma-website-assistant" className="text-sm font-medium">Sito web</label>
+                      <label htmlFor="ma-website-assistant" className="text-sm font-medium">{t('Sito web')}</label>
                       <input
                         id="ma-website-assistant"
                         type="text"
                         inputMode="url"
-                        placeholder="esempio.it"
+                        placeholder={t('esempio.it')}
                         value={websiteUrl}
                         onChange={(e) => setWebsiteUrl(e.target.value)}
                         className="mt-1 w-full rounded-lg border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-3 py-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
@@ -663,7 +625,7 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                   )}
                   {showPhone && (
                     <div>
-                      <label htmlFor="ma-phone" className="text-sm font-medium">Telefono</label>
+                      <label htmlFor="ma-phone" className="text-sm font-medium">{t('Telefono')}</label>
                       <input
                         id="ma-phone"
                         type="tel"
@@ -675,7 +637,7 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                   )}
                   {showNote && (
                     <div>
-                      <label htmlFor="ma-message" className="text-sm font-medium">Messaggio</label>
+                      <label htmlFor="ma-message" className="text-sm font-medium">{t('Messaggio')}</label>
                       <textarea
                         id="ma-message"
                         rows={3}
@@ -689,7 +651,7 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
 
                 {/* Honeypot anti-bot: nascosto agli utenti reali */}
                 <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
-                  <label htmlFor="ma-website-hp">Lascia vuoto questo campo</label>
+                  <label htmlFor="ma-website-hp">{t('Lascia vuoto questo campo')}</label>
                   <input
                     id="ma-website-hp"
                     type="text"
@@ -701,7 +663,7 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                 </div>
 
                 {formError && (
-                  <p role="alert" aria-live="assertive" className="mt-3 text-sm font-medium text-red-600 dark:text-red-400">{formError}</p>
+                  <p role="alert" aria-live="assertive" className="mt-3 text-sm font-medium text-red-600 dark:text-red-400">{t(formError)}</p>
                 )}
 
                 <div className="mt-5 flex flex-wrap gap-3">
@@ -709,15 +671,13 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                     type="button"
                     onClick={() => { setFormError(null); setContactStep('essential'); }}
                     className="inline-flex items-center justify-center rounded-full px-5 py-3 ring-1 ring-neutral-300 dark:ring-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
-                  >
-                    ← Indietro
-                  </button>
+                  >{t('← Indietro')}</button>
                   <button
                     type="submit"
                     disabled={submitState === 'sending'}
                     className="inline-flex items-center justify-center rounded-full px-5 py-3 bg-violet-600 text-white hover:bg-violet-700 transition text-sm font-semibold disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
                   >
-                    {submitState === 'sending' ? 'Invio in corso…' : 'Invia la richiesta'}
+                    {submitState === 'sending' ? t('Invio in corso…') : t('Invia la richiesta')}
                   </button>
                 </div>
               </form>
@@ -732,10 +692,8 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
   if (isAssistant && !intent) {
     return (
       <div className="rounded-2xl p-6 md:p-8 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 shadow-sm">
-        <h3 className="text-xl md:text-2xl font-bold">{INITIAL_QUESTION}</h3>
-        <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">
-          Scegli il punto di partenza: ti faccio qualche domanda e ti propongo la soluzione più adatta.
-        </p>
+        <h3 className="text-xl md:text-2xl font-bold">{t(INITIAL_QUESTION)}</h3>
+        <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">{t('Scegli il punto di partenza: ti faccio qualche domanda e ti propongo la soluzione più adatta.')}</p>
         <div className="mt-5 grid gap-3" role="list">
           {assistantIntents.map((i) => (
             <button
@@ -745,7 +703,7 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
               onClick={() => chooseIntent(i)}
               className="w-full text-left rounded-xl px-4 py-3 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/60 dark:bg-neutral-900/40 font-medium transition hover:ring-violet-400 hover:bg-violet-50/60 dark:hover:bg-violet-900/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
             >
-              {i.label}
+              {t(i.label)}
             </button>
           ))}
         </div>
@@ -763,13 +721,13 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
     return (
       <div className="rounded-2xl p-6 md:p-8 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 shadow-sm">
         <div className="flex items-center justify-between text-xs font-semibold text-neutral-500 dark:text-neutral-400">
-          <span>{intent.label}</span>
-          <span>Domanda {aStep + 1} di {aTotal}</span>
+          <span>{t(intent.label)}</span>
+          <span>{t('Domanda')}{' '}{aStep + 1}{' '}{t('di')}{' '}{aTotal}</span>
         </div>
         <div
           className="mt-2 h-2 w-full rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden"
           role="progressbar"
-          aria-label="Avanzamento della valutazione"
+          aria-label={t('Avanzamento della valutazione')}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={aProgress}
@@ -782,34 +740,30 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
           />
         </div>
 
-        <h3 className="mt-5 text-xl md:text-2xl font-bold">{current.text}</h3>
+        <h3 className="mt-5 text-xl md:text-2xl font-bold">{t(current.text)}</h3>
 
         {current.type === 'text' ? (
           <form onSubmit={assistantSubmitText} className="mt-4">
-            <label htmlFor="ma-assistant-text" className="sr-only">{current.text}</label>
+            <label htmlFor="ma-assistant-text" className="sr-only">{t(current.text)}</label>
             <input
               id="ma-assistant-text"
               type="text"
               value={textValue}
               onChange={(e) => setTextValue(e.target.value)}
-              placeholder={current.placeholder}
+              placeholder={t(current.placeholder)}
               className="w-full rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-4 py-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
             />
             <div className="mt-4 flex flex-wrap gap-3">
               <button
                 type="submit"
                 className="inline-flex items-center justify-center rounded-full px-5 py-2.5 bg-violet-600 text-white hover:bg-violet-700 transition text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
-              >
-                Continua
-              </button>
+              >{t('Continua')}</button>
               {current.optional && (
                 <button
                   type="button"
                   onClick={() => advance({ ...answers, [current.key]: undefined })}
                   className="inline-flex items-center justify-center rounded-full px-5 py-2.5 ring-1 ring-neutral-300 dark:ring-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
-                >
-                  Salta
-                </button>
+                >{t('Salta')}</button>
               )}
             </div>
           </form>
@@ -829,7 +783,7 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                       : 'ring-neutral-200 dark:ring-neutral-800 bg-white/60 dark:bg-neutral-900/40 hover:ring-violet-400 hover:bg-violet-50/60 dark:hover:bg-violet-900/20')
                   }
                 >
-                  {option}
+                  {t(option)}
                 </button>
               );
             })}
@@ -840,9 +794,7 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
           type="button"
           onClick={assistantBack}
           className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-neutral-500 dark:text-neutral-400 hover:text-violet-700 dark:hover:text-violet-300 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 rounded"
-        >
-          ← Indietro
-        </button>
+        >{t('← Indietro')}</button>
       </div>
     );
   }
@@ -854,17 +806,17 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
   return (
     <div className="rounded-2xl p-6 md:p-8 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50 shadow-sm">
       <div className="flex items-center justify-between text-xs font-semibold text-neutral-500 dark:text-neutral-400">
-        <span>Domanda {step + 1} di {total}</span>
+        <span>{t('Domanda')}{' '}{step + 1}{' '}{t('di')}{' '}{total}</span>
         <span>{progress}%</span>
       </div>
       <div
         className="mt-2 h-2 w-full rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden"
         role="progressbar"
-        aria-label="Avanzamento della valutazione"
+        aria-label={t('Avanzamento della valutazione')}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={progress}
-        aria-valuetext={`Domanda ${step + 1} di ${total}`}
+        aria-valuetext={t(`Domanda ${step + 1} di ${total}`)}
       >
         <div
           aria-hidden="true"
@@ -873,7 +825,7 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
         />
       </div>
 
-      <h3 className="mt-5 text-xl md:text-2xl font-bold">{current.text}</h3>
+      <h3 className="mt-5 text-xl md:text-2xl font-bold">{t(current.text)}</h3>
 
       <div className="mt-4 grid gap-3">
         {current.options.map((option) => {
@@ -892,7 +844,7 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
                   : 'ring-neutral-200 dark:ring-neutral-800 bg-white/60 dark:bg-neutral-900/40 hover:ring-violet-400 hover:bg-violet-50/60 dark:hover:bg-violet-900/20')
               }
             >
-              {label}
+              {t(label)}
             </button>
           );
         })}
@@ -903,9 +855,7 @@ export default function MiniAnalisi({ variant = 'mini', source, context, whatsap
           type="button"
           onClick={goBack}
           className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-neutral-500 dark:text-neutral-400 hover:text-violet-700 dark:hover:text-violet-300 transition"
-        >
-          ← Indietro
-        </button>
+        >{t('← Indietro')}</button>
       )}
     </div>
   );

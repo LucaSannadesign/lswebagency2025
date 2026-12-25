@@ -23,10 +23,10 @@ import '@/styles/c3/home.css';
 import '@/styles/c3/skills.css';
 import { useT } from '@/i18n/t';
 
-const { t, h, tr } = useT(Astro.url, 'pages/index');
+const { t, h, tr, locale } = useT(Astro.url, 'pages/index');
 const FAQS = tr(FAQS_IT);
 
-const latestPosts = APP_BLOG.isEnabled ? await findLatestPosts({ count: 4 }) : [];
+const latestPosts = APP_BLOG.isEnabled ? await findLatestPosts({ count: 4, locale }) : [];
 
 /* ─────────────────────────────────────────────
    META + SEO
@@ -228,8 +228,8 @@ const WHATSAPP =
             <select id="budget" name="budget" aria-describedby="budget-help">
               <option value="Preferisco indicarlo dopo">{t('Preferisco indicarlo dopo')}</option>
               <option value="Meno di 500 €">{t('Meno di 500 €')}</option>
-              <option value="500–1.000 €">500–1.000 €</option>
-              <option value="1.000–2.000 €">1.000–2.000 €</option>
+              <option value="500–1.000 €">{t('500–1.000 €')}</option>
+              <option value="1.000–2.000 €">{t('1.000–2.000 €')}</option>
               <option value="Oltre 2.000 €">{t('Oltre 2.000 €')}</option>
               <option value="Non lo so ancora">{t('Non lo so ancora')}</option>
             </select>
@@ -266,10 +266,11 @@ const WHATSAPP =
 
       <script>
         import { createLeadTracker } from '@/lib/trackLead';
+        import { tc } from '@/i18n/client';
 
         function setStatus(el: HTMLElement | null, text: string, kind: 'idle' | 'load' | 'ok' | 'err') {
           if (!el) return;
-          el.textContent = text;
+          el.textContent = tc(text);
           el.classList.toggle('is-ok', kind === 'ok');
           el.classList.toggle('is-err', kind === 'err');
         }
@@ -287,12 +288,12 @@ const WHATSAPP =
         function describeError(body: ContactResponse, fallback: string): string {
           const parts: string[] = [];
           if (typeof body.message === 'string' && body.message.trim()) {
-            parts.push(body.message.trim());
+            parts.push(tc(body.message.trim()));
           }
           if (body.fields && typeof body.fields === 'object') {
             for (const value of Object.values(body.fields)) {
               if (typeof value === 'string' && value.trim() && !parts.includes(value.trim())) {
-                parts.push(value.trim());
+                parts.push(tc(value.trim()));
               }
             }
           }
@@ -344,6 +345,7 @@ const WHATSAPP =
               message: buildMessage(formData),
               privacy: formData.get('disclaimer') === 'on',
               ref_note: String(formData.get('ref_note') || ''),
+              ...(document.documentElement.lang === 'en' && { locale: 'en' }),
             };
 
             try {

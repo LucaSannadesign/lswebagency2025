@@ -1,4 +1,5 @@
 import type { Locale } from './config';
+import { patternsOf } from './client';
 import { localeFromPath, localizeHref } from './routes';
 
 /*
@@ -7,7 +8,8 @@ import { localeFromPath, localizeHref } from './routes';
  * L'italiano resta scritto nel sorgente ed è la chiave; l'inglese sta in
  * src/i18n/en/<percorso del file>.json. I testi usati da più file (dati condivisi,
  * catalogo servizi) stanno in src/i18n/en/shared/*.json.
- * Una chiave senza traduzione resta in italiano: scripts/i18n-check.mjs la segnala.
+ * Le chiavi con {} valgono per testi composti: «Pagina {} di {}» → «Page {} of {}».
+ * Una chiave senza traduzione resta in italiano e in sviluppo compare in console.
  */
 type Dict = Record<string, string>;
 const files = import.meta.glob<Dict>('./en/**/*.json', { eager: true, import: 'default' });
@@ -21,12 +23,22 @@ const shared: Dict = Object.assign(
 const SITE = 'https://www.lswebagency.com';
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
 
-/** Testi senza traduzione, raccolti solo in sviluppo da scripts/i18n-check.mjs. */
-const missing = ((globalThis as { __i18nMissing?: Map<string, Set<string>> }).__i18nMissing ??= new Map());
+const sharedPatterns = patternsOf(shared);
+const reported = new Set<string>();
+const translated = new Set(Object.values(files).flatMap((dict) => Object.values(dict)));
+
+/** «1.000–2.000 €» → «€1,000–€2,000». */
+const PRICE = /^\d[\d.]*(\s?[–-]\s?\d[\d.]*)?\s?€$/;
+const enPrice = (s: string) => s.replace(/\s?€$/, '').replace(/\d[\d.]*/g, (n) => '€' + n.replace(/\./g, ','));
+
+/** Dizionario da passare a un'isola React o agli script di pagina; assente in italiano. */
+export const clientDict = (name: string, locale: Locale): Dict | undefined =>
+  locale === 'it' ? undefined : files[`./en/client/${name}.json`];
 
 export function useT(url: URL, file: string) {
   const locale: Locale = localeFromPath(url.pathname);
   const own = files[`./en/${file}.json`] ?? {};
+  const patterns = locale === 'it' ? [] : [...patternsOf(own), ...sharedPatterns];
 
   /** Un link interno italiano, relativo o assoluto, nella lingua della pagina. */
   const h = <T extends string | undefined>(href: T): T => {
@@ -41,10 +53,15 @@ export function useT(url: URL, file: string) {
     const key = squash(text);
     const hit = own[key] ?? shared[key];
     if (hit !== undefined) return hit as T;
+    if (PRICE.test(key)) return enPrice(key) as T;
     if (/^(\/|https?:)/.test(key)) return h(text as string) as T;
-    if (import.meta.env.DEV && /\p{L}{2}/u.test(key)) {
-      if (!missing.has(file)) missing.set(file, new Set());
-      missing.get(file)!.add(key);
+    for (const [re, value] of patterns) {
+      const m = key.match(re);
+      if (m) return value.replace(/\{\}/g, () => t(m.splice(1, 1)[0]) ?? '') as T;
+    }
+    if (import.meta.env.DEV && /\p{L}{2}/u.test(key) && !translated.has(key) && !/\bdark:/.test(key) && !reported.has(file + key)) {
+      reported.add(file + key);
+      console.warn('[i18n]', JSON.stringify([file, key]));
     }
     return text;
   };

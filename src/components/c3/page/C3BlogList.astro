@@ -10,10 +10,10 @@ import C3PostCard from '@/components/c3/page/C3PostCard.astro';
 import C3Paths from '@/components/c3/page/C3Paths.astro';
 import type { Post } from '@/types';
 import { fetchPosts } from '@/utils/blog';
-import { getBlogPermalink, getPermalink } from '@/utils/permalinks';
+import { blogPaths, getPermalink } from '@/utils/permalinks';
 import { useT } from '@/i18n/t';
 
-const { t } = useT(Astro.url, 'components/c3/page/C3BlogList');
+const { t, locale } = useT(Astro.url, 'components/c3/page/C3BlogList');
 
 export interface Props {
   title: string;
@@ -44,7 +44,8 @@ const {
 } = Astro.props;
 
 // Categorie esistenti con conteggio (URL /category/<slug> invariati)
-const all = await fetchPosts();
+const all = await fetchPosts(locale);
+const paths = blogPaths(locale);
 const catMap = new Map<string, { slug: string; title: string; n: number }>();
 for (const p of all) {
   if (!p.category?.slug) continue;
@@ -73,10 +74,10 @@ const grid = lead1 ? rest : posts;
   <section class="c3-sec c3-sec--read c3-sec--tight" aria-label={t('Articoli')}>
     <div class="c3-sec-in">
       <nav class="c3-cats" aria-label={t('Categorie del blog')}>
-        <a href={getBlogPermalink()} aria-current={!activeCategory && feature ? 'page' : undefined}>{t('Tutti')}</a>
+        <a href={paths.index} aria-current={!activeCategory && feature ? 'page' : undefined}>{t('Tutti')}</a>
         {
           cats.map((c) => (
-            <a href={getPermalink(c.slug, 'category')} aria-current={activeCategory === c.slug ? 'page' : undefined}>
+            <a href={paths.category(c.slug)} aria-current={activeCategory === c.slug ? 'page' : undefined}>
               {cap(c.title)} <small>{c.n}</small>
             </a>
           ))

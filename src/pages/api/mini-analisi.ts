@@ -166,8 +166,9 @@ function buildNotes(opts: {
   websiteUrl?: string | null;
   context?: string | null;
   auditConsent?: boolean;
+  english?: boolean;
 }): string {
-  const { answers, summary, message, origin, flowPath, websiteUrl, context, auditConsent } = opts;
+  const { answers, summary, message, origin, flowPath, websiteUrl, context, auditConsent, english } = opts;
   const priorita = (summary.topPriorities ?? []).map((p) => `- ${p.label} (${p.score})`).join('\n') || '- (nessuna priorità dominante)';
   const reason = summary.reason ? `\nMotivazione: ${summary.reason}` : '';
   const msg = message?.trim() ? `Messaggio utente:\n${message.trim()}` : 'Messaggio utente: (nessuno)';
@@ -189,6 +190,7 @@ function buildNotes(opts: {
 
   return [
     ...header,
+    ...(english ? ['Lingua: EN'] : []),
     `Sito segnalato: ${websiteUrl || '—'}`,
     ...(auditConsent ? ['Consenso all’analisi tecnica: sì'] : []),
     '',
@@ -353,6 +355,7 @@ async function sendMiniAnalisiClientReceipt(options: {
   contactName: string;
   email: string;
   reportExpected: boolean;
+  english: boolean;
 }): Promise<boolean> {
   if (import.meta.env.MINI_ANALISI_CLIENT_RECEIPT_ENABLED !== 'true') return false;
   const allowed = String(import.meta.env.MINI_ANALISI_CLIENT_RECEIPT_ALLOWED_TO ?? '')
@@ -369,7 +372,7 @@ async function sendMiniAnalisiClientReceipt(options: {
   const promiseReport =
     import.meta.env.MINI_ANALISI_CLIENT_REPORTS_ACTIVE === 'true' && options.reportExpected;
   const greeting = options.contactName.trim().split(/\s+/)[0] || '';
-  const text = [
+  const italianText = [
     greeting ? 'Buongiorno ' + greeting + ',' : 'Buongiorno,',
     '',
     'Grazie per aver richiesto la valutazione iniziale a LS Web Agency.',
@@ -379,6 +382,17 @@ async function sendMiniAnalisiClientReceipt(options: {
     '',
     'LS Web Agency',
     'https://www.lswebagency.com',
+  ].join('\n');
+  const englishText = [
+    greeting ? 'Hello ' + greeting + ',' : 'Hello,',
+    '',
+    'Thank you for requesting the free initial review from LS Web Agency.',
+    promiseReport
+      ? 'The check of your website has started: you will receive the summary document by email when the analysis is complete.'
+      : 'We have received your request and will contact you about the next steps.',
+    '',
+    'LS Web Agency',
+    'https://www.lswebagency.com/en',
   ].join('\n');
 
   try {
@@ -392,8 +406,10 @@ async function sendMiniAnalisiClientReceipt(options: {
       body: JSON.stringify({
         from: sender,
         to: [options.email],
-        subject: 'Abbiamo ricevuto la tua valutazione iniziale — LS Web Agency',
-        text,
+        subject: options.english
+          ? 'We have received your initial review request — LS Web Agency'
+          : 'Abbiamo ricevuto la tua valutazione iniziale — LS Web Agency',
+        text: options.english ? englishText : italianText,
       }),
       signal: AbortSignal.timeout(10_000),
     });
@@ -427,6 +443,8 @@ export const POST: APIRoute = async ({ request }) => {
     const message = clampStr(body.message, 2000) ?? '';
     const privacyConsent = body.privacyConsent === true;
     const honeypot = typeof body.honeypot === 'string' ? body.honeypot.trim() : '';
+    // Lingua della pagina da cui arriva la richiesta: solo nelle note e nella ricevuta.
+    const english = body.locale === 'en';
 
     // Honeypot: se compilato, è un bot → fingi successo senza salvare nulla.
     if (honeypot) {
@@ -476,7 +494,7 @@ export const POST: APIRoute = async ({ request }) => {
       priority,
       source: 'altro',
       problem_detected: deriveProblems(answers),
-      notes: buildNotes({ answers, summary, message, origin, flowPath, websiteUrl: siteRescueUrl ?? websiteUrl, context: assistantContext, auditConsent }),
+      notes: buildNotes({ answers, summary, message, origin, flowPath, websiteUrl: siteRescueUrl ?? websiteUrl, context: assistantContext, auditConsent, english }),
       estimated_value: 0,
       archived: false,
     };
@@ -620,6 +638,7 @@ export const POST: APIRoute = async ({ request }) => {
       email,
       reportExpected: (auditQueued || auditDuplicate) &&
         (auditLinkOutcome === 'collegato' || auditLinkOutcome === 'gia_collegato'),
+      english,
     });
 
     // Solo booleani non sensibili: mai leadId o auditId al browser.

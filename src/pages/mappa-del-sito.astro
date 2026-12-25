@@ -174,6 +174,7 @@ const metadata = tr({
   {/* Script inline per il toggle */}
   <script is:inline>
     document.addEventListener('DOMContentLoaded', () => {
+      const translate = (text) => window.__lsT?.(text) ?? text;
       const btn = document.getElementById('toggleLocal');
       const grid = document.getElementById('localList');
       if (!btn || !grid) return;
@@ -184,7 +185,7 @@ const metadata = tr({
           el.classList.toggle('block', expanded);
         });
         btn.setAttribute('aria-expanded', String(expanded));
-        btn.textContent = expanded ? 'Mostra meno' : 'Mostra tutte';
+        btn.textContent = translate(expanded ? 'Mostra meno' : 'Mostra tutte');
       };
 
       let expanded = false;

@@ -9,7 +9,7 @@ import type { ImageMetadata } from 'astro';
 import '@/styles/c3/pages.css';
 import { useT } from '@/i18n/t';
 
-const { t } = useT(Astro.url, 'components/blog/SinglePost');
+const { t, locale } = useT(Astro.url, 'components/blog/SinglePost');
 
 export interface Props {
   post: Record<string, any>;
@@ -74,7 +74,7 @@ const shareUrl = typeof url === 'string' ? url : url?.toString?.() ?? '';
     <div class="c3-ahero-in">
       <p class="c3-post-meta c3-ahero-meta">
         {post.category && <span class="c3-post-cat">{post.category.title}</span>}
-        <time datetime={String(post.publishDate)}>{getFormattedDate(post.publishDate)}</time>
+        <time datetime={String(post.publishDate)}>{getFormattedDate(post.publishDate, locale)}</time>
         {post.readingTime && <span>{post.readingTime} {t('min di lettura')}</span>}
         {post.author && <span>{post.author}</span>}
       </p>

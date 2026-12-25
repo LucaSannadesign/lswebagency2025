@@ -3,9 +3,9 @@ import Layout from '@/layouts/PageLayout.astro';
 import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import ProcessFitCheckWidget from '@/components/ProcessFitCheck';
 import { Icon } from 'astro-icon/components';
-import { useT } from '@/i18n/t';
+import { clientDict, useT } from '@/i18n/t';
 
-const { t, h, tr } = useT(Astro.url, 'pages/process-fit-check');
+const { t, h, tr, locale } = useT(Astro.url, 'pages/process-fit-check');
 
 const metadata = tr({
   title: 'Automation Fit Score: verifica se un processo è automatizzabile | LS Web Agency',
@@ -22,7 +22,7 @@ const metadata = tr({
   </div>
 
   <section class="relative z-10 container mx-auto max-w-5xl px-4 pb-14 sm:px-6 md:-mt-5 md:pb-20">
-    <ProcessFitCheckWidget client:load />
+    <ProcessFitCheckWidget client:load dict={clientDict('ProcessFitCheck', locale)} />
   </section>
 
   <section class="border-y border-neutral-200 bg-neutral-50/70 dark:border-neutral-800 dark:bg-neutral-900/25">

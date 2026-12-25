@@ -2,9 +2,9 @@
 import Layout from '@/layouts/PageLayout.astro';
 import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import MiniAnalisiWidget from '@/components/MiniAnalisi';
-import { useT } from '@/i18n/t';
+import { clientDict, useT } from '@/i18n/t';
 
-const { t, h, tr } = useT(Astro.url, 'pages/mini-analisi');
+const { t, h, tr, locale } = useT(Astro.url, 'pages/mini-analisi');
 
 // === SEO ===
 const metadata = tr({
@@ -25,7 +25,7 @@ const metadata = tr({
   <!-- MINI‑ANALISI -->
   <section class="container mx-auto px-6 pb-16">
     <div class="max-w-2xl mx-auto">
-      <MiniAnalisiWidget client:visible />
+      <MiniAnalisiWidget client:visible dict={clientDict('MiniAnalisi', locale)} />
 
       <div class="mt-6 rounded-2xl p-5 ring-1 ring-neutral-200 dark:ring-neutral-800 bg-white/70 dark:bg-neutral-900/50">
         <h2 class="text-sm font-semibold text-neutral-800 dark:text-neutral-200">{t('Cosa ottieni con la valutazione iniziale gratuita')}</h2>

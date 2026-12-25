@@ -8,19 +8,19 @@ import Layout from '@/layouts/PageLayout.astro';
 import C3PageHero from '@/components/c3/page/C3PageHero.astro';
 import C3Archive from '@/components/c3/page/C3Archive.astro';
 import C3Paths from '@/components/c3/page/C3Paths.astro';
-import { getPortfolio, PER_PAGE } from '@/data/c3/portfolio-archive';
+import { getPortfolio, PER_PAGE, portfolioBase } from '@/data/c3/portfolio-archive';
 import { useT } from '@/i18n/t';
 
-const { t, h } = useT(Astro.url, 'pages/portfolio/page/page');
+const { t, h, locale } = useT(Astro.url, 'pages/portfolio/page/page');
 
-const { all, archive, totalPages, counts } = await getPortfolio();
+const { all, archive, totalPages, counts } = await getPortfolio(locale);
 const rawPage = Astro.params.page ?? '';
 const pageParam = /^[1-9]\d*$/.test(rawPage) ? Number(rawPage) : NaN;
-if (pageParam === 1) return Astro.redirect('/portfolio', 301);
+if (pageParam === 1) return Astro.redirect(h('/portfolio'), 301);
 // Preserve formerly valid archive pages if highlighting projects reduces the page count.
 const formerPages = Math.max(1, Math.ceil(all.length / PER_PAGE));
 if (Number.isSafeInteger(pageParam) && pageParam > totalPages && pageParam <= formerPages) {
-  return Astro.redirect(totalPages === 1 ? h('/portfolio#archivio') : h(`/portfolio/page/${totalPages}`), 301);
+  return Astro.redirect(totalPages === 1 ? h('/portfolio#archivio') : `${portfolioBase(locale)}/page/${totalPages}`, 301);
 }
 const invalid = !Number.isSafeInteger(pageParam) || pageParam < 2 || pageParam > totalPages;
 if (invalid) Astro.response.status = 404;
@@ -34,7 +34,7 @@ const metadata = invalid ? {
 } : {
   title: t(`Portfolio — Pagina ${currentPage}`),
   description: t(`Progetti realizzati da LS Web Agency — pagina ${currentPage} di ${totalPages}.`),
-  canonical: h(`/portfolio/page/${currentPage}`),
+  canonical: `${portfolioBase(locale)}/page/${currentPage}`,
 };
 ---
 

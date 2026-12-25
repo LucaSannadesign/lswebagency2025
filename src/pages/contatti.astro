@@ -15,17 +15,17 @@ const { t, h, tr } = useT(Astro.url, 'pages/contatti');
  * Accoglienza Digitale") finisce sotto gli occhi del visitatore e nell'email che
  * ricevo: meglio nessun nome che un nome sbagliato.
  */
-const EXTRA_CTA_LABELS: Record<string, string> = tr({
+const EXTRA_CTA_LABELS: Record<string, string> = {
   'ux-ai': 'UX con AI',
   'ai-automazioni': 'Altre automazioni AI',
   'ai-blog-engine': 'AI Blog Engine',
   altro: 'Non sono sicuro / voglio un consiglio',
   'checklist-ux-sito': 'Checklist UX del sito',
   'mini-valutazione-ux': 'Mini-valutazione UX del sito',
-});
+};
 
 /** Mostrata quando lo slug non è riconosciuto: neutra, mai indovinata. */
-const SERVIZIO_LABEL_FALLBACK = t('il servizio selezionato');
+const SERVIZIO_LABEL_FALLBACK = 'il servizio selezionato';
 
 const SERVICE_PARAM_ALIASES: Record<string, string> = {
   assistenza: 'manutenzione',
@@ -34,7 +34,7 @@ const SERVICE_PARAM_ALIASES: Record<string, string> = {
   'contatti-rapidi': 'landing-page',
 };
 
-const PACCHETTO_LABELS: Record<string, string> = tr({
+const PACCHETTO_LABELS: Record<string, string> = {
   essential: 'Essential',
   growth: 'Growth',
   business: 'Business',
@@ -47,7 +47,7 @@ const PACCHETTO_LABELS: Record<string, string> = tr({
   manutenzione: 'Manutenzione',
   'recensioni-booster': 'Recensioni Booster',
   start: 'Start',
-});
+};
 
 /**
  * Nome del servizio richiesto: prima il catalogo, poi le etichette esplicite
@@ -106,8 +106,9 @@ const SERVICE_SELECT_VALUES = new Set([
  * Voci del menu a tendina. Dove esiste un servizio in catalogo il nome arriva da
  * lì: se un giorno cambia, cambia in un punto solo. Le voci trasversali riusano
  * le stesse etichette esplicite del banner.
+ * Restano in italiano: sono i valori inviati al CRM. Si traduce solo il testo mostrato.
  */
-const SERVICE_CATEGORIES = tr([
+const SERVICE_CATEGORIES = [
   {
     id: 'sviluppo',
     label: 'Sito web e sviluppo',
@@ -157,7 +158,7 @@ const SERVICE_CATEGORIES = tr([
       { slug: 'altro', label: EXTRA_CTA_LABELS['altro'] },
     ],
   },
-] as const);
+] as const;
 
 const SERVICE_TO_CATEGORY: Record<string, string> = {};
 for (const category of SERVICE_CATEGORIES) {
@@ -306,9 +307,9 @@ const AGENCY = tr({
               </>
             ) : (
               <>
-                {t('Stai richiedendo informazioni su:')} <strong>{requestedServizioLabel}</strong>
+                {t('Stai richiedendo informazioni su:')} <strong>{t(requestedServizioLabel)}</strong>
                 {requestedPacchettoLabel && (
-                  <> — <strong>{requestedPacchettoLabel}</strong></>
+                  <> — <strong>{t(requestedPacchettoLabel)}</strong></>
                 )}{t('. Compila il modulo e ti ricontatterò con disponibilità, tempi e preventivo.')}
               </>
             )}
@@ -426,7 +427,7 @@ const AGENCY = tr({
             <option value="" selected={preselectedCategory === ''}>{t("Seleziona un'area")}</option>
             {SERVICE_CATEGORIES.map((category) => (
               <option value={category.id} selected={preselectedCategory === category.id}>
-                {category.label}
+                {t(category.label)}
               </option>
             ))}
           </select>
@@ -464,7 +465,7 @@ const AGENCY = tr({
                       checked={preselectedService === service.slug}
                       class="size-4 shrink-0 rounded accent-violet-600"
                     />
-                    <span class="text-sm leading-snug">{service.label}</span>
+                    <span class="text-sm leading-snug">{t(service.label)}</span>
                   </label>
                 ))}
               </div>
@@ -714,11 +715,13 @@ const AGENCY = tr({
 
   <!-- Contatti: ingresso animato dal principio della pagina al modulo. -->
   <script>
+    import { tc } from '@/i18n/client';
+
     let cancelContactScroll: (() => void) | undefined;
 
     function startContactScroll() {
       cancelContactScroll?.();
-      if (window.location.pathname.replace(/\/+$/, '') !== '/contatti' || window.location.hash) return;
+      if (window.location.pathname.replace(/\/+$/, '') !== tc('/contatti') || window.location.hash) return;
       const section = document.getElementById('contact');
       if (!section) return;
 
@@ -784,6 +787,7 @@ const AGENCY = tr({
   <!-- Form handling script -->
   <script>
     import { createLeadTracker } from '@/lib/trackLead';
+    import { tc } from '@/i18n/client';
 
     function initContactForm() {
       const form = document.querySelector<HTMLFormElement>('form[data-lead-form="contatti"]');
@@ -855,7 +859,7 @@ const AGENCY = tr({
         feedback.classList.remove('hidden');
         feedback.classList.remove('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
         feedback.classList.add('bg-red-50', 'border-red-200', 'text-red-800', 'dark:bg-red-900/20', 'dark:border-red-800', 'dark:text-red-200');
-        feedbackText.textContent = message;
+        feedbackText.textContent = tc(message);
         const iconEl = document.getElementById('form-feedback-icon');
         if (iconEl) {
           iconEl.innerHTML = '<svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>';
@@ -869,7 +873,7 @@ const AGENCY = tr({
         feedback.classList.remove('hidden');
         feedback.classList.remove('bg-red-50', 'border-red-200', 'text-red-800');
         feedback.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'dark:bg-emerald-900/20', 'dark:border-emerald-800', 'dark:text-emerald-200');
-        feedbackText.textContent = message;
+        feedbackText.textContent = tc(message);
         feedbackContent.innerHTML = '<svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>' + message + '</span>';
         feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
@@ -895,15 +899,15 @@ const AGENCY = tr({
           if (errorEl) {
             errorEl.classList.remove('hidden');
             if (field.validity.valueMissing) {
-              errorEl.textContent = 'Campo obbligatorio';
+              errorEl.textContent = tc('Campo obbligatorio');
             } else if (field.validity.tooShort) {
-              errorEl.textContent = field.id === 'message' ? 'Il messaggio deve contenere almeno 10 caratteri' : 'Troppo corto';
+              errorEl.textContent = field.id === 'message' ? tc('Il messaggio deve contenere almeno 10 caratteri') : tc('Troppo corto');
             } else if (field.validity.typeMismatch) {
               errorEl.textContent = field.type === 'url'
-                ? 'Inserisci un URL valido (es. https://www.esempio.it)'
-                : 'Email non valida';
+                ? tc('Inserisci un URL valido (es. https://www.esempio.it)')
+                : tc('Email non valida');
             } else {
-              errorEl.textContent = 'Valore non valido';
+              errorEl.textContent = tc('Valore non valido');
             }
           }
           return false;
@@ -935,7 +939,7 @@ const AGENCY = tr({
           const errorEl = document.getElementById('privacy-error');
           if (errorEl) {
             errorEl.classList.remove('hidden');
-            errorEl.textContent = 'Devi accettare la privacy policy';
+            errorEl.textContent = tc('Devi accettare la privacy policy');
           }
         }
 
@@ -1030,6 +1034,7 @@ const AGENCY = tr({
             requestedPacchettoSlug,
             requestedServizioLabel,
             requestedPacchettoLabel,
+            ...(document.documentElement.lang === 'en' && { locale: 'en' }),
           };
           
           // Log diagnostico (solo in dev)
@@ -1113,7 +1118,7 @@ const AGENCY = tr({
           
           // Redirect dopo 2 secondi
           setTimeout(() => {
-            window.location.href = '/grazie';
+            window.location.href = tc('/grazie');
           }, 2000);
 
         } catch (error) {
