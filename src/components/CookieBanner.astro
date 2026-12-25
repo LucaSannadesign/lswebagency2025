@@ -1,35 +1,31 @@
+---
+import { localeFromPath, localizeHref } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
+
+const locale = localeFromPath(Astro.url.pathname);
+const t = getUi(locale).cookie;
+---
 <div id="cookie-banner" class="fixed inset-x-0 bottom-0 z-[60] hidden">
   <div class="ls-cookie-shell">
     <div class="ls-cookie-card">
       <div class="ls-cookie-content">
         <div class="ls-cookie-copy">
-          <p class="ls-cookie-kicker">
-            Cookie e preferenze
-          </p>
+          <p class="ls-cookie-kicker">{t.kicker}</p>
 
-          <p class="ls-cookie-description">
-            Usiamo cookie necessari. Con il tuo consenso attiviamo anche cookie
-            <strong>statistici</strong> e di <strong>marketing</strong> (Google e Meta).
-          </p>
+          <p class="ls-cookie-description" set:html={t.text} />
 
           <p class="ls-cookie-policy">
-            Leggi la <a class="underline underline-offset-4" href="/cookie">Cookie Policy</a>.
+            {t.read} <a class="underline underline-offset-4" href={localizeHref('/cookie', locale)}>{t.policy}</a>.
           </p>
         </div>
 
         <!-- Tre azioni equivalenti: nessuna CTA sovradimensionata. -->
         <div class="ls-cookie-actions">
-          <button id="cookie-reject" class="btn-secondary btn-compact ls-cookie-action">
-            Rifiuta
-          </button>
+          <button id="cookie-reject" class="btn-secondary btn-compact ls-cookie-action">{t.reject}</button>
 
-          <button id="cookie-prefs" class="btn-secondary btn-compact ls-cookie-action">
-            Preferenze
-          </button>
+          <button id="cookie-prefs" class="btn-secondary btn-compact ls-cookie-action">{t.prefs}</button>
 
-          <button id="cookie-accept" class="btn-secondary btn-compact ls-cookie-action">
-            Accetta tutti
-          </button>
+          <button id="cookie-accept" class="btn-secondary btn-compact ls-cookie-action">{t.accept}</button>
         </div>
       </div>
     </div>
@@ -45,38 +41,34 @@
     <div class="ls-cookie-dialog-content">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <h2 id="cookie-modal-title" class="text-lg font-semibold text-slate-900 dark:text-slate-100">Preferenze cookie</h2>
-          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
-            Scegli quali categorie attivare. I cookie necessari restano sempre attivi.
-          </p>
+          <h2 id="cookie-modal-title" class="text-lg font-semibold text-slate-900 dark:text-slate-100">{t.title}</h2>
+          <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">{t.intro}</p>
         </div>
 
-        <button id="cookie-close" class="btn-secondary btn-compact !py-2 !px-3 text-sm">
-          Chiudi
-        </button>
+        <button id="cookie-close" class="btn-secondary btn-compact !py-2 !px-3 text-sm">{t.close}</button>
       </div>
 
       <div class="mt-4 space-y-2">
         <label class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-800">
           <div>
-            <p class="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">Necessari</p>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Sempre attivi (sicurezza, funzioni base).</p>
+            <p class="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">{t.necessary}</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">{t.necessaryText}</p>
           </div>
           <input type="checkbox" checked disabled class="h-5 w-5" />
         </label>
 
         <label class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-800">
           <div>
-            <p class="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">Statistiche (Analytics)</p>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Misura visite e performance in forma aggregata.</p>
+            <p class="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">{t.analytics}</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">{t.analyticsText}</p>
           </div>
           <input id="cookie-analytics" type="checkbox" class="h-5 w-5" />
         </label>
 
         <label class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-800">
           <div>
-            <p class="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">Marketing (Google Ads e Meta)</p>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Misura i risultati dei nostri annunci su Google, Facebook e Instagram e può personalizzare la pubblicità.</p>
+            <p class="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">{t.marketing}</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">{t.marketingText}</p>
           </div>
           <input id="cookie-marketing" type="checkbox" class="h-5 w-5 shrink-0" />
         </label>
@@ -84,9 +76,7 @@
       </div>
 
       <div class="mt-4 flex justify-end">
-        <button id="cookie-save" class="btn-primary btn-compact !py-2.5 !px-4 text-sm sm:text-base">
-          Salva preferenze
-        </button>
+        <button id="cookie-save" class="btn-primary btn-compact !py-2.5 !px-4 text-sm sm:text-base">{t.save}</button>
       </div>
     </div>
   </div>

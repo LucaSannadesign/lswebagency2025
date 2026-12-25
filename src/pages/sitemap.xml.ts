@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import { fetchPosts } from '@/utils/blog';
 import { getPermalink } from '@/utils/permalinks';
 import { getPortfolio } from '@/data/c3/portfolio-archive';
+import { EN_PUBLISHED } from '@/i18n/config';
+import { alternatesFor, localizeHref } from '@/i18n/routes';
 
 function esc(s: string) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -81,9 +83,20 @@ export async function GET({ site }: { site: URL }) {
 
   for (let p = 2; p <= totalPages; p++) push(`/portfolio/page/${p}`);
 
+  // Versioni inglesi delle pagine già in elenco; vuoto finché EN_PUBLISHED è false.
+  const pathOf = (loc: string) => loc.slice(origin.length) || '/';
+  for (const u of [...urls]) {
+    if (alternatesFor(pathOf(u.loc)).length) push(localizeHref(pathOf(u.loc), 'en'), u.lastmod);
+  }
+  const alternates = (loc: string) =>
+    alternatesFor(pathOf(loc))
+      .map((a) => `<xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${esc(origin + a.path)}"/>`)
+      .join('');
+  const xhtmlNs = EN_PUBLISHED ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : '';
+
   const dedup = Array.from(new Map(urls.map((u) => [u.loc, u])).values());
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${dedup
-    .map((u) => `<url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`)
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${xhtmlNs}>\n${dedup
+    .map((u) => `<url><loc>${esc(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}${alternates(u.loc)}</url>`)
     .join('\n')}\n</urlset>`;
 
   return new Response(xml, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });

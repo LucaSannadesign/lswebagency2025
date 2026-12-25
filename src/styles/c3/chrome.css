@@ -169,6 +169,57 @@
   gap: 10px;
   flex: none;
 }
+
+/* Selettore della lingua: nella barra da tablet in su, nel menu su telefono */
+.c3-lang ul {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c3-lang a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--ink);
+  font: 600 13px/1 var(--c3-text);
+  text-decoration: none;
+  transition: border-color var(--c3-motion-fast) var(--c3-motion-color-ease);
+}
+.c3-lang a[aria-current],
+.c3-lang a:hover {
+  border-color: var(--ctrl);
+}
+.c3-lang svg {
+  flex: none;
+  border-radius: 2px;
+}
+.c3-lang--menu {
+  display: none;
+}
+.c3-overlay .c3-lang a {
+  height: 44px;
+  padding: 0 16px;
+  color: var(--c3-ivory);
+  font-size: 15px;
+}
+.c3-overlay .c3-lang a[aria-current] {
+  border-color: color-mix(in srgb, var(--c3-ivory) 45%, transparent);
+}
+@media (max-width: 600px) {
+  .c3-lang--bar {
+    display: none;
+  }
+  .c3-lang--menu {
+    display: block;
+  }
+}
+
 .c3-quiet-btn {
   display: inline-grid;
   place-items: center;

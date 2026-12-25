@@ -142,7 +142,9 @@ function init(header: HTMLElement): () => void {
     overlay.classList.toggle("is-open", open);
     header.classList.toggle("is-menu", open);
     menuBtn.setAttribute("aria-expanded", String(open));
-    if (menuLabel) menuLabel.textContent = open ? "Chiudi" : "Menu";
+    if (menuLabel) menuLabel.textContent = open
+        ? (menuLabel.dataset.close ?? "Chiudi")
+        : (menuLabel.dataset.open ?? "Menu");
     document.documentElement.style.overflow = open ? "hidden" : "";
     if (open) {
       header.classList.remove("is-hidden");

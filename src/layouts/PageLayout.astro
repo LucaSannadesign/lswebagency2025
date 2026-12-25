@@ -9,6 +9,8 @@ import C3Footer from '@/components/c3/C3Footer.astro';
 import '@/styles/c3/tokens.css';
 import '@/styles/c3/chrome.css';
 import type { MetaData } from '@/types';
+import { localeFromPath } from '@/i18n/routes';
+import { getUi } from '@/i18n/ui';
 
 export interface Props {
   metadata?: MetaData;
@@ -33,7 +35,11 @@ const headerTone = Astro.props.headerTone ?? 'light';
 // usa il pathname reale lato server, così il componente NON viene proprio renderizzato lì
 // (nessuna logica client per nasconderlo dopo il caricamento).
 const pathname = Astro.url.pathname;
+const locale = localeFromPath(pathname);
+const t = getUi(locale).layout;
 const hideSiteAssistant =
+  // L'assistente parla solo italiano: resta fuori dalle pagine inglesi finché non è tradotto.
+  locale !== 'it' ||
   pathname === '/servizi/assistente-ai-sito-whatsapp' ||
   pathname === '/servizi/assistente-ai-sito-whatsapp/';
 // WhatsApp: solo la variabile PUBLIC_ già usata nel progetto (SiteAssistant, pagina servizio).
@@ -47,7 +53,7 @@ const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || undefined;
   {
     variant === 'c3' ? (
       <div id="c3-root" class="c3" data-tone="dark">
-        <a class="c3-skip" href="#main">Vai al contenuto</a>
+        <a class="c3-skip" href="#main">{t.skip}</a>
         <C3Header />
         <main id="main">
           <slot />
@@ -65,7 +71,7 @@ const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || undefined;
     ) : (
       <>
         <div class="c3 c3-chrome" data-tone={headerTone}>
-          <a class="c3-skip" href="#main">Vai al contenuto</a>
+          <a class="c3-skip" href="#main">{t.skip}</a>
           <C3Header mode="page" />
         </div>
         <main id="main" class="min-h-screen">
@@ -85,7 +91,7 @@ const whatsappNumber = import.meta.env.PUBLIC_WHATSAPP_NUMBER || undefined;
   <button
     id="scrollToTop"
     type="button"
-    aria-label="Torna su"
+    aria-label={t.toTop}
     class="c3-totop opacity-0 translate-y-2 pointer-events-none"
   >
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">

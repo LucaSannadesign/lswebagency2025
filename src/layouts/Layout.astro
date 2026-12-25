@@ -17,6 +17,9 @@ import { ClientRouter } from "astro:transitions";
 import Analytics from "@vercel/analytics/astro";
 import type { MetaData as MetaDataType } from "@/types";
 import { isPreviewDeployment } from "@/lib/deployEnv";
+import { OG_LOCALE } from "@/i18n/config";
+import { alternatesFor, isIndexable, localeFromPath } from "@/i18n/routes";
+import { getUi } from "@/i18n/ui";
 
 export interface Props {
   metadata?: MetaDataType & {
@@ -39,6 +42,10 @@ const toAbs = (val: unknown): string => {
 
 const md = (Astro.props.metadata ?? {}) as Props["metadata"];
 
+/* ------------------------------ Lingua ---------------------------------- */
+const locale = localeFromPath(Astro.url.pathname);
+const alternates = alternatesFor(Astro.url.pathname);
+
 /* ------------------------------ Title ----------------------------------- */
 const rawTitle = (md?.title ?? SITE_TITLE).trim();
 const useTemplate = md?.ignoreTitleTemplate ? false : true;
@@ -49,14 +56,14 @@ const pageTitle =
 
 /* --------------------------- Description -------------------------------- */
 const pageDescription =
-  md?.description ??
-  "Siti web strategici per PMI e professionisti: form, SEO e gestione ordinata delle richieste clienti. Da Sassari, in tutta Italia.";
+  md?.description ?? getUi(locale).layout.defaultDescription;
 
 /* ----------------------------- Robots ----------------------------------- */
 // Deployment Preview: mai indicizzabile e senza tracciamenti di produzione.
 const isPreview = isPreviewDeployment();
 const robotsCfg = md?.robots ?? { index: true, follow: true };
-const robotsContent = isPreview
+// Le pagine inglesi restano noindex fino alla pubblicazione (EN_PUBLISHED).
+const robotsContent = isPreview || !isIndexable(Astro.url.pathname)
   ? "noindex, nofollow"
   : [
       robotsCfg.index === false ? "noindex" : "index",
@@ -118,7 +125,7 @@ const jsonLdBlocks = md?.jsonLd
 ---
 
 <!doctype html>
-<html lang={I18N.language} dir={I18N.textDirection} class="2xl:text-[20px]">
+<html lang={locale} dir={I18N.textDirection} class="2xl:text-[20px]">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -128,6 +135,7 @@ const jsonLdBlocks = md?.jsonLd
     <meta name="description" content={pageDescription} />
     <meta name="robots" content={robotsContent} />
     <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={toAbs(a.path)} />)}
 
     <!-- Open Graph -->
     <meta property="og:title" content={ogTitle} />
@@ -135,6 +143,8 @@ const jsonLdBlocks = md?.jsonLd
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={ogUrl} />
     <meta property="og:site_name" content={ogSiteName} />
+    {(locale !== "it" || alternates.length > 0) && <meta property="og:locale" content={OG_LOCALE[locale]} />}
+    {alternates.length > 0 && <meta property="og:locale:alternate" content={OG_LOCALE[locale === "it" ? "en" : "it"]} />}
     {ogImages.map((img) => (
       <>
         <meta property="og:image" content={img.url} />
