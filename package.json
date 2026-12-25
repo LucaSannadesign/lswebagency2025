@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "npm run check:structured-data && astro build",
+    "check:structured-data": "node scripts/check-breadcrumbs.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check": "npm run check:astro && npm run check:eslint && npm run check:prettier",
@@ -22,7 +23,7 @@
     "fix:prettier": "prettier -w .",
     "sync": "astro sync",
     "vercel:inspect": "npm run build && node scripts/verify-functions.mjs",
-    "test:unit": "node --experimental-strip-types --test tests/siteRescueUrl.test.mjs tests/structuredNotes.test.mjs tests/leadAuditLink.test.mjs tests/miniAnalisiOptions.test.mjs tests/prospectingClassify.test.mjs tests/prospectingRun.test.mjs tests/processFitScoring.test.mjs tests/formHandlerBinding.test.mjs tests/miniAnalisiApi.test.mjs tests/miniAnalisiContact.test.mjs",
+    "test:unit": "node --experimental-strip-types --test tests/siteRescueUrl.test.mjs tests/structuredNotes.test.mjs tests/leadAuditLink.test.mjs tests/miniAnalisiOptions.test.mjs tests/prospectingClassify.test.mjs tests/prospectingRun.test.mjs tests/processFitScoring.test.mjs tests/formHandlerBinding.test.mjs tests/miniAnalisiApi.test.mjs tests/miniAnalisiContact.test.mjs tests/trackLead.test.mjs tests/cookieConsent.test.mjs tests/metaPixel.test.mjs",
     "editorial:index": "node scripts/editorial/build-content-index.mjs",
     "editorial:duplicates": "node scripts/editorial/check-duplicates.mjs",
     "editorial:calendar": "node scripts/editorial/validate-calendar.mjs",

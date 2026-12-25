@@ -260,8 +260,8 @@ export const FAQS: Faq[] = [
     a: "Le animazioni sono progettate per ridurre il carico grafico: si fermano quando non sono visibili e, sul sito pubblico, rispettano le preferenze di movimento ridotto. Quando il dispositivo non supporta l’effetto, rimane disponibile una versione statica.",
   },
   {
-    q: "Lavori solo a Sassari?",
-    a: "No. Lavoro con attività locali e professionisti di Sassari e della Sardegna, ma posso seguire progetti anche a distanza tramite email, videochiamata e strumenti condivisi.",
+    q: "Segui progetti in tutta Italia, anche a distanza?",
+    a: "Sì. Lo studio ha sede a Sassari e segue aziende e professionisti in tutta Italia. Possiamo gestire il progetto a distanza tramite email, videochiamate e strumenti condivisi, dall’analisi iniziale alla pubblicazione.",
   },
   {
     q: "Devo avere già testi e immagini pronti?",

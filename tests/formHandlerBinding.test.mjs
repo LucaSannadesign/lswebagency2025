@@ -149,9 +149,11 @@ test('social: CTA, catalogo, modulo e CRM condividono il servizio', () => {
   assert.ok(source('src/pages/api/contatti.ts').includes('service_interest: serviceInterest'));
 });
 test('social: link pubblici e sitemap presenti', () => {
-  for (const path of ['src/navigation.ts', 'src/data/c3/services.ts', 'src/components/c3/C3Services.astro', 'src/components/c3/C3Footer.astro', 'src/pages/sitemap.xml.ts', 'src/pages/mappa-del-sito.astro']) {
+  for (const path of ['src/navigation.ts', 'src/data/c3/services.ts', 'src/components/c3/C3Services.astro', 'src/components/c3/C3Footer.astro', 'src/pages/sitemap.xml.ts']) {
     assert.ok(source(path).includes('/servizi/social-media-marketing'), path);
   }
+  // La mappa del sito elenca i servizi leggendoli da src/data/c3/services.ts.
+  assert.match(source('src/pages/mappa-del-sito.astro'), /\.\.\.PRACTICES, \.\.\.SECONDARY/);
 });
 test('social: i tre piani hanno etichette CTA riconosciute', () => {
   const page = source('src/pages/servizi/social-media-marketing.astro');

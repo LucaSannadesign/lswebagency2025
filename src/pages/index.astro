@@ -2,9 +2,9 @@
 /**
  * HOMEPAGE — lswebagency.com · Redesign C.3 «Kinetic Graphite»
  *
- * Focus Keyword : "agenzia web Sassari"
- * Keyword sec.  : "siti web professionali Sassari", "SEO locale Sassari",
- *                 "sviluppo siti web Sardegna"
+ * Posizionamento: studio digitale indipendente per aziende e professionisti in Italia.
+ * La pagina servizio /servizi/siti-web presidia la realizzazione di siti web;
+ * la pagina /servizi/creazione-siti-web-sassari mantiene l'intento locale.
  */
 
 import Layout from '@/layouts/PageLayout.astro';
@@ -28,9 +28,9 @@ const latestPosts = APP_BLOG.isEnabled ? await findLatestPosts({ count: 4 }) : [
    META + SEO
 ───────────────────────────────────────────── */
 const metadata = {
-  title: 'Siti web a Sassari per acquisire clienti | LS Web Agency',
+  title: 'Web agency per aziende e professionisti | LS Web Agency',
   description:
-    'Realizzo siti web a Sassari per PMI e professionisti: progetti veloci, chiari e orientati ai contatti, con SEO, moduli e tracciamento integrati.',
+    'Progetto siti web, landing page e ottimizzo la presenza digitale di aziende e professionisti in tutta Italia. Studio indipendente con sede a Sassari.',
   canonical: '/',
   robots: { index: true, follow: true },
   openGraph: {
@@ -92,7 +92,6 @@ const localBusinessSchema = {
   },
   sameAs: [
     'https://www.linkedin.com/in/lucasanna-art/',
-    'https://www.facebook.com/lucasannadesign/',
     'https://www.instagram.com/lucasanna_art/',
     'https://it.pinterest.com/lucasanna_art/',
   ],
@@ -198,7 +197,7 @@ const WHATSAPP =
       </ul>
 
       <div>
-        <form id="contact-form" class="c3-form">
+        <form id="contact-form" data-lead-form="home" class="c3-form">
           <!-- Honeypot anti-spam -->
           <input type="text" name="ref_note" tabindex="-1" autocomplete="off" class="c3-hp" aria-hidden="true" />
           <label for="name">Nome e cognome
@@ -262,6 +261,8 @@ const WHATSAPP =
     </div>
 
       <script>
+        import { createLeadTracker } from '@/lib/trackLead';
+
         function setStatus(el: HTMLElement | null, text: string, kind: 'idle' | 'load' | 'ok' | 'err') {
           if (!el) return;
           el.textContent = text;
@@ -271,6 +272,7 @@ const WHATSAPP =
 
         type ContactResponse = {
           ok?: boolean;
+          received?: boolean;
           message?: string;
           fields?: Record<string, string>;
         };
@@ -305,7 +307,7 @@ const WHATSAPP =
         }
 
         function attachContactFormHandler() {
-          const form = document.getElementById('contact-form');
+          const form = document.querySelector<HTMLFormElement>('form[data-lead-form="home"]');
           if (!form || !(form instanceof HTMLFormElement)) return;
 
           // Guardia anti doppio binding: con ClientRouter la stessa pagina può
@@ -316,8 +318,12 @@ const WHATSAPP =
           const statusEl = document.getElementById('contact-form-status');
           const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 
+          let isSubmitting = false;
           form.addEventListener('submit', async (event) => {
             event.preventDefault();
+            if (isSubmitting) return;
+            isSubmitting = true;
+            const trackLead = createLeadTracker();
 
             if (submitBtn) submitBtn.disabled = true;
             setStatus(statusEl, 'Invio in corso…', 'load');
@@ -352,6 +358,7 @@ const WHATSAPP =
               }
 
               if (res.ok && body.ok === true) {
+                if (body.received === true) trackLead('home', payload.service);
                 const msg =
                   typeof body.message === 'string' ? body.message : 'Messaggio inviato con successo.';
                 setStatus(statusEl, msg, 'ok');
@@ -362,6 +369,7 @@ const WHATSAPP =
             } catch {
               setStatus(statusEl, 'Connessione non riuscita. Riprova.', 'err');
             } finally {
+              isSubmitting = false;
               if (submitBtn) submitBtn.disabled = false;
             }
           });

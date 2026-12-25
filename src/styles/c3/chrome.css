@@ -814,6 +814,20 @@ html[data-ls-theme="light"] .c3-chrome-foot {
   --bg: var(--c3-ivory);
   --panel: var(--c3-ivory-hi);
 }
+/* Footer light: uniformare testo, link e controlli alla palette grafite.
+ * Il tema home è indipendente da quello delle pagine interne. */
+html[data-ls-theme="light"] .c3-chrome-foot .c3-foot,
+html[data-ls-home-theme="light"] #c3-root .c3-foot,
+html:not([data-ls-home-theme="dark"]) #c3-root[data-tone="light"] .c3-foot {
+  --ink: var(--c3-g0);
+  --mute: var(--c3-g0);
+  color: var(--ink);
+}
+html[data-ls-theme="light"] .c3-chrome-foot .c3-foot :is(p, address, a:not(:hover), button:not(:hover)),
+html[data-ls-home-theme="light"] #c3-root .c3-foot :is(p, address, a:not(:hover), button:not(:hover)),
+html:not([data-ls-home-theme="dark"]) #c3-root[data-tone="light"] .c3-foot :is(p, address, a:not(:hover), button:not(:hover)) {
+  color: var(--ink);
+}
 html[data-ls-theme="light"] .c3-chrome:has(+ main .c3p) .c3-top:not(.is-solid):not(.is-menu) .c3-logo,
 html[data-ls-theme="light"] .c3-chrome-foot .c3-foot-brand img,
 html[data-ls-home-theme="light"] #c3-root .c3-foot-brand img,

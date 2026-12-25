@@ -17,6 +17,16 @@
   ],
   "redirects": [
     {
+      "source": "/blog/nuova-versione-sito-ls-web-agency",
+      "destination": "/blog/nuova-versione-sito-ls-web-agency-veloce-ux-seo",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/logo-canapalandia",
+      "destination": "/portfolio/logo-canaplandia",
+      "permanent": true
+    },
+    {
       "source": "/blog/blog/scegliere-tipo-sito-web",
       "destination": "/blog/scegliere-tipo-sito-web",
       "permanent": true

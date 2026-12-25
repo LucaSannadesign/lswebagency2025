@@ -9,7 +9,7 @@
 
           <p class="ls-cookie-description">
             Usiamo cookie necessari. Con il tuo consenso attiviamo anche cookie
-            <strong>statistici</strong>.
+            <strong>statistici</strong> e di <strong>marketing</strong> (Google e Meta).
           </p>
 
           <p class="ls-cookie-policy">
@@ -28,7 +28,7 @@
           </button>
 
           <button id="cookie-accept" class="btn-secondary btn-compact ls-cookie-action">
-            Accetta
+            Accetta tutti
           </button>
         </div>
       </div>
@@ -71,6 +71,14 @@
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Misura visite e performance in forma aggregata.</p>
           </div>
           <input id="cookie-analytics" type="checkbox" class="h-5 w-5" />
+        </label>
+
+        <label class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 p-3 dark:border-slate-800">
+          <div>
+            <p class="font-semibold text-slate-900 dark:text-slate-100 text-sm sm:text-base">Marketing (Google Ads e Meta)</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Misura i risultati dei nostri annunci su Google, Facebook e Instagram e può personalizzare la pubblicità.</p>
+          </div>
+          <input id="cookie-marketing" type="checkbox" class="h-5 w-5 shrink-0" />
         </label>
 
       </div>
@@ -261,28 +269,60 @@
   // viene rieseguito durante una navigazione con Astro ClientRouter.
   (function () {
     var KEY = 'ls_cookie_consent_v1';
+    // Versione 2: la categoria Marketing include Meta. Le scelte Marketing concesse
+    // prima non valgono per Meta e vanno richieste di nuovo.
+    var VERSION = 2;
+
+    function isOutdated(consent) {
+      return !!consent && consent.marketing === true && consent.v !== VERSION;
+    }
 
     function readConsent() {
       try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
     }
 
     // Google Consent Mode v2: il default 'denied' è impostato nel <head> prima di GTM.
-    // Qui si aggiorna solo analytics_storage; gli stati pubblicitari restano negati.
+    // Ogni categoria aggiorna solo i propri segnali; senza scelta esplicita resta 'denied'.
     function updateGoogleConsent(consent) {
+      var marketing = consent && consent.marketing === true ? 'granted' : 'denied';
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
       gtag('consent', 'update', {
-        analytics_storage: consent && consent.analytics ? 'granted' : 'denied',
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
+        analytics_storage: consent && consent.analytics === true ? 'granted' : 'denied',
+        ad_storage: marketing,
+        ad_user_data: marketing,
+        ad_personalization: marketing,
       });
+    }
+
+    // Revoca: Consent Mode blocca lettura e scrittura, ma non elimina i cookie già
+    // presenti. Qui si rimuovono quelli di prima parte delle categorie non concesse.
+    function clearDeniedCookies(consent) {
+      var denied = [];
+      if (consent.analytics !== true) denied.push(/^_ga(_|$)/);
+      if (consent.marketing !== true) denied.push(/^_gcl_/, /^_gac_/, /^_fb[pc]$/, /^lastExternalReferrer/);
+      if (!denied.length) return;
+      function isDenied(name) { return denied.some(function (re) { return re.test(name); }); }
+
+      var labels = location.hostname.split('.');
+      var domains = [''];
+      for (var i = 0; i < labels.length - 1; i++) domains.push('; Domain=.' + labels.slice(i).join('.'));
+
+      document.cookie.split(';').forEach(function (pair) {
+        var name = pair.split('=')[0].trim();
+        if (!isDenied(name)) return;
+        domains.forEach(function (domain) { document.cookie = name + '=; Path=/; Max-Age=0' + domain; });
+      });
+      try {
+        Object.keys(localStorage).filter(isDenied).forEach(function (key) { localStorage.removeItem(key); });
+      } catch (e) { /* localStorage non disponibile */ }
     }
 
     function writeConsent(consent) {
       localStorage.setItem(KEY, JSON.stringify(consent));
       document.cookie = "ls_cookie_consent=" + encodeURIComponent(JSON.stringify(consent)) + "; Path=/; Max-Age=31536000; SameSite=Lax";
       updateGoogleConsent(consent);
+      clearDeniedCookies(consent);
       window.dispatchEvent(new CustomEvent('ls:cookieconsent', { detail: consent }));
     }
 
@@ -293,8 +333,10 @@
       if (!modal) return;
       window.__lsCookiePrefsOpener = document.activeElement;
       var chkAnalytics = document.getElementById('cookie-analytics');
+      var chkMarketing = document.getElementById('cookie-marketing');
       var c = readConsent() || { analytics: false, marketing: false, ts: Date.now() };
-      if (chkAnalytics) chkAnalytics.checked = !!c.analytics;
+      if (chkAnalytics) chkAnalytics.checked = c.analytics === true;
+      if (chkMarketing) chkMarketing.checked = c.marketing === true && !isOutdated(c);
       modal.classList.remove('hidden');
       if (chkAnalytics) chkAnalytics.focus();
     }
@@ -321,24 +363,26 @@
       var btnClose     = document.getElementById('cookie-close');
       var btnSave      = document.getElementById('cookie-save');
       var chkAnalytics = document.getElementById('cookie-analytics');
+      var chkMarketing = document.getElementById('cookie-marketing');
 
       function hideBanner() { banner.classList.add('hidden'); }
       function closeModal() { closePreferences(); }
       function openModal() { openPreferences(); }
-      function decide(analytics) {
-        writeConsent({ analytics: analytics, marketing: false, ts: Date.now() });
+      function decide(analytics, marketing) {
+        writeConsent({ analytics: analytics, marketing: marketing, v: VERSION, ts: Date.now() });
         hideBanner();
         closeModal();
       }
 
       // Stato coerente con la scelta già salvata, anche dopo uno swap di pagina.
-      if (readConsent()) hideBanner(); else banner.classList.remove('hidden');
+      var saved = readConsent();
+      if (saved && !isOutdated(saved)) hideBanner(); else banner.classList.remove('hidden');
 
-      if (btnAccept) btnAccept.addEventListener('click', function () { decide(true); });
-      if (btnReject) btnReject.addEventListener('click', function () { decide(false); });
+      if (btnAccept) btnAccept.addEventListener('click', function () { decide(true, true); });
+      if (btnReject) btnReject.addEventListener('click', function () { decide(false, false); });
       if (btnPrefs)  btnPrefs.addEventListener('click', openModal);
       if (btnClose)  btnClose.addEventListener('click', closeModal);
-      if (btnSave)   btnSave.addEventListener('click', function () { decide(!!(chkAnalytics && chkAnalytics.checked)); });
+      if (btnSave)   btnSave.addEventListener('click', function () { decide(!!(chkAnalytics && chkAnalytics.checked), !!(chkMarketing && chkMarketing.checked)); });
       if (modal)     modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
     }
 

@@ -20,6 +20,13 @@
       <p><strong>Sassari e tutta Italia</strong>In studio o da remoto. <a href="/chi-siamo">Il mio percorso</a></p>
     </div>
 
+    <aside class="c3-award c3-full" aria-labelledby="c3-award-title">
+      <p class="c3-award-label">Riconoscimenti · 2026</p>
+      <h3 id="c3-award-title">Media Innovator Awards 2026</h3>
+      <p>LS Web Agency è tra i vincitori dell’edizione 2026 dei Media Innovator Awards di Corporate Vision Magazine.</p>
+      <a href="https://www.corporatevision-news.com/hall-of-fame/media-innovator-awards-2026/">Consulta l’elenco ufficiale dei vincitori</a>
+    </aside>
+
     <div class="c3-fit">
       <div>
         <h3>Per chi progetto</h3>
@@ -58,3 +65,41 @@
     </ol>
   </div>
 </section>
+
+<style>
+  .c3-award {
+    margin-top: clamp(24px, 4vw, 48px);
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--panel);
+    color: var(--ink);
+  }
+  .c3-award-label {
+    margin: 0 0 8px;
+    color: var(--mute);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .c3-award h3 {
+    margin: 0 0 12px;
+    font: 700 clamp(20px, 2.4vw, 28px)/1.2 var(--c3-disp);
+  }
+  .c3-award h3 + p {
+    margin: 0 0 12px;
+    max-width: 65ch;
+    color: var(--mute);
+  }
+  .c3-award a {
+    color: var(--link);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .c3-award a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+</style>

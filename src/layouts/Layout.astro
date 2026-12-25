@@ -10,6 +10,7 @@ import CustomStyles from "@/components/CustomStyles.astro";
 import ApplyColorMode from "@/components/common/ApplyColorMode.astro";
 import SiteVerification from "@/components/common/SiteVerification.astro";
 import BasicScripts from "@/components/common/BasicScripts.astro";
+import MetaPixel from "@/components/MetaPixel.astro";
 import PersonalizationTracker from "@/components/ux/PersonalizationTracker.astro";
 
 import { ClientRouter } from "astro:transitions";
@@ -202,6 +203,9 @@ const jsonLdBlocks = md?.jsonLd
           if (saved && saved.analytics === true) {
             gtag('consent', 'update', { analytics_storage: 'granted' });
           }
+          if (saved && saved.marketing === true) {
+            gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+          }
         } catch (e) {
           // localStorage non disponibile: resta valido il default 'denied'.
         }
@@ -217,6 +221,14 @@ const jsonLdBlocks = md?.jsonLd
       })(window,document,'script','dataLayer','GTM-T8LF93LT');
     </script>
     <!-- End Google Tag Manager -->
+
+    <!-- Tag Google Ads (GTM-P38GCQ6H, AW-18646822671): dopo il Consent Mode default -->
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-P38GCQ6H"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
 
     <!-- Ahrefs Analytics -->
     <script src="https://analytics.ahrefs.com/analytics.js" data-key="DlGcEnQE0aZnH/+2sYquBw" async></script>
@@ -241,6 +253,7 @@ const jsonLdBlocks = md?.jsonLd
     <slot />
     <PersonalizationTracker />
     <BasicScripts />
+    {!isPreview && <MetaPixel />}
     {!isPreview && <Analytics />}
   </body>
 </html>
