@@ -1,6 +1,16 @@
 -- Ampliamento del vincolo leads_status_check con lo stato 'scartato_honeypot'.
 --
--- DA ESEGUIRE A MANO SU SUPABASE **PRIMA** DEL DEPLOY DI QUESTO BRANCH.
+-- STORICO: NON ESEGUIRE. Verificato sul database il 25/12/2026.
+--
+-- Lo scopo del file è già raggiunto: il vincolo in produzione ammette
+-- 'scartato_honeypot'. Da allora è stato ampliato anche con 'nessuna_risposta',
+-- che manca nell'elenco qui sotto ed è usato da righe reali. Rieseguire questi
+-- comandi eliminerebbe il vincolo valido e la sua ricreazione fallirebbe.
+--
+-- Il vincolo è gestito dalle migrazioni del CRM, non da questo repository.
+-- I comandi originali restano commentati solo come riferimento storico.
+--
+-- Contesto originale (agosto 2026):
 --
 -- Il ramo honeypot di /api/contatti registra ora l'invio scartato in
 -- public.leads con status = 'scartato_honeypot'. Finché il vincolo non ammette
@@ -12,11 +22,11 @@
 -- Il file inizia con "_" e ha estensione .sql: Astro non lo raccoglie come
 -- rotta. Non viene eseguito da alcun codice.
 
-alter table public.leads drop constraint leads_status_check;
+-- alter table public.leads drop constraint leads_status_check;
 
-alter table public.leads add constraint leads_status_check
-  check (status = any (array[
-    'nuovo', 'da_verificare', 'contattato', 'interessato', 'call',
-    'preventivo', 'follow_up', 'vinto', 'perso', 'da_ricontattare',
-    'opt_out', 'scartato_honeypot'
-  ]));
+-- alter table public.leads add constraint leads_status_check
+--   check (status = any (array[
+--     'nuovo', 'da_verificare', 'contattato', 'interessato', 'call',
+--     'preventivo', 'follow_up', 'vinto', 'perso', 'da_ricontattare',
+--     'opt_out', 'scartato_honeypot'
+--   ]));
