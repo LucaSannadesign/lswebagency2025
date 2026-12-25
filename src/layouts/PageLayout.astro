@@ -39,7 +39,6 @@ const pathname = Astro.url.pathname;
 const locale = localeFromPath(pathname);
 const t = getUi(locale).layout;
 const hideSiteAssistant =
-  // L'assistente parla solo italiano: resta fuori dalle pagine inglesi finché non è tradotto.
   ['/servizi/assistente-ai-sito-whatsapp', '/en/services/ai-assistant-website-whatsapp'].includes(
     pathname.replace(/\/$/, ''),
   );

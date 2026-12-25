@@ -217,6 +217,7 @@ export default function SiteAssistant({ whatsappNumber, initiallyOpen = false, d
           conversationSummary,
           pageUrl,
           privacyConsent,
+          ...(dict ? { locale: 'en' } : {}),
           ref_note: honeypot, // honeypot: normalmente vuoto
         }),
       });

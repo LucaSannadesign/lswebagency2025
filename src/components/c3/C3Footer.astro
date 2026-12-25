@@ -55,7 +55,7 @@ const SOCIAL = [
           ))
         }
         <li>
-          <a class="c3-icon-btn" href="/rss.xml" rel="alternate" aria-label={t.rss}>
+          <a class="c3-icon-btn" href={locale === 'en' ? '/en/rss.xml' : '/rss.xml'} rel="alternate" aria-label={t.rss}>
             <Icon name="tabler:rss" class="c3-ico" />
           </a>
         </li>

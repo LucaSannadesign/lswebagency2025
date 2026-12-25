@@ -117,7 +117,7 @@ const en: Ui = {
   footer: {
     intro: 'UX/UI, front-end development, creative development and SEO for professionals and small businesses.',
     social: 'Social media and feed',
-    rss: 'Blog RSS feed (in Italian)',
+    rss: 'Blog RSS feed',
     where: 'Where I’m based',
     by: 'by',
     city: '07100 Sassari, Sardinia, Italy',

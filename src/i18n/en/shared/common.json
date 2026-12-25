@@ -175,6 +175,11 @@
   "Servizi Local": "Local Services",
   "Portfolio": "Work",
   "Progetti in evidenza": "Featured projects",
+  "Sito cliente attivo": "Active client website",
+  "Progetto indipendente · Online": "Independent project · Online",
+  "Grafica editoriale": "Editorial graphics",
+  "Case study storico": "Historical case study",
+  "Archivio": "Archive",
   "CRM": "CRM",
   "Home": "Home",
   "Come funziona": "How it works",
@@ -234,6 +239,10 @@
   "Accessibilità": "Accessibility",
   "Performance": "Performance",
   "Risposta entro 24–48 ore": "Reply within 24–48 hours",
+  "Tutti i progetti": "All projects",
+  "Stato": "Status",
+  "Visita": "Visit",
+  "Leggi il case study": "Read the case study",
   "Vedi prezzi": "See prices",
   "Dashboard SEO locale con Google Business Profile, ranking locali, click al sito e chiamate": "Local SEO dashboard with Google Business Profile, local rankings, website clicks and calls",
   "Verifica categorie, NAP, servizi, foto, attributi e policy. Correzione incongruenze.": "Check of categories, NAP, services, photos, attributes and policies. Correction of inconsistencies.",
@@ -303,5 +312,7 @@
   "Cosa non include": "What it doesn’t include",
   "Come lavoro": "How I work",
   "Cookie Policy": "Cookie Policy",
-  "codice.": "code."
+  "di": "of",
+  "codice.": "code.",
+  "Tecnologie": "Technologies"
 }
