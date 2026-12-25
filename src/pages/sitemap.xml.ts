@@ -52,6 +52,7 @@ export async function GET({ site }: { site: URL }) {
     '/servizi/siti-web',
     '/servizi/sprint-ottimizzazione',
     '/servizi/sviluppo-web-white-label',
+    '/servizi/social-media-marketing',
   ];
 
   type Entry = { loc: string; lastmod?: string };

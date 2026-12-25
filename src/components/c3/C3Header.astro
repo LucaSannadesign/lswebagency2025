@@ -39,18 +39,19 @@ const DESC: Record<string, string> = {
   '/servizi/siti-web': 'Un sito costruito intorno a come i clienti ti cercano e ti contattano.',
   '/servizi/audit-rapido': 'Cosa frena i contatti e cosa sistemare per primo, con priorità chiare.',
   '/servizi/sprint-ottimizzazione': 'Interventi mirati e verificabili sulle priorità emerse dall’audit.',
+  '/servizi/social-media-marketing': 'Strategia, contenuti Facebook e Instagram e campagne Meta Ads.',
   '/servizi/ai-operations-pmi': 'Automazioni leggere per richieste, risposte e processi ripetitivi.',
   '/process-fit-check': 'In pochi minuti capisci cosa conviene automatizzare, e cosa no.',
   'https://digitalpresence.lswebagency.com/': 'Il percorso dedicato alla presenza digitale completa.',
 };
 
-// Gruppi: le prime tre voci sono il percorso sito; il resto AI e strumenti.
+// Gruppi: le prime quattro voci riguardano il sito e la promozione; il resto AI e strumenti.
 const subs = (services?.links ?? []).filter((l) => l.text !== 'divider');
 const allServices = subs.find((l) => /tutti i servizi/i.test(l.text ?? ''));
 const items = subs.filter((l) => l !== allServices);
 const groups = [
-  { title: 'Siti e ottimizzazione', items: items.slice(0, 3) },
-  { title: 'AI e strumenti', items: items.slice(3) },
+  { title: 'Siti, ottimizzazione e social', items: items.slice(0, 4) },
+  { title: 'AI e strumenti', items: items.slice(4) },
 ];
 const ext = (href = '') => (isExternal(href) ? { target: '_blank', rel: 'noopener' } : {});
 const clean = (t = '') => t.replace(' ↗', '');

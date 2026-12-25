@@ -36,6 +36,7 @@ export type ServiceKey =
   | 'local-seo-booster'
   | 'assistente-ai'
   | 'pre-accoglienza-digitale'
+  | 'social-media-marketing'
   | 'assistenza-manutenzione';
 
 /**
@@ -334,6 +335,17 @@ export const SERVICES: Record<ServiceKey, Service> = {
 
   // Piani mensili descritti sulla pagina senza importi: il canone si definisce
   // sul perimetro concordato.
+  'social-media-marketing': {
+    key: 'social-media-marketing',
+    name: 'Social Media Marketing e Meta Ads',
+    slug: '/servizi/social-media-marketing',
+    status: 'attivo',
+    priceLabel: 'Su preventivo',
+    fromEur: null,
+    ctaSlugs: ['social-media-marketing'],
+    note: 'Gestione mensile; investimento pubblicitario e attività extra separati.',
+  },
+
   'assistenza-manutenzione': {
     key: 'assistenza-manutenzione',
     name: 'Assistenza e manutenzione',
@@ -362,6 +374,7 @@ export const SERVICE_ORDER: ServiceKey[] = [
   'local-seo-booster',
   'assistente-ai',
   'pre-accoglienza-digitale',
+  'social-media-marketing',
   'assistenza-manutenzione',
 ];
 
