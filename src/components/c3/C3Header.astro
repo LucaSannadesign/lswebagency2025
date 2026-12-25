@@ -127,7 +127,7 @@ const clean = (t = '') => t.replace(' ↗', '');
           >
             <i aria-hidden="true" />
             <span class="c3-sr">
-              {t.motion}<span data-c3-motion-label>{t.motionOn}</span>
+              {t.motion}<span data-c3-motion-label {...(locale !== 'it' ? { 'data-on': t.motionOn, 'data-off': t.motionOff } : {})}>{t.motionOn}</span>
             </span>
           </button>
         )

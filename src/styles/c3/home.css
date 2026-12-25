@@ -78,6 +78,11 @@
   font-size: clamp(60px, 8.6vw, 150px);
   font-stretch: 118%;
 }
+/* Titolo inglese più lungo ("made to measure."): corpo appena ridotto per stare nella riga. */
+:lang(en) .c3-l1,
+:lang(en) .c3-l2 {
+  font-size: clamp(48px, 8.3vw, 145px);
+}
 .c3-l3 {
   font-size: clamp(24px, 2.8vw, 44px);
   font-weight: 400;
@@ -1255,6 +1260,12 @@
   .c3-l2 {
     font-size: clamp(48px, 15.5vw, 96px);
     font-stretch: 100%;
+  }
+  /* In inglese la seconda riga è più lunga: va a capo invece di essere tagliata. */
+  :lang(en) .c3-l1,
+  :lang(en) .c3-l2 {
+    font-size: clamp(48px, 15.5vw, 96px);
+    white-space: normal;
   }
   .c3-l3 {
     font-size: 23px;

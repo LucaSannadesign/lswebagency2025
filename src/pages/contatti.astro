@@ -77,7 +77,8 @@ const isAuditRapido = requestedServizioSlug === 'audit-rapido';
 // una stringa ricopiata a mano.
 const auditService = getService('audit-sito');
 const auditPriceLine = [`${auditService.priceLabel} complessivi`, auditService.note?.replace(/\.$/, '')]
-  .filter(Boolean)
+  .filter((part): part is string => Boolean(part))
+  .map((part) => t(part))
   .join(' · ');
 
 const SERVICE_SELECT_VALUES = new Set([
@@ -303,7 +304,7 @@ const AGENCY = tr({
           <p class="text-sm md:text-base leading-relaxed">
             {isAuditRapido ? (
               <>
-                {t('Stai richiedendo l’')}<strong>{serviceName('audit-sito')}</strong>{t('. Compila il modulo con l’URL e il problema principale: ti confermerò disponibilità e tempi di avvio.')}
+                {t('Stai richiedendo l’')}<strong>{t(serviceName('audit-sito'))}</strong>{t('. Compila il modulo con l’URL e il problema principale: ti confermerò disponibilità e tempi di avvio.')}
               </>
             ) : (
               <>

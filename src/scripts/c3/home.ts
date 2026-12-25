@@ -360,7 +360,9 @@ function init(root: HTMLElement): () => void {
     root.classList.toggle("is-reduced", reduced);
     motionBtn?.setAttribute("aria-pressed", String(reduced));
     if (motionLabel)
-      motionLabel.textContent = reduced ? ": ridotto" : ": attivo";
+      motionLabel.textContent = reduced
+        ? (motionLabel.dataset.off ?? ": ridotto")
+        : (motionLabel.dataset.on ?? ": attivo");
     setupPin();
     kick();
     hero?.sync();
