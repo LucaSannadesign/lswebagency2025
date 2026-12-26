@@ -3,10 +3,9 @@
  * Selettore della lingua (IT/EN), usato nella barra e nel menu mobile.
  *
  * Porta alla pagina equivalente (src/i18n/routes.ts). Non compare se la pagina
- * non ha un equivalente pronto e, finché EN_PUBLISHED è false, compare solo in
- * sviluppo e nelle anteprime. Nessun redirect automatico per lingua o posizione.
+ * non ha un equivalente pronto e segue la configurazione di visibilità. Nessun redirect automatico per lingua o posizione.
  */
-import { EN_PUBLISHED, LOCALES, type Locale } from '@/i18n/config';
+import { EN_PUBLISHED, EN_SWITCHER_VISIBLE, LOCALES, type Locale } from '@/i18n/config';
 import { equivalentPath, localeFromPath } from '@/i18n/routes';
 import { getUi } from '@/i18n/ui';
 import { isPreviewDeployment } from '@/lib/deployEnv';
@@ -21,7 +20,7 @@ const path = Astro.url.pathname;
 const locale = localeFromPath(path);
 const t = getUi(locale).lang;
 const items = LOCALES.map((code) => ({ code, href: equivalentPath(path, code) }));
-const visible = (EN_PUBLISHED || import.meta.env.DEV || isPreviewDeployment()) && items.every((i) => i.href);
+const visible = (EN_PUBLISHED || EN_SWITCHER_VISIBLE || import.meta.env.DEV || isPreviewDeployment()) && items.every((i) => i.href);
 ---
 
 {

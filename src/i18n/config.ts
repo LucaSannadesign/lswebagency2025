@@ -17,8 +17,9 @@ export const INTL_LOCALE: Record<Locale, string> = { it: 'it-IT', en: 'en-GB' };
 /**
  * Interruttore di pubblicazione della versione inglese.
  *
- * false: le pagine /en sono noindex, fuori da sitemap e hreflang, e il selettore
- *        della lingua compare solo in sviluppo e nelle anteprime.
+ * false: le pagine /en sono noindex, fuori da sitemap e hreflang, con visibilità del selettore gestita separatamente.
  * true:  attiva tutto insieme. Si cambia solo con l'approvazione di Luca.
  */
 export const EN_PUBLISHED: boolean = false;
+
+export const EN_SWITCHER_VISIBLE: boolean = true;
