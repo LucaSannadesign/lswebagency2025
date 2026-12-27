@@ -136,3 +136,51 @@ test('ogni testo passato a t() nelle pagine e nei componenti ha una traduzione i
   }
   assert.deepEqual(missing, []);
 });
+
+test("testi che sfuggono a t(): prezzi scritti a mano e valori predefiniti delle proprietà", () => {
+  const found = [];
+  for (const root of ["src/pages", "src/components"]) {
+    for (const f of readdirSync(root, { recursive: true }).filter(
+      (f) => f.endsWith(".astro") && !f.startsWith("en/"),
+    )) {
+      // Gli elenchi passati a tr() sono già tradotti per intero.
+      const source = read(`${root}/${f}`).replace(
+        /\btr\(\[[\s\S]*?\n\]\)/g,
+        "",
+      );
+      if (!/useT\(Astro\.url, /.test(source)) continue;
+      // Prezzo come testo di un elemento, o in un campo/costante mostrati così come sono.
+      const raw = [
+        ...source.matchAll(/>\s*((?:da )?\d[\d.]*\s?€)\s*</g),
+        ...source.matchAll(/\bprice: '([^']*€[^']*)'/g),
+        ...source.matchAll(/\bPRICE\w* = '([^']*€[^']*)'/g),
+      ];
+      // Testo italiano come valore predefinito: chi non passa la proprietà lo mostrerebbe anche in inglese.
+      const props = source.match(/const \{([^}]*)\} = Astro\.props/)?.[1] ?? "";
+      raw.push(
+        ...props.matchAll(
+          /\b(?:title|kicker|lead|label|text|heading|subtitle|description)\s*=\s*['"]([^'"]*\p{L}{2}[^'"]*)['"]/gu,
+        ),
+      );
+      for (const [, text] of raw)
+        if (text !== "Blog") found.push(`${f}: ${text}`);
+    }
+  }
+  assert.deepEqual(found, []);
+});
+
+test("«Base» è un pacchetto, tranne nella pagina Chi siamo dove indica la sede", () => {
+  assert.equal(
+    JSON.parse(read("src/i18n/en/shared/common.json")).Base,
+    "Basic",
+  );
+  assert.equal(
+    JSON.parse(read("src/i18n/en/pages/chi-siamo.json")).Base,
+    "Based in",
+  );
+});
+
+test('telefono nella pagina Contact inglese con prefisso internazionale', () => {
+  assert.match(read('src/pages/contatti.astro'), /phoneHuman: t\('340 322 3494'\)/);
+  assert.equal(JSON.parse(read('src/i18n/en/pages/contatti.json'))['340 322 3494'], '+39 340 322 3494');
+});

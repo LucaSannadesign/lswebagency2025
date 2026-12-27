@@ -15,7 +15,7 @@ export interface Props {
   index?: string;
   title?: string;
 }
-const { tone = 'deep', index, title = 'Come vuoi iniziare?' } = Astro.props;
+const { tone = 'deep', index, title = t('Come vuoi iniziare?') } = Astro.props;
 ---
 
 <C3Section tone={tone} id="percorsi" index={index} kicker={t('Due percorsi')} title={title} accent={t('iniziare?')} glow>
